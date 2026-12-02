@@ -37,4 +37,4 @@ PixelDungeonは、主人公が冒険する王道ファンタジーです。冒�
 
 原寸PNGを `src/assets.json` に幅・高さともに24で登録し、UIでは名称や必要なテキストラベルも維持します。制作から提出までの手順は [pixeldungeon-icon-production](../.agents/skills/pixeldungeon-icon-production/SKILL.md) を参照してください。
 
-武器は [武器素材仕様](weapon-asset-spec.md) に従って実寸マスターを制作し、UIの24×24枠へ縦横比を保って収めます。
+武器は [武器素材仕様](weapon-asset-spec.md) に従って剣は柄と可変刀身を実寸で合成し、他の武器は実寸マスターを使い、UIの24×24枠へ縦横比を保って収めます。

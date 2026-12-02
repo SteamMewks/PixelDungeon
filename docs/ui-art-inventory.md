@@ -8,7 +8,7 @@
 | ポーション売場・カード | 既存PNG | `item-mp-potion-24` | 承認済み・共用 |
 | MP・コスト | 既存PNG | `resource-blue-flame-24` | 承認済み・共用 |
 | 魔法売場・手札・効果表示 | 既存PNG | `spell-fire-24` | 承認済み・共用 |
-| 武器屋・手札・装備欄 | ⚔ | `weapon-sword-master` | 新規・組込済み |
+| 武器屋・手札・装備欄 | ⚔ | 剣3系統の `weapon-<系統>-{grip,root,middle,tip}` を合成 | 新規・組込済み |
 | 武器屋・手札・装備欄 | 🗡 | `weapon-dagger-master` | 新規・組込済み |
 | 武器屋・手札・装備欄 | 🪓 | `weapon-axe-master` | 新規・組込済み |
 | 武器屋・手札・装備欄 | 🏹 | `weapon-bow-master` | 新規・組込済み |

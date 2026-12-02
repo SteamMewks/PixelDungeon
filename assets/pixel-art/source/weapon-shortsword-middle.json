@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "weapon-shortsword-middle",
+  "canvas": [
+    2,
+    19
+  ],
+  "palette": {
+    "o": "#30344e",
+    "b": "#805743",
+    "l": "#b67d51",
+    "g": "#f2c17b",
+    "m": "#bd9359",
+    "s": "#64738a",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-shortsword-middle",
+      "duration_ms": 100,
+      "rows": [
+        "..",
+        "..",
+        "..",
+        "..",
+        "..",
+        "oo",
+        "ww",
+        "ww",
+        "aa",
+        "aa",
+        "ss",
+        "ss",
+        "ss",
+        "oo",
+        "..",
+        "..",
+        "..",
+        "..",
+        ".."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "weapon-shortsword-grip",
+  "canvas": [
+    19,
+    19
+  ],
+  "palette": {
+    "o": "#30344e",
+    "b": "#805743",
+    "l": "#b67d51",
+    "g": "#f2c17b",
+    "m": "#bd9359",
+    "s": "#64738a",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-shortsword-grip",
+      "duration_ms": 100,
+      "rows": [
+        "...................",
+        "...............oooo",
+        "..............oogmm",
+        "..............omgmm",
+        ".............oogmmo",
+        "...ooo.......omgmmw",
+        ".ooomooooooooogmmaw",
+        ".ommmmbbblbbbmgmmww",
+        ".omgmmbbblbbbgmmmwa",
+        ".ommmmmblbbbmgmmmaa",
+        ".ommmmbblbbbbmmmmss",
+        ".ommmmbbbbbbbmmmmss",
+        ".ooomooooooooommmss",
+        "...ooo.......ommmmo",
+        ".............oommmo",
+        "..............ommmm",
+        "..............oommm",
+        "...............oooo",
+        "..................."
+      ]
+    }
+  ],
+  "pivot": [
+    7,
+    9
+  ]
+}

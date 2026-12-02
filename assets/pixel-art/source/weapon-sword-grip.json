@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "weapon-sword-grip",
+  "canvas": [
+    21,
+    23
+  ],
+  "palette": {
+    "o": "#30344e",
+    "b": "#805743",
+    "l": "#b67d51",
+    "g": "#f2c17b",
+    "m": "#bd9359",
+    "s": "#64738a",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-sword-grip",
+      "duration_ms": 100,
+      "rows": [
+        ".....................",
+        "............ooooo....",
+        "............ogmmoo...",
+        "............ogmmmo...",
+        "............oogmmoo..",
+        ".............ogmmmoo.",
+        ".............omgmmmoo",
+        "...ooo.......oogmmmmo",
+        ".ooomoooooooooomgmmma",
+        ".ommmmbbblbbblbmgmmmm",
+        ".omgmmbbblbbblbbmgmmm",
+        ".ommmmmblbbblbbbmgmmm",
+        ".ommmmbblbbblbbbmmmmm",
+        ".ommmmbbbbbbbbbmmmmmm",
+        ".ooomoooooooooommmmms",
+        "...ooo.......oommmmmo",
+        ".............ommmmmoo",
+        ".............ommmmoo.",
+        "............oommmoo..",
+        "............ommmmo...",
+        "............ommmoo...",
+        "............ooooo....",
+        "....................."
+      ]
+    }
+  ],
+  "pivot": [
+    11,
+    11
+  ]
+}

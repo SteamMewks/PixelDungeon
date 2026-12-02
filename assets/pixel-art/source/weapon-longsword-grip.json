@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "name": "weapon-longsword-grip",
+  "canvas": [
+    26,
+    21
+  ],
+  "palette": {
+    "o": "#30344e",
+    "b": "#805743",
+    "l": "#b67d51",
+    "g": "#f2c17b",
+    "m": "#bd9359",
+    "s": "#64738a",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-longsword-grip",
+      "duration_ms": 100,
+      "rows": [
+        "..........................",
+        ".................ooooo....",
+        ".................ogmmoo...",
+        ".................omgmmoo..",
+        ".................oogmmmo..",
+        "..................omgmmoo.",
+        "...ooo............oogmmmoo",
+        ".ooomooooooooooooooomgmmmo",
+        ".ommmmbbblbbblbbblbbmgmmmm",
+        ".omgmmbbblbbblbbblbbbmgmmm",
+        ".ommmmmblbbblbbblbbbbmgmmm",
+        ".ommmmbblbbblbbblbbbbmmmmm",
+        ".ommmmbbbbbbbbbbbbbbmmmmmm",
+        ".ooomooooooooooooooommmmmo",
+        "...ooo............oommmmoo",
+        "..................ommmmoo.",
+        ".................oommmmo..",
+        ".................ommmmoo..",
+        ".................ommmoo...",
+        ".................ooooo....",
+        ".........................."
+      ]
+    }
+  ],
+  "pivot": [
+    16,
+    10
+  ]
+}
