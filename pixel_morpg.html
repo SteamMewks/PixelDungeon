@@ -1608,6 +1608,11 @@
         return off;
       }
 
+      // Embed PNGs from assets/pixel-art/png here for standalone HTML distribution.
+      const MAP_CHIP_DATA_URIS = {
+        stoneFloor: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyElEQVR4nM2SvQ6CMBRGj6QJiAxEExIHE3FhYff9X8TFwYQYZIBSJp1KgPYqo3dq+92fr7lncy6u77woATBaY6OpK/quBSAvypk21dXxdOH1rPDFdpeQ7jMAet16cwKnKE4ACKN4dCANcBrYYoDBaCd5MNp5V9OLZNNGGMWug6Z27U2nSLr9nrIHKX7pak3SN12Bf88Aj/sNq4OfE5GDwegZB9Iqg2WRz/pqDvqu9e4f5oyIDdJDJk6SmjgcLGGxeq/bEbT/4uAD5KyJCV84y/kAAAAASUVORK5CYII='
+      };
+
       const MAP_CHIPS = {
         roomFloors: [],
         corridorFloors: [],
@@ -1673,7 +1678,7 @@
             MAP_CHIPS.roomFloors[0] = stoneFloor;
           }
         };
-        stoneFloor.src = './assets/pixel-art/png/stone-floor.png';
+        stoneFloor.src = MAP_CHIP_DATA_URIS.stoneFloor;
 
         // 2 Corridor Floor variations (16x16 darker rough flagstone)
         for (let v = 0; v < 2; v++) {
