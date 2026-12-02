@@ -1054,7 +1054,7 @@
         cancelMagicTargeting();
         if (player.dead || townOverlay.classList.contains('active')) return;
         if (player.mp < 1) {
-          addPopup(player.x, player.y - 28, 'リロードには🔥1必要', '#38bdf8', 13);
+          addPopup(player.x, player.y - 28, 'リロードには青い炎1必要', '#38bdf8', 13);
           return;
         }
         player.mp -= 1;
@@ -1068,6 +1068,21 @@
         renderDeckUI();
         updateHud();
       }
+
+      const UI_ICON_URLS = {
+        hp_pot: '{{PNG:item-hp-potion-24}}',
+        mp_pot: '{{PNG:item-mp-potion-24}}',
+        blue_flame: '{{PNG:resource-blue-flame-24}}',
+        fire: '{{PNG:spell-fire-24}}'
+      };
+      function uiIcon(kind, fallback = '') {
+        const url = UI_ICON_URLS[kind];
+        return url ? `<img class="pixel-icon" src="${url}" alt="" aria-hidden="true">` : fallback;
+      }
+      function cardIcon(card) {
+        return uiIcon(card.kind === 'magic' ? card.spellKey : card.kind, card.icon || '🃏');
+      }
+      const blueFlameIcon = uiIcon('blue_flame');
 
       function renderDeckUI() {
         deckCountEl.textContent = `${totalCardCount()}/${MAX_DECK}`;
@@ -1099,12 +1114,12 @@
             } else if (card.kind === 'magic') {
               cls += ` magic-${card.spellKey}`;
               if (magicTargeting && magicTargeting.card.uid === card.uid) cls += ' targeting-selected';
-              costHtml = `<span class="quick-card-cost">🔥 ${card.mpCost} ・ 詠唱2秒</span>`;
+              costHtml = `<span class="quick-card-cost">${blueFlameIcon} ${card.mpCost} ・ 詠唱2秒</span>`;
             } else {
-              costHtml = `<span class="quick-card-cost">🔥 ${card.mpCost}</span>`;
+              costHtml = `<span class="quick-card-cost">${blueFlameIcon} ${card.mpCost}</span>`;
             }
             btn.className = cls;
-            btn.innerHTML = `<span style="font-size:17px;">${card.icon || '🃏'}</span><span>${card.name}</span>${costHtml}`;
+            btn.innerHTML = `<span style="font-size:17px;">${cardIcon(card)}</span><span>${card.name}</span>${costHtml}`;
             btn.addEventListener('click', () => useHandCard(card.uid));
             quickDeckBar.appendChild(btn);
           }
@@ -1132,14 +1147,14 @@
             const badge = inHand ? '<div style="font-size:9px; color:#fde047;">[手札]</div>' : '';
             if (card.kind === 'gem') {
               el.innerHTML = `
-                <div style="font-size:18px;">${card.icon}</div>
+                <div style="font-size:18px;">${cardIcon(card)}</div>
                 <div style="font-weight:700; color:#fbcfe8; margin:2px 0;">${card.name}</div>
                 <div style="color:#fcd34d;">売却値: ${card.value} G</div>
               `;
             } else if (card.kind === 'hp_pot' || card.kind === 'mp_pot') {
               el.style.cursor = 'pointer';
               el.innerHTML = `
-                <div style="font-size:18px;">${card.icon || '🧪'}</div>
+                <div style="font-size:18px;">${cardIcon(card)}</div>
                 <div style="font-weight:700; color:#e0f2fe; margin:2px 0;">${card.name}</div>
                 <div style="color:#4ade80; font-weight:700;">[タップで使用]</div>
               `;
@@ -1176,9 +1191,9 @@
             } else {
               el.innerHTML = `
                 ${badge}
-                <div style="font-size:18px;">${card.icon || '🃏'}</div>
+                <div style="font-size:18px;">${cardIcon(card)}</div>
                 <div style="font-weight:700; color:#e0f2fe; margin:2px 0;">${card.name}</div>
-                <div style="color:#93c5fd;">${card.kind === 'weapon' ? '装備入替' : ((card.kind === 'enemy_card' || card.kind === 'magic') ? '🔥 ' + card.mpCost : '消耗品')}</div>
+                <div style="color:#93c5fd;">${card.kind === 'weapon' ? '装備入替' : ((card.kind === 'enemy_card' || card.kind === 'magic') ? blueFlameIcon + card.mpCost : '消耗品')}</div>
               `;
             }
             deckModalGrid.appendChild(el);
@@ -1837,9 +1852,9 @@
             el.style.cursor = 'pointer';
             const sub = card.kind === 'weapon'
               ? (player.weaponType === card.weaponKey ? '装備中' : '装備入替')
-              : (card.kind === 'enemy_card' ? `召喚 🔥${card.mpCost}` : ((card.kind === 'hp_pot' || card.kind === 'mp_pot') && player.potionCd > 0 ? `⚠️CD中(${player.potionCd.toFixed(1)}s)` : 'タップで使用'));
+              : (card.kind === 'enemy_card' ? `召喚 ${blueFlameIcon}${card.mpCost}` : ((card.kind === 'hp_pot' || card.kind === 'mp_pot') && player.potionCd > 0 ? `⚠️CD中(${player.potionCd.toFixed(1)}s)` : 'タップで使用'));
             el.innerHTML = `
-              <div style="font-size:18px;">${card.icon || '🃏'}</div>
+              <div style="font-size:18px;">${cardIcon(card)}</div>
               <div style="font-weight:700; color:#e0f2fe; margin:2px 0;">${card.name}</div>
               <div style="color:#fcd34d; font-weight:700;">${sub}</div>
             `;
@@ -1901,7 +1916,7 @@
         renderDevConsole();
       });
       const DEV_CARD_CATALOG = [
-        { label: '🔥 ファイア', make: () => makeMagicCard('fire') },
+        { label: 'ファイア', make: () => makeMagicCard('fire') },
         { label: '⚡ サンダー', make: () => makeMagicCard('thunder') },
         { label: '❄️ ブリザード', make: () => makeMagicCard('blizzard') },
         { label: '💚 ヒール', make: () => makeMagicCard('heal') },
@@ -1912,8 +1927,8 @@
         { label: '🪓 斧', make: () => ({ uid: nextCardId++, kind: 'weapon', weaponKey: 'axe', name: '斧', icon: '🪓', mpCost: 0 }) },
         { label: '🏹 弓', make: () => ({ uid: nextCardId++, kind: 'weapon', weaponKey: 'bow', name: '弓', icon: '🏹', mpCost: 0 }) },
         { label: '🪄 杖', make: () => ({ uid: nextCardId++, kind: 'weapon', weaponKey: 'staff', name: '杖', icon: '🪄', mpCost: 0 }) },
-        { label: '🧪 HPポーション', make: () => ({ uid: nextCardId++, kind: 'hp_pot', name: 'HPポーション', icon: '🧪', mpCost: 0 }) },
-        { label: '🔥 マナポーション', make: () => ({ uid: nextCardId++, kind: 'mp_pot', name: 'マナポーション', icon: '🔥', mpCost: 0 }) },
+        { label: 'HPポーション', make: () => ({ uid: nextCardId++, kind: 'hp_pot', name: 'HPポーション', icon: '🧪', mpCost: 0 }) },
+        { label: 'マナポーション', make: () => ({ uid: nextCardId++, kind: 'mp_pot', name: 'マナポーション', icon: '🔥', mpCost: 0 }) },
         { label: '🃏 スライム', make: () => ({ uid: nextCardId++, kind: 'enemy_card', enemyKey: 'slime', name: 'スライム', icon: '🃏', mpCost: 1 }) },
         { label: '🃏 ブルースライム', make: () => ({ uid: nextCardId++, kind: 'enemy_card', enemyKey: 'blueSlime', name: 'ブルースライム', icon: '🃏', mpCost: 1 }) },
         { label: '🃏 ゴブリン', make: () => ({ uid: nextCardId++, kind: 'enemy_card', enemyKey: 'goblin', name: 'ゴブリン', icon: '🃏', mpCost: 2 }) },
@@ -2304,7 +2319,7 @@
           for (let i = 0; i < player.maxMp; i++) {
             const sp = document.createElement('span');
             sp.className = 'mp-flame';
-            sp.textContent = '🔥';
+            sp.innerHTML = blueFlameIcon;
             mpFlamesEl.appendChild(sp);
           }
         }
@@ -2320,7 +2335,7 @@
           effects.push({ icon: '💨', cls: 'buff', color: '#22d3ee', rem: player.quickTimer, max: 60.0 });
         }
         if (player.potionCd > 0) {
-          effects.push({ icon: '🧪', cls: 'debuff', color: '#f59e0b', rem: player.potionCd, max: 5.0 });
+          effects.push({ icon: uiIcon('hp_pot'), cls: 'debuff', color: '#f59e0b', rem: player.potionCd, max: 5.0 });
         }
         if (player.potionPoisonTimer > 0) {
           effects.push({ icon: '🤢', cls: 'debuff', color: '#a855f7', rem: player.potionPoisonTimer, max: 20.0 });

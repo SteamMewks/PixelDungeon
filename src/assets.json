@@ -3,5 +3,25 @@
     "path": "assets/pixel-art/png/stone-floor.png",
     "width": 16,
     "height": 16
+  },
+  "item-hp-potion-24": {
+    "path": "assets/pixel-art/png/item-hp-potion-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "item-mp-potion-24": {
+    "path": "assets/pixel-art/png/item-mp-potion-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "resource-blue-flame-24": {
+    "path": "assets/pixel-art/png/resource-blue-flame-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "spell-fire-24": {
+    "path": "assets/pixel-art/png/spell-fire-24.png",
+    "width": 24,
+    "height": 24
   }
 }

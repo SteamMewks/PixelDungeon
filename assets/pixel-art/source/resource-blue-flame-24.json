@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "resource-blue-flame-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "o": "#151827",
+    "c": "#a7f5ff",
+    "b": "#1767ae",
+    "B": "#26b9e8"
+  },
+  "frames": [
+    {
+      "name": "resource-blue-flame-24",
+      "duration_ms": 100,
+      "rows": [
+        "........................",
+        "...........oo...........",
+        "..........obbo..........",
+        ".........obBBo..........",
+        "........obBcBo..........",
+        "........obBcBo..........",
+        ".......obBBcBo..........",
+        ".......oBBccBo..oo......",
+        "......oBBcccBo.obBo.....",
+        "......oBcBccBoobBBo.....",
+        ".....oBBcBccBBBcBo......",
+        ".....oBBcccccBBcBo......",
+        ".....oBcccccccBcBo......",
+        "....oBBccccccccBBo......",
+        "....oBBcccccccccBo......",
+        "....oBBcccccccccBo......",
+        "....oBBcccccccccBo......",
+        ".....oBBcccccccBo.......",
+        ".....oBBcccccccBo.......",
+        "......oBBcccccBo........",
+        ".......oBBcccBo.........",
+        "........oBBBBBo.........",
+        ".........ooooo..........",
+        "........................"
+      ]
+    }
+  ]
+}
