@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "weapon-shortsword-root",
+  "canvas": [
+    9,
+    19
+  ],
+  "palette": {
+    "o": "#30344e",
+    "b": "#805743",
+    "l": "#b67d51",
+    "g": "#f2c17b",
+    "m": "#bd9359",
+    "s": "#64738a",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-shortsword-root",
+      "duration_ms": 100,
+      "rows": [
+        ".........",
+        "o........",
+        "o........",
+        "o........",
+        "oooo.....",
+        "ooaoooooo",
+        "wwwwwwwww",
+        "wwwwwwwww",
+        "aaaaaaaaa",
+        "aaaaaaaaa",
+        "sssssssss",
+        "sssssssss",
+        "sssssssss",
+        "ooooooooo",
+        "o........",
+        "o........",
+        "o........",
+        "o........",
+        "........."
+      ]
+    }
+  ]
+}

@@ -179,11 +179,6 @@
     "width": 24,
     "height": 24
   },
-  "weapon-sword-master": {
-    "path": "assets/pixel-art/png/weapon-sword-master.png",
-    "width": 98,
-    "height": 23
-  },
   "weapon-dagger-master": {
     "path": "assets/pixel-art/png/weapon-dagger-master.png",
     "width": 32,
@@ -204,14 +199,64 @@
     "width": 32,
     "height": 32
   },
-  "weapon-longsword-master": {
-    "path": "assets/pixel-art/png/weapon-longsword-master.png",
-    "width": 130,
+  "weapon-sword-grip": {
+    "path": "assets/pixel-art/png/weapon-sword-grip.png",
+    "width": 21,
+    "height": 23
+  },
+  "weapon-sword-root": {
+    "path": "assets/pixel-art/png/weapon-sword-root.png",
+    "width": 10,
+    "height": 23
+  },
+  "weapon-sword-middle": {
+    "path": "assets/pixel-art/png/weapon-sword-middle.png",
+    "width": 2,
+    "height": 23
+  },
+  "weapon-sword-tip": {
+    "path": "assets/pixel-art/png/weapon-sword-tip.png",
+    "width": 19,
+    "height": 23
+  },
+  "weapon-longsword-grip": {
+    "path": "assets/pixel-art/png/weapon-longsword-grip.png",
+    "width": 26,
     "height": 21
   },
-  "weapon-shortsword-master": {
-    "path": "assets/pixel-art/png/weapon-shortsword-master.png",
-    "width": 63,
+  "weapon-longsword-root": {
+    "path": "assets/pixel-art/png/weapon-longsword-root.png",
+    "width": 12,
+    "height": 21
+  },
+  "weapon-longsword-middle": {
+    "path": "assets/pixel-art/png/weapon-longsword-middle.png",
+    "width": 2,
+    "height": 21
+  },
+  "weapon-longsword-tip": {
+    "path": "assets/pixel-art/png/weapon-longsword-tip.png",
+    "width": 20,
+    "height": 21
+  },
+  "weapon-shortsword-grip": {
+    "path": "assets/pixel-art/png/weapon-shortsword-grip.png",
+    "width": 19,
+    "height": 19
+  },
+  "weapon-shortsword-root": {
+    "path": "assets/pixel-art/png/weapon-shortsword-root.png",
+    "width": 9,
+    "height": 19
+  },
+  "weapon-shortsword-middle": {
+    "path": "assets/pixel-art/png/weapon-shortsword-middle.png",
+    "width": 2,
+    "height": 19
+  },
+  "weapon-shortsword-tip": {
+    "path": "assets/pixel-art/png/weapon-shortsword-tip.png",
+    "width": 14,
     "height": 19
   }
 }

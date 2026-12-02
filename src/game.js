@@ -1,4 +1,4 @@
-    (function () {
+    (async function () {
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
       const miniCanvas = document.getElementById('minimap-canvas');
@@ -214,13 +214,11 @@
         },
         sword: {
           id: 'sword',
-          appearanceId: 'sword',
           attackMotion: 'slash',
           acquisition: 'shop',
           element: 'metal',
           name: '剣',
           icon: '⚔️',
-          range: 75,
           halfAngle: Math.PI / 4,
           singleTargetOnly: false,
           nonTargetMult: 0.5,
@@ -299,7 +297,7 @@
         for (const [element, elementName] of Object.entries(ELEMENT_NAMES)) {
           const basic = family === 'sword' && element === 'metal';
           const id = basic ? 'sword' : family + '_' + element;
-          WEAPONS[id] = { ...standardSword, ...stats, id, family, element, appearanceId: family,
+          WEAPONS[id] = { ...standardSword, ...stats, id, family, element, gripId: family, bladeStyleId: family,
             name: stats.label + '剣・' + elementName, acquisition: basic ? 'shop' : 'dungeon' };
         }
       }
@@ -1047,9 +1045,6 @@
 
       // Pivot is the hand contact point in master pixels. Angles align the art to the aim.
       const WEAPON_ART = {
-        sword: { src: '{{PNG:weapon-sword-master}}', angle: 0, ...JSON.parse('{{BLADE:sword}}') },
-        longsword: { src: '{{PNG:weapon-longsword-master}}', angle: 0, ...JSON.parse('{{BLADE:longsword}}') },
-        shortsword: { src: '{{PNG:weapon-shortsword-master}}', angle: 0, ...JSON.parse('{{BLADE:shortsword}}') },
         dagger: { src: '{{PNG:weapon-dagger-master}}', angle: Math.PI / 4, ...JSON.parse('{{BLADE:dagger}}') },
         axe: { src: '{{PNG:weapon-axe-master}}', angle: Math.PI / 4, ...JSON.parse('{{BLADE:axe}}') },
         staff: { src: '{{PNG:weapon-staff-master}}', angle: Math.PI / 4, ...JSON.parse('{{BLADE:staff}}') },
@@ -1070,44 +1065,144 @@
         dark: { 0x64738a: [55,52,92], 0xa4bbc6: [129,98,167], 0xdef1e9: [207,175,228] },
         fire: { 0x64738a: [170, 58, 47], 0xa4bbc6: [246, 134, 59], 0xdef1e9: [255, 221, 133] }
       };
+      const MOTIONS = {
+        slash:     { start: -0.86, end: 0.86, grip: 9, extension: 4 },
+        longSlash: { start: -1.12, end: 0.94, grip: 8, extension: 5 },
+        snap:      { start: -0.28, end: 0.38, grip: 7, extension: 10 },
+        thrust:    { start: 0, end: 0, grip: 10, extension: 16 },
+        hew:       { start: -0.7, end: 0.62, grip: 15, extension: 18 },
+        staffSweep:{ start: -0.85, end: 0.85, grip: 18, extension: 20 },
+        shoot:     { start: 0, end: 0, grip: 15, extension: 2 }
+      };
+      async function loadPart(src) {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image;
+      }
+      const gripParts = {};
+      const bladeStyles = {};
+      async function loadSwordStyle(id, pivot, limits, gripURL, rootURL, middleURL, tipURL) {
+        const [grip, root, middle, tip] = await Promise.all(
+          [gripURL, rootURL, middleURL, tipURL].map(loadPart));
+        gripParts[id] = { image: grip, pivot };
+        bladeStyles[id] = { root, middle, tip, limits };
+      }
+      await Promise.all([
+        loadSwordStyle('sword', JSON.parse('{{GRIP:sword}}'), [65, 155],
+          '{{PNG:weapon-sword-grip}}', '{{PNG:weapon-sword-root}}', '{{PNG:weapon-sword-middle}}', '{{PNG:weapon-sword-tip}}'),
+        loadSwordStyle('longsword', JSON.parse('{{GRIP:longsword}}'), [85, 180],
+          '{{PNG:weapon-longsword-grip}}', '{{PNG:weapon-longsword-root}}', '{{PNG:weapon-longsword-middle}}', '{{PNG:weapon-longsword-tip}}'),
+        loadSwordStyle('shortsword', JSON.parse('{{GRIP:shortsword}}'), [53, 105],
+          '{{PNG:weapon-shortsword-grip}}', '{{PNG:weapon-shortsword-root}}', '{{PNG:weapon-shortsword-middle}}', '{{PNG:weapon-shortsword-tip}}'),
+      ]);
+      const swordShapes = new Map();
+
+      // Horizontal opaque runs with identical limits in adjacent rows form one rectangle.
+      function bladeRectangles(pixels, width, height) {
+        const rects = [];
+        let previous = new Map();
+        for (let y = 0; y < height; y++) {
+          const current = new Map();
+          let x = 0;
+          while (x < width) {
+            if (!pixels[4 * (y * width + x) + 3]) { x++; continue; }
+            const left = x++;
+            while (x < width && pixels[4 * (y * width + x) + 3]) x++;
+            const key = left + ':' + x;
+            let rect = previous.get(key);
+            if (rect) rect[3] = y + 1;
+            else { rect = [left, y, x, y + 1]; rects.push(rect); }
+            current.set(key, rect);
+          }
+          previous = current;
+        }
+        return rects;
+      }
+
+      function weaponArt(w) {
+        if (!w.bladeStyleId) return WEAPON_ART[w.appearanceId];
+        const grip = gripParts[w.gripId], style = bladeStyles[w.bladeStyleId];
+        const motion = MOTIONS[w.attackMotion];
+        const gripWidth = grip.image.width;
+        const tipX = Math.round(w.range - motion.grip - motion.extension + grip.pivot[0]);
+        const middleWidth = tipX - gripWidth - style.root.width - style.tip.width;
+        if (!Number.isFinite(w.range) || w.range < style.limits[0] || w.range > style.limits[1] || middleWidth < 1)
+          throw new RangeError('Invalid sword range: ' + w.id + ' (' + w.range + ')');
+        const key = [w.gripId, w.bladeStyleId, middleWidth].join(':');
+        if (swordShapes.has(key)) return swordShapes.get(key);
+
+        const image = document.createElement('canvas');
+        const height = Math.max(grip.image.height, style.root.height, style.middle.height, style.tip.height);
+        image.width = tipX;
+        image.height = height;
+        const axis = Math.floor(height / 2);
+        const offsetY = part => axis - Math.floor(part.height / 2);
+        const pivot = [grip.pivot[0], grip.pivot[1] + offsetY(grip.image)];
+        const paint = image.getContext('2d');
+        paint.imageSmoothingEnabled = false;
+        paint.drawImage(style.root, gripWidth, offsetY(style.root));
+        const tipStart = tipX - style.tip.width;
+        for (let x = gripWidth + style.root.width; x < tipStart; x += style.middle.width) {
+          const width = Math.min(style.middle.width, tipStart - x);
+          paint.drawImage(style.middle, 0, 0, width, style.middle.height,
+            x, offsetY(style.middle), width, style.middle.height);
+        }
+        paint.drawImage(style.tip, tipStart, offsetY(style.tip));
+        const rects = bladeRectangles(paint.getImageData(0, 0, tipX, height).data, tipX, height);
+        paint.drawImage(grip.image, 0, offsetY(grip.image));
+        const radius = Math.max(...rects.map(([l,t,r,b]) => Math.hypot(
+          Math.max(Math.abs(l-pivot[0]), Math.abs(r-pivot[0])),
+          Math.max(Math.abs(t-pivot[1]), Math.abs(b-pivot[1])))));
+        const art = { key, image, rects, radius, pivot, angle: 0, gripWidth };
+        swordShapes.set(key, art);
+        return art;
+      }
       const weaponImages = new Map();
 
       function weaponImage(weapon) {
-        const art = WEAPON_ART[weapon.appearanceId];
-        const key = weapon.appearanceId + ':' + weapon.element;
+        const art = weaponArt(weapon);
+        const key = (art.key || weapon.appearanceId) + ':' + weapon.element;
         if (weaponImages.has(key)) return weaponImages.get(key);
-        const image = new Image();
-        const entry = { image, url: art.src };
+        const image = art.image || new Image();
+        const entry = { key, image, url: art.src };
         weaponImages.set(key, entry);
         const palette = ELEMENT_PALETTES[weapon.element];
-        if (palette) {
-          image.onload = () => {
-            const surface = document.createElement('canvas');
-            surface.width = image.naturalWidth;
-            surface.height = image.naturalHeight;
-            const paint = surface.getContext('2d');
-            paint.drawImage(image, 0, 0);
-            const pixels = paint.getImageData(0, 0, surface.width, surface.height);
-            const bytes = pixels.data;
-            for (let i = 0; i < bytes.length; i += 4) {
-              const rgb = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
-              if (bytes[i + 3] && palette[rgb]) bytes.set(palette[rgb], i);
-            }
-            paint.putImageData(pixels, 0, 0);
-            entry.image = surface;
-            entry.url = surface.toDataURL();
+        function applyPalette() {
+          const surface = document.createElement('canvas');
+          surface.width = image.width;
+          surface.height = image.height;
+          const paint = surface.getContext('2d');
+          paint.drawImage(image, 0, 0);
+          const pixels = paint.getImageData(0, 0, surface.width, surface.height);
+          const bytes = pixels.data;
+          for (let i = 0; i < bytes.length; i += 4) {
+            const rgb = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
+            if (bytes[i + 3] && palette[rgb]) bytes.set(palette[rgb], i);
+          }
+          paint.putImageData(pixels, 0, 0);
+          entry.image = surface;
+          entry.url = surface.toDataURL();
+        }
+        if (art.image) {
+          if (palette) applyPalette();
+          else entry.url = image.toDataURL();
+        } else {
+          if (palette) image.onload = () => {
+            applyPalette();
             for (const icon of document.querySelectorAll('img[data-weapon-art]')) {
               if (icon.dataset.weaponArt === key) icon.src = entry.url;
             }
           };
+          image.src = art.src;
         }
-        image.src = art.src;
         return entry;
       }
 
       function weaponIcon(weapon) {
         const size = 24;
-        return `<img class="pixel-icon" data-weapon-art="${weapon.appearanceId}:${weapon.element}" src="${weaponImage(weapon).url}" style="width:${size}px;height:${size}px" alt="">`;
+        const entry = weaponImage(weapon);
+        return `<img class="pixel-icon" data-weapon-art="${entry.key}" src="${entry.url}" style="width:${size}px;height:${size}px" alt="">`;
       }
 
       const UI_ICON_URLS = {
@@ -1834,17 +1929,8 @@
       canvas.addEventListener('pointercancel', releasePointerHold);
 
       // Offset is the distance from actor centre to hand; angle is relative to aim.
-      const MOTIONS = {
-        slash:     { start: -0.86, end: 0.86, grip: 9, extension: 4 },
-        longSlash: { start: -1.12, end: 0.94, grip: 8, extension: 5 },
-        snap:      { start: -0.28, end: 0.38, grip: 7, extension: 10 },
-        thrust:    { start: 0, end: 0, grip: 10, extension: 16 },
-        hew:       { start: -0.7, end: 0.62, grip: 15, extension: 18 },
-        staffSweep:{ start: -0.85, end: 0.85, grip: 18, extension: 20 },
-        shoot:     { start: 0, end: 0, grip: 15, extension: 2 }
-      };
       function weaponPose(w, phase, t) {
-        const m = MOTIONS[w.attackMotion], art = WEAPON_ART[w.appearanceId];
+        const m = MOTIONS[w.attackMotion], art = weaponArt(w);
         let angle, grip;
         if (phase === 'stance') {
           angle = m.start * t;
@@ -1857,7 +1943,7 @@
           grip = m.grip;
         }
         angle += player.aimAngle;
-        return { x: player.x + grip * Math.cos(angle), y: player.y + 6 + grip * Math.sin(angle),
+        return { x: player.x + grip * Math.cos(angle), y: player.y + (w.bladeStyleId ? 0 : 6) + grip * Math.sin(angle),
           angle: angle + art.angle };
       }
       function bladeTouches(art, pose, enemy) {
@@ -1873,12 +1959,12 @@
       const swingVictims = new Set();
       let swingWeapon;
       function sweepBlade(w, from, to) {
-        const art = WEAPON_ART[w.appearanceId], motion = MOTIONS[w.attackMotion];
+        const art = weaponArt(w), motion = MOTIONS[w.attackMotion];
         const radius = art.radius + motion.grip + motion.extension;
         const steps = Math.max(1, Math.ceil((to-from) * (radius*Math.abs(motion.end-motion.start) + Math.PI*motion.extension)));
         const candidates = enemies.filter(en => !swingVictims.has(en.id) &&
           (!w.singleTargetOnly || en.id === player.targetId) &&
-          Math.hypot(en.x-player.x, en.y-player.y-6) <= radius + en.r);
+          Math.hypot(en.x-player.x, en.y-player.y-(w.bladeStyleId ? 0 : 6)) <= radius + en.r);
         if (!candidates.length) return;
         for (let i=0; i<=steps; i++) {
           const pose = weaponPose(w, 'swing', from + (to-from)*i/steps);
@@ -3399,9 +3485,24 @@
         if (player.atkState === 'stance' || player.atkState === 'swing' || player.atkState === 'recover') {
           const wp = swingWeapon || WEAPONS[player.weaponType];
           const duration = player.atkState === 'stance' ? wp.stanceTime : player.atkState === 'swing' ? wp.swingTime : wp.recoverTime;
-          const pose = weaponPose(wp, player.atkState, Math.max(0, Math.min(1, 1-player.atkTimer/duration)));
-          const art = WEAPON_ART[wp.appearanceId];
+          const progress = Math.max(0, Math.min(1, 1-player.atkTimer/duration));
+          const pose = weaponPose(wp, player.atkState, progress);
+          const art = weaponArt(wp);
           const sprite = weaponImage(wp).image;
+          if (art.gripWidth && player.atkState === 'swing') {
+            for (const lag of [0.08, 0.04]) {
+              if (progress < lag) continue;
+              const past = weaponPose(wp, 'swing', progress - lag);
+              const width = sprite.width - art.gripWidth;
+              ctx.save();
+              ctx.translate(past.x, past.y);
+              ctx.rotate(past.angle);
+              ctx.globalAlpha *= lag === 0.08 ? 0.10 : 0.18;
+              ctx.drawImage(sprite, art.gripWidth, 0, width, sprite.height,
+                art.gripWidth-art.pivot[0], -art.pivot[1], width, sprite.height);
+              ctx.restore();
+            }
+          }
           ctx.save();
           ctx.translate(pose.x, pose.y);
           ctx.rotate(pose.angle);
@@ -4046,6 +4147,7 @@
       }
 
       window.onload = function () {
+        window.onload = null;
         initMapChips();
         resizeCanvas();
         initHeroSprites();
@@ -4055,4 +4157,5 @@
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(loop);
       };
+      if (document.readyState === 'complete') window.onload();
     })();

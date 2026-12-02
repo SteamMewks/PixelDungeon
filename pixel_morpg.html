@@ -1172,7 +1172,7 @@
   </div>
 
   <script>
-    (function () {
+    (async function () {
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
       const miniCanvas = document.getElementById('minimap-canvas');
@@ -1388,13 +1388,11 @@
         },
         sword: {
           id: 'sword',
-          appearanceId: 'sword',
           attackMotion: 'slash',
           acquisition: 'shop',
           element: 'metal',
           name: '剣',
           icon: '⚔️',
-          range: 75,
           halfAngle: Math.PI / 4,
           singleTargetOnly: false,
           nonTargetMult: 0.5,
@@ -1473,7 +1471,7 @@
         for (const [element, elementName] of Object.entries(ELEMENT_NAMES)) {
           const basic = family === 'sword' && element === 'metal';
           const id = basic ? 'sword' : family + '_' + element;
-          WEAPONS[id] = { ...standardSword, ...stats, id, family, element, appearanceId: family,
+          WEAPONS[id] = { ...standardSword, ...stats, id, family, element, gripId: family, bladeStyleId: family,
             name: stats.label + '剣・' + elementName, acquisition: basic ? 'shop' : 'dungeon' };
         }
       }
@@ -2221,9 +2219,6 @@
 
       // Pivot is the hand contact point in master pixels. Angles align the art to the aim.
       const WEAPON_ART = {
-        sword: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGIAAAAXCAYAAADwSpp8AAABrklEQVR4nO2ZLU/DQBjH/yO4Jsh5RkIwW0bSTZAOkKh9BPoJUEOwT8DEmuBRKBwCNUMyRoMYEwQcCQRHgiRBD3Xl7npt72UCuudndndpm1t/9zz3UoD4E1RMb2j63bnc9ji7Nn4OIbJic9MkqiMKPUShB0AthzDDSgQPk0G4YSVit/eMVqMmtFFUuGEsQjUfUIpyx2qSbfrdeRR6aDVqeHh6S9p7F98L61gZMFnECBfyIzrvIey6SVQXRAC/Mq5uznE/fdXtR+kY9gdJWUdIBRAFRKGnPbJVUfGxdQQA2Glv6Pb5X1M02HSFJCLk1c9d/JmU25trmL58peqdoJoSAQDrh2caf6H88JJ4IUBayipfUb3UPJgs1X3LnJZUHJ+eJOVhf5BkISZEWDXxL7MTVAFkR0MeJCGb8SiGvxcIYgApInj41FSEHA3jUWzYveVhdhsLv4xMEQx59PN1FjVEPvsHQeGk7bxqkrl837boajmRR33hqolhuo9QiaBNnYjups5pZy3DJNCxuDnOp68MkuCGsQjVwR5JcMcqIlRpiSS44ZyaaHJeDPTNmiB4fgDLoMFz4EkSnQAAAABJRU5ErkJggg==', angle: 0, ...JSON.parse('{"pivot":[11,11],"rects":[[22,7,86,8],[21,8,88,9],[21,9,90,10],[21,10,93,11],[21,11,95,12],[21,12,92,13],[21,13,90,14],[21,14,87,15]]}') },
-        longsword: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIIAAAAVCAYAAACKYDYGAAABnklEQVR4nO2asU7CUBSGf4xbE0ceABLjAnGADqREExcnB1+gk6OTDPAEMNAncPIFHJxcTBSJAzAYRhNZTRxNnHW65fZSKqVHyk3+L2lybwknJOfruefeAhACoCAR5LB29mPee53cicQmm2FHKtAgqCDwHQS+AyBeDrK9iIkwns5Qr5YAgDJYiJgIVzffkbmSgdiBiAiqH9CrgoJVwQ4iDZ2etLTNnvruIKhgPJ2F981KQeSRaMwLQFSAwHcyJS/wHdSrpVgZbh+u8TJ6Xzs2WaTf6SV+vqokoQjmmv48/AzH7v4eRm9fK82bXnFBBAD4OLhEwy2v8puIEOcnF5F5khS7+iQugWlRApmxGm6Z1WDDtLrtcNzv9BLPeyLNop64plcEkK4aJEEJ8qXVbaN25IWXLglgVAQdfWlYB7OyPN4PM8Uj2Tg+9TB5mudAHwMJIijMp/2vuaokJH/iEr+sT/iXXYMJt5D5kWrXoJA4RzBFUBLwJdR2I5acuC0oJbAHkSPmpGNkSmAHYi+dllUDYgdiIuhwSbAP/kOJEDLnFxxuveuVsFtFAAAAAElFTkSuQmCC', angle: 0, ...JSON.parse('{"pivot":[16,10],"rects":[[27,7,112,8],[26,8,117,9],[26,9,122,10],[26,10,127,11],[26,11,123,12],[26,12,119,13]]}') },
-        shortsword: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAAATCAYAAAAnMdWSAAABXUlEQVR4nGNgGMGAkRLNBiZ+/9HFLpzZRJGZ9AQs5GqEefxQry7D6Uv3GBgYGBiKF36lkrPoA5go0dwbz00tdwwIICuJEhvrgz0LoCR75DxMyOHosb5u72yGIOdUBgYGBoaS9gqGnsoOrGUCrQEpAc7IwIDq6d54bqLyLnKsP9fIZbAyUybdpWSCY6fuYhXvqewgSj8sgOAxjxyTvfHcDIePvILzzdT4GE7d+gTn29qIoRhGT4/js2/d3tk4AwYGkAMIJdmb6inBYxMfwKaOkKUDDbClCpTSHtlDsNglFOsMDIPf4wd2HGEwsbdhYGBALRNw1vPIyZ6Q+IEdRyh2IC3BmYPY3UewkYMc60MJoHsYWy1AdmmPXEAuf2BIgTOpC5A9TajaQ5Ektp43MPH7j17PD6amLbF1PUUtPOQAgHl+sLfqkAFZbXtsHhyK7XyKOjaDKamTA0Z0f35EAwCJ5pYJowxUtgAAAABJRU5ErkJggg==', angle: 0, ...JSON.parse('{"pivot":[7,9],"rects":[[21,5,22,6],[17,6,51,7],[17,7,60,8],[17,8,58,9],[17,9,57,10],[17,10,55,11],[17,11,54,12],[17,12,52,13]]}') },
         dagger: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABhElEQVR4nO2VvUrDUBiG36hbQS9CcCtkCOKUXYTgdTj2OHgFOrWji/cgJVMXoZZSJGQoZBNyEQouLnGQL56/JF9O0iz2hcJp2uR5vnznB9jnv8cbEuYHUUHjbRp7AHAwNPz24U65fjQU2AbfuYBe9XKxRvq63q2AXDEAPL88YZPkWC7+wNT/3gRsUMomycuxXn0vAgSXoTq8qnqg4yrgwJviLMCFU/W21w+0aIFtE+HC9ftaCcjg1XSMUGTGpNPhOriqeoCxFftBVKymY+VaKDKj+ia4rXqAOQdCkSnfdSFXOMA8jOiV6+D4+6ocu8DZAnUSk/jE+C8XDjBbQPDr0y/jt1n04QxnCRD8/vIQ52fHmD2+VUq0hTcKyHAASN4/f4E1Em3gtQJVcACY5yNjZbjGKqDD5czzUTkORdZZRBHwg6iwzXaqnuDbNPboQyKuUfpl2/Wo3zJcf4jtnODGOAtCkRlrvQ7uApWjtMD2oMnNRWcIW4BCPe1jkjXFWlWXnu7TNj8M2/G57ioG6wAAAABJRU5ErkJggg==', angle: Math.PI / 4, ...JSON.parse('{"pivot":[8,24],"rects":[[28,5,29,6],[27,6,29,7],[25,7,28,8],[24,8,28,9],[21,9,27,10],[18,10,27,11],[17,11,27,12],[16,12,26,13],[15,13,26,14],[15,14,25,15],[14,15,24,16],[14,16,23,17],[15,17,22,18],[16,18,21,19],[17,19,20,20],[18,20,19,21]]}') },
         axe: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACF0lEQVR4nOWWMWvbQBiGH6elSyCB/AVBB4MhQzDBiODBg4tB5HdkTDSoQ9YokLpjpv6IIChk6BCEKUV4MBQ6mPhPGLJ4SYfwyafTSTopdij0XXS+O3/v+73ffSfB/47WW5AcHnnPMp5NowznzlsIAPDDICcG4H3dQGXZmNZkrtd18MOAL5+vM/EaOWDKRsanzlP6W+Zkf6/r5P7XuASqCAl49ekdIkKEVImvJUCvnwQTcnfQpvtxD4C7xW5uD6xLIajtgB7QDwPicQd30AZIn+reh/tJYbxXdYEEjlajzPz52THxuFNJDg26QEV/6K4JhiO8D9/TtWg1qiRvJEBtIz8M6A9d4CVTz1vvsyGHmiWYTaOW2vsH8Q0H8Q3w4sZ5tA+QPgUiEuBnssisNb6IpOUAHr9dcrfYxQ8DohXAOvv+0E37X8hVF2u/Cw6PvGeVPJkv05YT+GHAw/0kQy4ChFycfNU9kMyX6Vi/llXbhdy017oEJusBY/aCXtfJEOvvAWsBJnLV+tk0aunuqOQqse6UtQM6uSmgmr1OrhNbC9AzE+jW6yjLWkVpF9hYXya0jFhQ6YCN9bZkJhS2YVHLVVm/EQFVLdc0WxMKv+ls6r4J5M5APO4w+fEnQy7YNDkUlMAdtDNfNpuuu4pcCcR6VcDJxe+tZA8GB5L5kmS+5Ovtr5R8myg8hKfO09YOXqEAk5Btkv8T+At0ERe1KCFw2QAAAABJRU5ErkJggg==', angle: Math.PI / 4, ...JSON.parse('{"pivot":[7,25],"rects":[[26,3,27,4],[26,4,28,5],[13,5,14,6],[25,5,28,6],[13,6,15,7],[25,6,29,7],[13,7,16,8],[24,7,30,8],[12,8,17,9],[23,8,30,10],[12,9,18,10],[12,10,19,11],[22,10,30,12],[15,11,19,12],[17,12,20,13],[21,12,30,13],[19,13,29,14],[21,14,28,16],[20,16,27,17],[20,17,25,18],[19,18,24,19],[19,19,22,20]]}') },
         staff: { src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABlUlEQVR4nN2XPUvDQBjH/76AQvd+AEeh4qDgULvo4uLgF3BycTSTQ1fpYBxd7OIXEHFyULA1FIkZxIKDNP0AjoKzDuXOe3kuxuSeCP6XHint7/c8d5dcgD/OFNcfL69sf4rxU3Ll5Exzwi9uzywZM947YMIBYGdjT47NbpQSMNtMwQdxKsfHhx1LpPQU9MOGJqPC1dxdRwCAcLemXfeyBvphQ4oM4lRWLT4FnArLInTBzeq9CLSCoRyLLoio8KRHd6G0gFnVqNvGqNvWriW9iKzei4CZg/01rDfrUiILDnjahgKwurSgff/4PLZ+E5x/APjehoUFBPxoawYAMFeflxIUmIIDJadAwAHgPnoDQFftghcWMO/t8eu7BskLB4DZonC1egpmxvVE/NUaoOCi+su0lglyJfcUcMBzC3DBcwlwwn8U4IZnClQBzxSoAu4UcB0ifcNJAVfrOeCAcidUq6ZazwHXBIDJiSa6ebHgonqOWM+C5uaiIvDA1noR5y44OeWHWwKtYCgPmVXAAeJpmPel8t/kC9R/8mQuqorPAAAAAElFTkSuQmCC', angle: Math.PI / 4, ...JSON.parse('{"pivot":[5,26],"rects":[[23,2,24,3],[22,3,25,4],[21,4,27,5],[16,5,17,6],[20,5,27,8],[16,6,19,8],[17,8,26,9],[17,9,20,10],[22,9,25,10],[17,10,21,11],[23,10,24,11],[19,11,23,12],[20,12,21,13]]}') },
@@ -2244,44 +2239,144 @@
         dark: { 0x64738a: [55,52,92], 0xa4bbc6: [129,98,167], 0xdef1e9: [207,175,228] },
         fire: { 0x64738a: [170, 58, 47], 0xa4bbc6: [246, 134, 59], 0xdef1e9: [255, 221, 133] }
       };
+      const MOTIONS = {
+        slash:     { start: -0.86, end: 0.86, grip: 9, extension: 4 },
+        longSlash: { start: -1.12, end: 0.94, grip: 8, extension: 5 },
+        snap:      { start: -0.28, end: 0.38, grip: 7, extension: 10 },
+        thrust:    { start: 0, end: 0, grip: 10, extension: 16 },
+        hew:       { start: -0.7, end: 0.62, grip: 15, extension: 18 },
+        staffSweep:{ start: -0.85, end: 0.85, grip: 18, extension: 20 },
+        shoot:     { start: 0, end: 0, grip: 15, extension: 2 }
+      };
+      async function loadPart(src) {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image;
+      }
+      const gripParts = {};
+      const bladeStyles = {};
+      async function loadSwordStyle(id, pivot, limits, gripURL, rootURL, middleURL, tipURL) {
+        const [grip, root, middle, tip] = await Promise.all(
+          [gripURL, rootURL, middleURL, tipURL].map(loadPart));
+        gripParts[id] = { image: grip, pivot };
+        bladeStyles[id] = { root, middle, tip, limits };
+      }
+      await Promise.all([
+        loadSwordStyle('sword', JSON.parse('[11, 11]'), [65, 155],
+          'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAXCAYAAADk3wSdAAABHElEQVR4nGNgoAFgJFWDgYnff3SxC2c2oZjDRI5LDvXqMvTGczP0xnNjtYgsQ5EBzGCKDbUrvsxgqqeEIobsWpINRQ8/BgYGjGAg2/unL91DcS2ywSiGGpj4/YdhQoYWL/yKIQYzmBHZ2TAJbBqwgd54bgZTPSWG05fuwcWea+QysKDbAmMfPvIKzjdT42M4desTFj5mzEvemIwapugxSggcPvIKI2wZGNAiCtkbtjZiBFyJG+CMfWTvEwLIjsFrKAyguwqZD/MNOoBHFCzGEbGPGQnowNYGU2z5A0PUUgo5aWHLOejqsOX74oVfSS/6YIbiMpCBgQqlFLqBF85sYiTZUGxZGNlABgYyXYrN68hxQLH3sZUTNKmjaAIAY1N4uJCO17UAAAAASUVORK5CYII=', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAXCAYAAAAyet74AAAAVklEQVR4nGNgGImA0cDE7z8xClkYGBgY1u2dzXDs1F38Ji7Zfey/lZkyYavvfXxJvNWErGVgYGBgIkYRAwMDA8uBHUeIUshElCpSFLKcOUic1aMALwAAu0EXE7XdJvIAAAAASUVORK5CYII=', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAXCAYAAAAhrZ4MAAAAPUlEQVR4nGNgIAcwGpj4/WdgYGBgXLL7GIRx7+PL/wwMDAxMMDUsx07dZUAVObDjCKoIQurMwSNkuQQNAABBhQ+eWOIALQAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAXCAYAAADpwXTaAAAAhElEQVR4nGNgGAXDBzAamPj9J0bhhTObGAkatmT3MYKG9VR2EGUo472PL+GGHTt1lyJDUQzDB5AtQjYU2WCivIkPIBvMRIlBB3YcYTCxt2Eoaa9gYGBgYGBMKe4i22VnDh5B4bOQaoCDhw3OiCDaMJgrYDS22GRBdyo+QEzCHQWjAAsAALD2PQaxhnfmAAAAAElFTkSuQmCC'),
+        loadSwordStyle('longsword', JSON.parse('[16, 10]'), [85, 180],
+          'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAVCAYAAABYHP4bAAABB0lEQVR4nL2Vuw2DMBCGjygdUsoMQJEORAGpYAVW8BDM4SFYgRECVaBAlCkYgDISNamO+BkIOvFX3An7u5dtgIPkUGwSRtms+rq2lPY+UYAAAB7cB85c4Mw1wslATT9AHHgAAEYYGSgvJslGGCkI+yFmhcKsHJNTXLxVuPbBfWj6YfFjpo4K4MzVyvCPOHMhDjwNdhZ/EL+relzs++0Cz9d7oy33BveTeqTWd4+qejT2SgKJ6abJ1RDtum2TderE0u2RGPRPEEqNds3GSqhahgEn7Tt1elO3KE10X15M9OdIvRGkc0ShMMpmG6RrS4fkCjI9EyisDNmlassGRQYyQcQ+H/bCHqYPyqGDh5Uk3yIAAAAASUVORK5CYII=', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAVCAYAAAByrA+0AAAAV0lEQVR4nGNgGAWEAaOBid9/UjSwMDAwMKzbO5vh2Km7xNmwZPex/1ZmysQ76d7Hl/+JNZ2BgYGBiRTFDAwMDCwHdhwhSQMTSaoZGBhYzhwkzYZRQBMAAOHWFw0txujLAAAAAElFTkSuQmCC', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAVCAYAAABsZT8HAAAAPklEQVR4nGNgIAcwGpj4/WdgYGBgXLL7GIRx7+PL/wwMDAwsx07dZWBgYGBggilmObDjCJrImYNHyLIXDQAAe1sPmiqoiLQAAAAASUVORK5CYII=', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAVCAYAAABG1c6oAAAAdUlEQVR4nGNgGAXDHzAamPj9Rxe8cGYTI9kGLtl9DMXAnsoOvBoIWcZ47+NLDBfiAkHOqQQNx3AhsQCXT8g2kIGBgeHAjiNwtoOHDUNPZQcDC7IgKcDBw4bhzEGEXhibhRRDsBmAHo4syIqIAZQkqVEwCnAAAJxkMacvd8a1AAAAAElFTkSuQmCC'),
+        loadSwordStyle('shortsword', JSON.parse('[7, 9]'), [53, 105],
+          'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAATCAYAAAByUDbMAAAA+ElEQVR4nGNgoCJgpESzgYnff6oYBjPoUK8uw+lL9xgYGBgYmChxWW88NwqfLMNgrjLVU4K7qnjhVwYWbIoYGBgYLpzZhDcI0F21bu9siGHIhvTGczMUL/yKEbjoANlVzzVyGRQZGBAuQ7apN56b4fCRV3C+mRofw6lbn+B8WxsxFIOtzJQZGBjQwsxUTwmfY7C6CgaOnbqLahiyApjthFwFM4iBgQE1ApABsjcJiR/YcYSBgYGIpIHsKkKAkYEBe2wSAsgRtvyBIcIwGCA2nRmY+P1HT2fFC7+SlzdhliIbWLzwK3nZCZure+O5Kcvo6GFL1fKMqgAAinJeGnAYTssAAAAASUVORK5CYII=', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAATCAYAAABC3CftAAAAT0lEQVR4nGNgIAYYmPj9J6SGiRiDiFLEiG7dhTObGHEqKmmvYOip7MBu0r2PL6njcJZjp+4SVEScSQd2HKGOScRZd+YgYevoHMFEKSIKAAA/0RbmW0yAjwAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAATCAYAAAC6PNwaAAAAN0lEQVR4nGNgIAEwGpj4/WdgYGBgvPfx5X8GBgYGJpgUy7FTdxlQRQ7sOIIqgpA6c/AIKfZCAACVGgx5SHMwEwAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAATCAYAAACgADyUAAAAbElEQVR4nGNgGAU4AaOBid9/dMELZzYxEtS4ZPcxFI09lR3E2Xjv40sMG4+duotXU09lBwMLIUW4XMNErKYDO44wmNjbMDAwQMKA5cCOI0RpPHMQVR0LKYqRQxurRmQNuKKGBd1UQhpGAREAAOdfLB0zFq03AAAAAElFTkSuQmCC'),
+      ]);
+      const swordShapes = new Map();
+
+      // Horizontal opaque runs with identical limits in adjacent rows form one rectangle.
+      function bladeRectangles(pixels, width, height) {
+        const rects = [];
+        let previous = new Map();
+        for (let y = 0; y < height; y++) {
+          const current = new Map();
+          let x = 0;
+          while (x < width) {
+            if (!pixels[4 * (y * width + x) + 3]) { x++; continue; }
+            const left = x++;
+            while (x < width && pixels[4 * (y * width + x) + 3]) x++;
+            const key = left + ':' + x;
+            let rect = previous.get(key);
+            if (rect) rect[3] = y + 1;
+            else { rect = [left, y, x, y + 1]; rects.push(rect); }
+            current.set(key, rect);
+          }
+          previous = current;
+        }
+        return rects;
+      }
+
+      function weaponArt(w) {
+        if (!w.bladeStyleId) return WEAPON_ART[w.appearanceId];
+        const grip = gripParts[w.gripId], style = bladeStyles[w.bladeStyleId];
+        const motion = MOTIONS[w.attackMotion];
+        const gripWidth = grip.image.width;
+        const tipX = Math.round(w.range - motion.grip - motion.extension + grip.pivot[0]);
+        const middleWidth = tipX - gripWidth - style.root.width - style.tip.width;
+        if (!Number.isFinite(w.range) || w.range < style.limits[0] || w.range > style.limits[1] || middleWidth < 1)
+          throw new RangeError('Invalid sword range: ' + w.id + ' (' + w.range + ')');
+        const key = [w.gripId, w.bladeStyleId, middleWidth].join(':');
+        if (swordShapes.has(key)) return swordShapes.get(key);
+
+        const image = document.createElement('canvas');
+        const height = Math.max(grip.image.height, style.root.height, style.middle.height, style.tip.height);
+        image.width = tipX;
+        image.height = height;
+        const axis = Math.floor(height / 2);
+        const offsetY = part => axis - Math.floor(part.height / 2);
+        const pivot = [grip.pivot[0], grip.pivot[1] + offsetY(grip.image)];
+        const paint = image.getContext('2d');
+        paint.imageSmoothingEnabled = false;
+        paint.drawImage(style.root, gripWidth, offsetY(style.root));
+        const tipStart = tipX - style.tip.width;
+        for (let x = gripWidth + style.root.width; x < tipStart; x += style.middle.width) {
+          const width = Math.min(style.middle.width, tipStart - x);
+          paint.drawImage(style.middle, 0, 0, width, style.middle.height,
+            x, offsetY(style.middle), width, style.middle.height);
+        }
+        paint.drawImage(style.tip, tipStart, offsetY(style.tip));
+        const rects = bladeRectangles(paint.getImageData(0, 0, tipX, height).data, tipX, height);
+        paint.drawImage(grip.image, 0, offsetY(grip.image));
+        const radius = Math.max(...rects.map(([l,t,r,b]) => Math.hypot(
+          Math.max(Math.abs(l-pivot[0]), Math.abs(r-pivot[0])),
+          Math.max(Math.abs(t-pivot[1]), Math.abs(b-pivot[1])))));
+        const art = { key, image, rects, radius, pivot, angle: 0, gripWidth };
+        swordShapes.set(key, art);
+        return art;
+      }
       const weaponImages = new Map();
 
       function weaponImage(weapon) {
-        const art = WEAPON_ART[weapon.appearanceId];
-        const key = weapon.appearanceId + ':' + weapon.element;
+        const art = weaponArt(weapon);
+        const key = (art.key || weapon.appearanceId) + ':' + weapon.element;
         if (weaponImages.has(key)) return weaponImages.get(key);
-        const image = new Image();
-        const entry = { image, url: art.src };
+        const image = art.image || new Image();
+        const entry = { key, image, url: art.src };
         weaponImages.set(key, entry);
         const palette = ELEMENT_PALETTES[weapon.element];
-        if (palette) {
-          image.onload = () => {
-            const surface = document.createElement('canvas');
-            surface.width = image.naturalWidth;
-            surface.height = image.naturalHeight;
-            const paint = surface.getContext('2d');
-            paint.drawImage(image, 0, 0);
-            const pixels = paint.getImageData(0, 0, surface.width, surface.height);
-            const bytes = pixels.data;
-            for (let i = 0; i < bytes.length; i += 4) {
-              const rgb = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
-              if (bytes[i + 3] && palette[rgb]) bytes.set(palette[rgb], i);
-            }
-            paint.putImageData(pixels, 0, 0);
-            entry.image = surface;
-            entry.url = surface.toDataURL();
+        function applyPalette() {
+          const surface = document.createElement('canvas');
+          surface.width = image.width;
+          surface.height = image.height;
+          const paint = surface.getContext('2d');
+          paint.drawImage(image, 0, 0);
+          const pixels = paint.getImageData(0, 0, surface.width, surface.height);
+          const bytes = pixels.data;
+          for (let i = 0; i < bytes.length; i += 4) {
+            const rgb = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
+            if (bytes[i + 3] && palette[rgb]) bytes.set(palette[rgb], i);
+          }
+          paint.putImageData(pixels, 0, 0);
+          entry.image = surface;
+          entry.url = surface.toDataURL();
+        }
+        if (art.image) {
+          if (palette) applyPalette();
+          else entry.url = image.toDataURL();
+        } else {
+          if (palette) image.onload = () => {
+            applyPalette();
             for (const icon of document.querySelectorAll('img[data-weapon-art]')) {
               if (icon.dataset.weaponArt === key) icon.src = entry.url;
             }
           };
+          image.src = art.src;
         }
-        image.src = art.src;
         return entry;
       }
 
       function weaponIcon(weapon) {
         const size = 24;
-        return `<img class="pixel-icon" data-weapon-art="${weapon.appearanceId}:${weapon.element}" src="${weaponImage(weapon).url}" style="width:${size}px;height:${size}px" alt="">`;
+        const entry = weaponImage(weapon);
+        return `<img class="pixel-icon" data-weapon-art="${entry.key}" src="${entry.url}" style="width:${size}px;height:${size}px" alt="">`;
       }
 
       const UI_ICON_URLS = {
@@ -3008,17 +3103,8 @@
       canvas.addEventListener('pointercancel', releasePointerHold);
 
       // Offset is the distance from actor centre to hand; angle is relative to aim.
-      const MOTIONS = {
-        slash:     { start: -0.86, end: 0.86, grip: 9, extension: 4 },
-        longSlash: { start: -1.12, end: 0.94, grip: 8, extension: 5 },
-        snap:      { start: -0.28, end: 0.38, grip: 7, extension: 10 },
-        thrust:    { start: 0, end: 0, grip: 10, extension: 16 },
-        hew:       { start: -0.7, end: 0.62, grip: 15, extension: 18 },
-        staffSweep:{ start: -0.85, end: 0.85, grip: 18, extension: 20 },
-        shoot:     { start: 0, end: 0, grip: 15, extension: 2 }
-      };
       function weaponPose(w, phase, t) {
-        const m = MOTIONS[w.attackMotion], art = WEAPON_ART[w.appearanceId];
+        const m = MOTIONS[w.attackMotion], art = weaponArt(w);
         let angle, grip;
         if (phase === 'stance') {
           angle = m.start * t;
@@ -3031,7 +3117,7 @@
           grip = m.grip;
         }
         angle += player.aimAngle;
-        return { x: player.x + grip * Math.cos(angle), y: player.y + 6 + grip * Math.sin(angle),
+        return { x: player.x + grip * Math.cos(angle), y: player.y + (w.bladeStyleId ? 0 : 6) + grip * Math.sin(angle),
           angle: angle + art.angle };
       }
       function bladeTouches(art, pose, enemy) {
@@ -3047,12 +3133,12 @@
       const swingVictims = new Set();
       let swingWeapon;
       function sweepBlade(w, from, to) {
-        const art = WEAPON_ART[w.appearanceId], motion = MOTIONS[w.attackMotion];
+        const art = weaponArt(w), motion = MOTIONS[w.attackMotion];
         const radius = art.radius + motion.grip + motion.extension;
         const steps = Math.max(1, Math.ceil((to-from) * (radius*Math.abs(motion.end-motion.start) + Math.PI*motion.extension)));
         const candidates = enemies.filter(en => !swingVictims.has(en.id) &&
           (!w.singleTargetOnly || en.id === player.targetId) &&
-          Math.hypot(en.x-player.x, en.y-player.y-6) <= radius + en.r);
+          Math.hypot(en.x-player.x, en.y-player.y-(w.bladeStyleId ? 0 : 6)) <= radius + en.r);
         if (!candidates.length) return;
         for (let i=0; i<=steps; i++) {
           const pose = weaponPose(w, 'swing', from + (to-from)*i/steps);
@@ -4573,9 +4659,24 @@
         if (player.atkState === 'stance' || player.atkState === 'swing' || player.atkState === 'recover') {
           const wp = swingWeapon || WEAPONS[player.weaponType];
           const duration = player.atkState === 'stance' ? wp.stanceTime : player.atkState === 'swing' ? wp.swingTime : wp.recoverTime;
-          const pose = weaponPose(wp, player.atkState, Math.max(0, Math.min(1, 1-player.atkTimer/duration)));
-          const art = WEAPON_ART[wp.appearanceId];
+          const progress = Math.max(0, Math.min(1, 1-player.atkTimer/duration));
+          const pose = weaponPose(wp, player.atkState, progress);
+          const art = weaponArt(wp);
           const sprite = weaponImage(wp).image;
+          if (art.gripWidth && player.atkState === 'swing') {
+            for (const lag of [0.08, 0.04]) {
+              if (progress < lag) continue;
+              const past = weaponPose(wp, 'swing', progress - lag);
+              const width = sprite.width - art.gripWidth;
+              ctx.save();
+              ctx.translate(past.x, past.y);
+              ctx.rotate(past.angle);
+              ctx.globalAlpha *= lag === 0.08 ? 0.10 : 0.18;
+              ctx.drawImage(sprite, art.gripWidth, 0, width, sprite.height,
+                art.gripWidth-art.pivot[0], -art.pivot[1], width, sprite.height);
+              ctx.restore();
+            }
+          }
           ctx.save();
           ctx.translate(pose.x, pose.y);
           ctx.rotate(pose.angle);
@@ -5220,6 +5321,7 @@
       }
 
       window.onload = function () {
+        window.onload = null;
         initMapChips();
         resizeCanvas();
         initHeroSprites();
@@ -5229,6 +5331,7 @@
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(loop);
       };
+      if (document.readyState === 'complete') window.onload();
     })();
   </script>
 </body>

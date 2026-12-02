@@ -164,6 +164,16 @@ def weapon_grid(match):
     return json.dumps({"pivot": data["pivot"], "rects": rects}, separators=(",", ":"))
 
 
+def grip_pivot(match):
+    name = match[1]
+    data = json.loads((ROOT / "assets/pixel-art/source" / f"weapon-{name}-grip.json").read_text())
+    pivot = data["pivot"]
+    if len(pivot) != 2 or any(type(n) is not int or not 0 <= n < size
+                              for n, size in zip(pivot, data["canvas"])):
+        raise ValueError(f"{name}: invalid grip pivot")
+    return json.dumps(pivot)
+
+
 def build():
     html = (ROOT / "src/index.html").read_text(encoding="utf-8")
     for marker, filename, tag in (
@@ -178,6 +188,7 @@ def build():
         html = html.replace(marker, contents, 1)
 
     html = re.sub(r"\{\{BLADE:([a-z]+)\}\}", weapon_grid, html)
+    html = re.sub(r"\{\{GRIP:([a-z]+)\}\}", grip_pivot, html)
     html = embed_pngs(html)
     parser = OfflineHTMLParser()
     parser.feed(html)
