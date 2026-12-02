@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "action-reload-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "g": "#95b6c3",
+    "t": "#f4c386",
+    "a": "#cc985d"
+  },
+  "frames": [
+    {
+      "name": "action-reload-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        ".......kkkkkkkkkk.......",
+        "......kkaaaaaaaakk..kkk.",
+        ".....kkatttttttaakkkkak.",
+        "....kkatttaaaaaaaaakaak.",
+        "...kkattaaaaaaaaaaaaaak.",
+        "...kattaakkkkkkaaaaaaak.",
+        "...ktaaakk....kkaaaaaak.",
+        "..kkaaakk.....kaaaaaaak.",
+        "..kaakkk.....kkaaaaaaak.",
+        "..kakkkkkkkk.kaaaaaaaak.",
+        "..kggggggggk.kkkkkkkkkk.",
+        "..kgggggggkk.....kkkgk..",
+        "..kggggggkk.....kkggkk..",
+        "..kgggggggkkkkkkkgggk...",
+        "..kggggggggggggggggkk...",
+        "..kggkkggggggggggggk....",
+        "..kgkkkkgggggggggkkk....",
+        "..kkk..kkkkkkkgkkk......",
+        ".............kkk........",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

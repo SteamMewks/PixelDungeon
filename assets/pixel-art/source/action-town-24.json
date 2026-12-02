@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "action-town-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "t": "#f4c386",
+    "b": "#855138",
+    "R": "#e85852"
+  },
+  "frames": [
+    {
+      "name": "action-town-24",
+      "rows": [
+        "........................",
+        "........................",
+        ".........kkkkkkk........",
+        "........kkbbbbbkk.......",
+        ".......kkbbRRRbbkk......",
+        "......kkbbRRRRRbbkk.....",
+        ".....kkbbRRRRRRRbbk.....",
+        "....kkbbRRRRRRRRRbkk....",
+        "...kkbRRRRRRRRRRRRbkk...",
+        "..kkbRRRRRRRRRRRRRRbkk..",
+        ".kkbRbbbbbbbbbbbbbbbbkk.",
+        ".kbbbbbbbbbbbbbbbbbbbbk.",
+        ".kkkktttttttttttttkkkkk.",
+        "....ktttttttttbtttk.....",
+        "....ktttttbbbbbtttk.....",
+        "....ktttttbbbbbtttkk....",
+        "....ktttttbbbbbttttk....",
+        "....ktttttbbbbbttttk....",
+        "....ktttttbbbbbttttk....",
+        "....ktttttbbbbbttttk....",
+        "....ktttttbbbbbttttk....",
+        "....kkkkkkkkkkkkkkkk....",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

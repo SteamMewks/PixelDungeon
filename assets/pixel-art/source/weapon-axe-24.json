@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "weapon-axe-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "g": "#95b6c3",
+    "w": "#f9f1d7",
+    "a": "#cc985d",
+    "b": "#855138"
+  },
+  "frames": [
+    {
+      "name": "weapon-axe-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        ".......kkk....kkkkkk....",
+        ".......kgkk..kkbkkgkk...",
+        ".......kggkkkkaabgwgk...",
+        ".......kkgggkaabbgwwkk..",
+        "........kgggggggggwwgkk.",
+        "........kgggggggggwwwgk.",
+        "........kkggggggggwwwgk.",
+        ".........kggggggggwwgkk.",
+        "........kkaabbggggwwgk..",
+        ".......kkaabbkgggwwggk..",
+        ".......kaaabkkgggwggkk..",
+        "......kkaabbkgggwgkkk...",
+        ".....kkaabbkkggggkk.....",
+        "....kkaaabkkkkkkkk......",
+        "....kaaabbk.............",
+        "...kkaabbkk.............",
+        "...kaaabkk..............",
+        "...kbabbk...............",
+        "...kkkbkk...............",
+        ".....kkk................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

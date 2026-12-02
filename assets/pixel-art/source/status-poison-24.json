@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "status-poison-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "w": "#f9f1d7",
+    "p": "#9986c4"
+  },
+  "frames": [
+    {
+      "name": "status-poison-24",
+      "rows": [
+        "........................",
+        "........................",
+        "..........kkk...........",
+        "..........kpk...........",
+        ".........kkpkk..........",
+        ".........kpppk..........",
+        ".........kpppkk.........",
+        ".........kppppkk........",
+        "........kkpwpppkk.......",
+        "........kpwwppppk.......",
+        ".......kkpwwppppkk......",
+        ".......kpwwwpppppkk.....",
+        "......kkpwwpppppppk.....",
+        ".....kkppwppppppppk.....",
+        ".....kppwwppppppppkk....",
+        ".....kppwppppppppppk....",
+        ".....kkppppppppppppk....",
+        "......kpppppppppppkk....",
+        "......kpppppppppppk.....",
+        "......kkkppppppppkk.....",
+        "........kkkpkkkkkk......",
+        "..........kkk...........",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

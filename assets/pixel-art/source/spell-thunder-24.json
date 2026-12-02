@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "spell-thunder-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "w": "#f9f1d7",
+    "a": "#cc985d",
+    "Y": "#ffd568"
+  },
+  "frames": [
+    {
+      "name": "spell-thunder-24",
+      "rows": [
+        "........................",
+        "...........kkkkkkkkkk...",
+        "..........kkwwwwYYYak...",
+        "..........kawwwYYYakk...",
+        ".........kkwwwwYYaak....",
+        ".........kawwwYYYakk....",
+        "........kkYwwYYYakk.....",
+        "........kaYwYYYakk......",
+        ".......kkYwwYYaakkkk....",
+        ".......kaYwYYYaaaaak....",
+        "......kkYYYYYYYYYakk....",
+        "......kaYYYYYYYYakk.....",
+        ".....kkaaaaYYYYakk......",
+        ".....kaaaaaYYYakk.......",
+        ".....kkkkkYYYakk........",
+        "........kaYYakk.........",
+        "........kYYaak..........",
+        ".......kkYaakk..........",
+        ".......kYaakk...........",
+        "......kkaakk............",
+        "......kaakk.............",
+        "......kakk..............",
+        "......kkk...............",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

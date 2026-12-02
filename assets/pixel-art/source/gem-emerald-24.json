@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "gem-emerald-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "c": "#b2edec",
+    "G": "#69bd90",
+    "d": "#358675"
+  },
+  "frames": [
+    {
+      "name": "gem-emerald-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        ".......kkkkkkkkkkkk.....",
+        "......kkcccccccccdkk....",
+        "....kkkcccccccccdddkk...",
+        "...kkdcccGGGGGGGGdddkk..",
+        "...kdcccGGGGGGGGGddddk..",
+        "...kcccGGGGGGGGGGGdddk..",
+        "...kdccGGGGGGGGGGGdddk..",
+        "...kdcGGGGGGGGGGGGdddk..",
+        "..kkddGGGGGGGGGGGGdddk..",
+        "..kddddGGGGGGGGGGdddkk..",
+        "..kddddGGGGGGGGGGdddk...",
+        "..kddddGGGGGGGGGGdddk...",
+        "..kddddGGGGGGGGGGdddk...",
+        "..kkdddGddddddddddddk...",
+        "...kkddddddddddddddkk...",
+        "....kkdddddddddddkkk....",
+        ".....kkkkkkkkkkdkk......",
+        "..............kkk.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

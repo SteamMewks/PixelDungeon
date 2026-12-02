@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "action-sound-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "t": "#f4c386",
+    "a": "#cc985d",
+    "b": "#855138"
+  },
+  "frames": [
+    {
+      "name": "action-sound-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        "................kkk.....",
+        "...............kkakkk...",
+        ".............kkkaaaak...",
+        "............kkaataaak...",
+        "...........kkatttaaak...",
+        "..........kkattttaaak...",
+        "........kkkttttaaaaak...",
+        "..kkkkkkkttttaaaaaaak...",
+        "..kaattttttaaaaaaaaak...",
+        "..kaaaaataaaaaaaaaaak...",
+        "..kaaaaaaaaaaaaaaaaak...",
+        "..kaaaaaabaaaaaaaaaak...",
+        "..kkkkkkkbbbbbaaaaaak...",
+        ".......kkbbbbbaaaaaak...",
+        ".......kbbbbbkkaaaaak...",
+        ".......kbbbbbkkkkaaak...",
+        ".......kbbbbkk..kkkkk...",
+        ".......kkkkbk...........",
+        "..........kkk...........",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

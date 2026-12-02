@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "spell-blizzard-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "w": "#f9f1d7",
+    "B": "#4d96d4",
+    "c": "#b2edec"
+  },
+  "frames": [
+    {
+      "name": "spell-blizzard-24",
+      "rows": [
+        "........................",
+        "........................",
+        "..............kkk.......",
+        ".............kkBk.......",
+        ".............kBwk.......",
+        "............kkBwk.......",
+        "............kBwwkk..kkk.",
+        "......kkk..kkBwwBkkkkBk.",
+        ".....kkBkkkkBwwBBkkBckk.",
+        "....kkBcBBkkBwwBBBBcBk..",
+        "...kkBcccBBBwwwBBBcckk..",
+        "..kkBccccccBwwwBBccBk...",
+        "..kBcccccccwwwwBccckk...",
+        "..kkBcccccBwwwBcccBk....",
+        "...kBBccccBwwBBccckk....",
+        "...kkBccccwwwBccBBk.....",
+        "....kkBccBwwBkckkkk.....",
+        ".....kBBcBwBkkkk........",
+        ".....kkBBBBkk...........",
+        "......kBBBkk............",
+        "......kkBkk.............",
+        ".......kkk..............",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

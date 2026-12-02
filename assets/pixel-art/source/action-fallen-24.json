@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "action-fallen-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "g": "#95b6c3",
+    "a": "#cc985d",
+    "G": "#69bd90"
+  },
+  "frames": [
+    {
+      "name": "action-fallen-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        "..................kkk...",
+        "...............kkkkgk...",
+        "..............kkggggk...",
+        ".............kkggggkk...",
+        "............kkgggggk....",
+        "...........kkggggggk....",
+        "..........kkggggggkk....",
+        ".........kkggggggkk.....",
+        "........kkggggggkk......",
+        "....kkkkkggggggkk.......",
+        "..kkkakkggggggkkkkkkkk..",
+        "..kaaaaggggggkkkkGGGGk..",
+        "..kkaaaaggggkkkkGGGGkk..",
+        "...kkaaaaggkkkGGGGGGk...",
+        "...kggaaaakkkGGGGGGkk...",
+        "...kkkaaaaakkkkkkkkk....",
+        ".....kkaaakk............",
+        "......kkakk.............",
+        ".......kkk..............",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

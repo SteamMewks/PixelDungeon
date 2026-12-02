@@ -306,9 +306,9 @@
       transition: transform 0.15s, opacity 0.15s, filter 0.15s;
     }
     .mp-flame.active {
-      filter: hue-rotate(190deg) saturate(2.4) brightness(1.3) drop-shadow(0 0 4px #38bdf8);
+      filter: none;
       opacity: 1;
-      transform: scale(1.05);
+      transform: none;
     }
     .mp-flame.empty {
       filter: grayscale(1) brightness(0.35);
@@ -869,6 +869,59 @@
 
     .pixel-icon { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; vertical-align: middle; flex: none; }
     .mp-flame img { width: 18px; height: 18px; }
+
+    .panel-card, .modal-card, #bottom-controls, #vital-divider {
+      border: 4px solid transparent;
+      border-radius: 0;
+      border-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAk0lEQVR4nGM0MPH7z0BDwMLAwMAQKvuKJoavfiwGsYCBgYEhv8iPgYGBgeHG1etwBTt33saq0d1dlaDhML1MpLqKGMORAdwHMJfP2PIOSVoYQwOqPG6gyIpmATI484KZWAdiABOJvyh8koOIVDBqwagFoxaMWjAiLMBaXKMXuZQA+vkAVofCaiKqWrD6sRh1TUUCAAilHjP83juDAAAAAElFTkSuQmCC") 5 / 5px repeat;
+      image-rendering: pixelated;
+    }
+
+    .deck-item, .quick-card, .town-section, .menu-item-btn, .status-stat-box {
+      border: 4px solid transparent;
+      border-radius: 0;
+      border-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAkUlEQVR4nGM0MPH7z0BDwMLAwMBgIvGXJoafecEMsYCBgYFhQrk1AwMDA8PEvk1wBfd/C2PVqMj6lqDhML1MpLqKGMORAdwHMJefFffCq+EdkQYLPTmJagEyuHfmDJHGYAIlExMUPslBRCoYtWDUglELRi0YERZgLa7Ri1xKAP18AKtDYTURVS0484KZqoYiAwD67Rybr2d0KAAAAABJRU5ErkJggg==") 5 / 5px repeat;
+      image-rendering: pixelated;
+    }
+
+    #minimap-box, #status-hud, .hud-action-btn, .icon-btn, .small-btn, .primary-btn, #lv-circle {
+      border: 4px solid transparent;
+      border-radius: 0;
+      border-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAeElEQVR4nGM0MPH7z0BDwMLAwMCgZGJCE8PvnTkDsYCBgYFhUTSEufCzLVzB3k37sWp09nMkaDhMLxOpriLGcGQA9wHM5bPruvFquHfmDFEGw4KdZB+QCkYtGLVg1IJRC0YtGLWAgQGpRoPVodRuALAwMBBfDZIDAE0cGWBHGF9cAAAAAElFTkSuQmCC") 5 / 5px repeat;
+      image-rendering: pixelated;
+    }
+
+    .quick-card.targeting-selected, .quick-card.selected-hand-card, .panel-header {
+      border: 4px solid transparent;
+      border-radius: 0;
+      border-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAjklEQVR4nGM0MPH7z0BDwMLAwMAwJ4WfJoanzPkIsYCBgYFBQ1uTgYGBgYFb6BFcwdnDX7FqNLblJmg4TC8Tqa4ixnBkAPcBzOVtNRfwati5kziD3d1VUS1ABqsfixFnChYQKvsKhU9yEJEKRi0YtWDUglELRoQFWItr9CKXEkA/H8DqUFhNRC3ASOtmCwBvfxqiiLId3wAAAABJRU5ErkJggg==") 5 / 5px repeat;
+      image-rendering: pixelated;
+    }
+
+    .panel-card, .modal-card { background: #302c33; color: #faf0df; }
+    .panel-header { padding: 6px 8px; gap: 4px; background: #493839; }
+    .panel-header h2, .town-section h3 { color: #ffd99c; }
+    .town-section, .deck-item, .quick-card, .menu-item-btn { background-color: #38303a; }
+    .quick-card { background-image: linear-gradient(#433942, #302a32); min-width: 0; }
+    .shop-row { border-bottom: 2px dotted #756451; }
+    .quick-card-cost .pixel-icon, .small-btn .pixel-icon, .icon-btn .pixel-icon { width: 16px; height: 16px; }
+    .panel-card .pixel-icon { vertical-align: middle; }
+    @media (max-width: 390px) {
+      .panel-card { padding: 10px; }
+      .shop-row > span { min-width: 0; overflow-wrap: anywhere; }
+      .shop-row button { flex-shrink: 0; }
+      .quick-card { padding: 2px; gap: 1px; }
+    }
+
+    .panel-card, .modal-card, #bottom-controls {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAeklEQVR4nGO00DP6z0BDwERLw4eHBSxwBjN+u/78/UdQHUwNVgtgknxcHHDJT99+EGUIPsCCLoDNUErA0I/kUQsIAoxURJQmLHkBV/JlwSeJy2BS8gILLhdRCwz9SB64VERqvOBNRaRoINURZOUDUhwxDCKZ1BqKVAAAr2Eol00rSkAAAAAASUVORK5CYII=");
+    }
+    .quick-card, .deck-item, .menu-item-btn {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAeklEQVR4nO1VQQqAMAyraz/kTfz/s0z1JGyKumInVcyph5GwpiTd0I8zNURqSf6sgDCTMLsLyDpMgDs50ac8CCUABUHrPJPrJ3twqr+2mCv6BW4jj53iiqAwXcgR8tgpfuBBvsU7PagW8OiHUwGPjojngbVazWlqXdsCAh0W+FAmYlQAAAAASUVORK5CYII=");
+    }
+    .town-section, .status-stat-box, .panel-header {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAYUlEQVR4nGN0sTL7z0BDwERLw4eHBSwoHGZmOPvP37/Ut4BahiIDioLoz9/ftLWAhZmVthYQA0YtGOkWsDAzo+RucgALPklq5OxhHgdDwgK8kUySQTjqEqpZgCvFDf04AADk2hPjvL3w2wAAAABJRU5ErkJggg==");
+    }
   </style>
 </head>
 <body>
@@ -878,14 +931,14 @@
       <canvas id="game-canvas"></canvas>
 
       <div id="magic-target-banner">
-        <span id="magic-target-text">🎯 発動地点をタップ</span>
-        <button id="magic-cancel-btn" type="button">✕ キャンセル</button>
+        <span id="magic-target-text"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABGUlEQVR4nGNgGAUEACOxCg1M/P7D2BfObMLQh0ueoAXIGuek8DOkzPmIU+3JvZ0M5s7lKJZgtQDZUJjBuADMwpN7O+Fi5s7luC2AGY7LUA1tTYYbV6+jiOlGVqEYjuwDFmyGwAzX0NYkaAk+wzEsQA8afEBDW5OBVS8Qr+EMDAwMTMS6flHpJRQ+suGXl7fhDFK4D/C5HmY4jE7eWY9iOD6A4gNsrkd3ObLhvy+tx2s4hgXYQFy3HlGG48ofTNgUoSdDGJjr3ohCowNsOZwJnyQMwHwR163H8PvSejgfl0OwWoAO0DUjBxW6PL7iA8MCZMW4XIjNcFwhQHJRgc0x+IIXwwcwxfi8TazhDAx4imtiig1Cho+CwQEAv7eOmTfhuAcAAAAASUVORK5CYII=" alt=""> 発動地点をタップ</span>
+        <button id="magic-cancel-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC" alt=""> キャンセル</button>
       </div>
 
       <div id="top-right-controls">
         <div class="btn-row">
           <button id="dev-open-btn" class="icon-btn" type="button">🛠️ 開発</button>
-          <button id="menu-open-btn" class="icon-btn" type="button">☰ メニュー</button>
+          <button id="menu-open-btn" class="icon-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAkElEQVR4nGNgGAUEACMyx8DE7z81DL1wZhPcXBZ0yTkp/Awa2ppkGXzj6nWGlDkfUcSYyDKJBDD0LcCIA2QwsW8TUYbkF/nhlBtYH+BzGbGA/j5ImfOR4Ug/hE1MHBDyJYoPkHMgtcDQj4OhbwHOOLhx9TpVLMDqA2oZzsCAxwfo5Tq5ACPdI9dqtMgXQw8AACHhIx1jnz/0AAAAAElFTkSuQmCC" alt=""> メニュー</button>
         </div>
         <div id="minimap-box">
           <canvas id="minimap-canvas" width="124" height="92"></canvas>
@@ -918,11 +971,11 @@
       <div id="quick-deck-bar" aria-label="手札3枚"></div>
       <div id="side-actions">
         <button id="reload-btn" class="hud-action-btn" type="button">
-          <span style="font-size:13px;">🔄 リロード</span>
+          <span style="font-size:13px;"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABB0lEQVR4nO2UsQ2DQAxFTZSeDVIH0VAwB1Mc2YCWgpYRuCnYIhIFTZSswQSkMjI++3BSRvkVguO9f2cBwD8HSWIPi7JaLZB5GlWO+gDh3qVRuPPLTkJLzdOYiAIKv+aZCn89njsJxrsUnF9gnsbkbIUjTAru0vkl2PFOIMFjYE2kCjQ4P4IY8FBwzbNdaz5ETFFWq3QkPCf6Am0dg3+9AzosjAS3fh+BgMMlGAot7QPB/XKDutMXD22vFjEJYqFwaeB4XXcNDG2/rTEJEB6bR901QRGzAFtpw0U4hhYxHxGHSOHtAch3wBdKiy3hxxgIKNgqiRXabPw/zu/x4Fy05oHgk0hlfjdvT3WXPWHlMBsAAAAASUVORK5CYII=" alt=""> リロード</span>
           <span class="potion-count"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true"> 1</span>
         </button>
         <button id="use-card-btn" class="hud-action-btn use-btn" type="button">
-          <span style="font-size:13px;">✨ 使う</span>
+          <span style="font-size:13px;"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA90lEQVR4nGNgGAUEACMhBQYmfv/xyV84swmvGSzEuOJIvwVWcZvCEwT1MuGTJOR6YtTg9B5MI8z1E/s2ocjnF/kxMDAgfIErqDCCCNlFobKv4OLu7qpYHTInhZ8hZc5HBgMTv//YLEERgBkeKvsKp4G4QMqcjwwMDJg+wYiDOSn8JBsO04fsSJwW7Nx5m2TD0S3BawElAJvjMCJ59WMxBoadtzGCydiWG4V/9vBXgoYzMKD5gFCuJAfgDCJS4gKfWrxFBbJGY1sDgoaufixGmgXIoK3mAlHqCOYDagOsFmDzKtUsoHZKwhsH1PAJTgtghtMibwwtAABTRlYpeZIF2wAAAABJRU5ErkJggg==" alt=""> 使う</span>
           <span id="use-card-sub" style="font-size:9px; color:#fde047;">アイテム等</span>
         </button>
       </div>
@@ -932,24 +985,24 @@
     <div id="menu-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:340px;">
         <div class="panel-header">
-          <h2>☰ メニュー</h2>
-          <button id="menu-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAkElEQVR4nGNgGAUEACMyx8DE7z81DL1wZhPcXBZ0yTkp/Awa2ppkGXzj6nWGlDkfUcSYyDKJBDD0LcCIA2QwsW8TUYbkF/nhlBtYH+BzGbGA/j5ImfOR4Ug/hE1MHBDyJYoPkHMgtcDQj4OhbwHOOLhx9TpVLMDqA2oZzsCAxwfo5Tq5ACPdI9dqtMgXQw8AACHhIx1jnz/0AAAAAElFTkSuQmCC" alt=""> メニュー</h2>
+          <button id="menu-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC" alt=""> 閉じる</button>
         </div>
         <div class="menu-grid">
           <button id="town-btn" class="menu-item-btn" type="button">
-            <span>🏠 町へ帰還</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA10lEQVR4nGNgGOqAkRhFBiZ+/3HJXTizCa8ZBC2AGR4q+wpDbvVjMYKW4LUA3fBkdim43Nyfz4iyhIkcw5H5MHlcwYjVAkKG47KEKAuINRzdEmS9yAAl3JANJ2QwOpj78xnW+ID7gBLDGRggPsEWH4zYDIelEHIBsk/gPoDZTqnhyGYxMDAwsKDbysDAwHCk34JkQ20KT2AVZ2FgQI0UfMUCMpjYt4khv8gPRQxbZmNBF8BnIDkAZ04mB2DzPdUswBVvVPXBqAVkAYx0S2w+wAUIVaFDDwAAwGxe2DEMEegAAAAASUVORK5CYII=" alt=""> 町へ帰還</span>
             <span style="font-size:11px; color:#94a3b8;">売却・購入</span>
           </button>
           <button id="mute-btn" class="menu-item-btn" type="button">
-            <span>🔊 サウンド</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA7klEQVR4nO2ULQ6DMBiG3y3zczjkEggGgdgNcDhu0PvsAr1B3Rx+cmJm2ZJJHI4TgOrW0v8ys2SvglKeJ9/3NQX+cWSzFlBWzcSfb9ezwtt+A07J/v0uCoHICkQIh/MQOkqV7GLhHJwVOZ73h3F/kECEZ0Xu9Y/3DGLggEcFYr8vp6P0zdYaRbCcvpgYsCIA5MHpEgLWCnQg1ylxxTnkNXAvAQB03StaILWI0FG7qU1VSV0fwgS6i8p2snzjbFGbDsoa6xNjtcECWwgdnaLgy471CYBPS8uqmWwS63W9nEGbDmB9op1XlMAkCxH8fmacp1w+BSFhpAAAAABJRU5ErkJggg==" alt=""> サウンド</span>
             <span id="mute-state-label" style="font-size:12px; color:#4ade80;">ON</span>
           </button>
           <button id="deck-open-btn" class="menu-item-btn" type="button">
-            <span>🃏 デッキ</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA2UlEQVR4nGNgGOqAkVQNBiZ+/2HsC2c2EdTPQqqhDAwMDKlNpQyz67qJchBWC9ANhBmKTR0hXzAiKyZkIDrA5wuYxSg+wGZoPO9hnIbE91tgFbcpPAFnMxFwJMUAxQez67pxBs3Evk0EDcsv8sMQg/uAmCRHDiA7iKpaDMizgNj0TSxAsYDYYIK5nhhf0DwVkWwBuqsJ+QKrBfjioa3mAl4+QQuonVzJigOYqwm5Hq8FhJIrMYbjtICawYTTIFjxfQRHiYkP2BSegDsSZxBRyxcEq0zksn1QAgDltEoC66fOPwAAAABJRU5ErkJggg==" alt=""> デッキ</span>
             <span id="deck-count" style="font-size:12px; color:#fcd34d;">0/30</span>
           </button>
           <button id="status-open-btn" class="menu-item-btn" type="button">
-            <span>📋 ステータス</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAg0lEQVR4nGNgGAUEACMyx8DE7z81DL1wZhPcXBZ0yTkp/BQZnjLnIwofwwIY0NDWJMngG1evYxVnIskUMsDQtwBnHMDAxL5NeOXzi/zwyg+8Dwi5kBAYeB/gigNifTbwPhj0cTBwQYSr8CIVUNUH6EU1VS2AGY5c2TAwULlGQzd8eAAARhIfRne1z+AAAAAASUVORK5CYII=" alt=""> ステータス</span>
             <span style="font-size:11px; color:#94a3b8;">能力・所持金</span>
           </button>
         </div>
@@ -960,8 +1013,8 @@
     <div id="status-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:360px;">
         <div class="panel-header">
-          <h2>📋 ステータス</h2>
-          <button id="status-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAg0lEQVR4nGNgGAUEACMyx8DE7z81DL1wZhPcXBZ0yTkp/BQZnjLnIwofwwIY0NDWJMngG1evYxVnIskUMsDQtwBnHMDAxL5NeOXzi/zwyg+8Dwi5kBAYeB/gigNifTbwPhj0cTBwQYSr8CIVUNUH6EU1VS2AGY5c2TAwULlGQzd8eAAARhIfRne1z+AAAAAASUVORK5CYII=" alt=""> ステータス</h2>
+          <button id="status-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC" alt=""> 閉じる</button>
         </div>
         <div id="status-modal-grid" class="status-grid"></div>
       </div>
@@ -971,8 +1024,8 @@
     <div id="use-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:440px;">
         <div class="panel-header">
-          <h2>✨ 使う（ポーション・武器・味方）</h2>
-          <button id="use-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA90lEQVR4nGNgGAUEACMhBQYmfv/xyV84swmvGSzEuOJIvwVWcZvCEwT1MuGTJOR6YtTg9B5MI8z1E/s2ocjnF/kxMDAgfIErqDCCCNlFobKv4OLu7qpYHTInhZ8hZc5HBgMTv//YLEERgBkeKvsKp4G4QMqcjwwMDJg+wYiDOSn8JBsO04fsSJwW7Nx5m2TD0S3BawElAJvjMCJ59WMxBoadtzGCydiWG4V/9vBXgoYzMKD5gFCuJAfgDCJS4gKfWrxFBbJGY1sDgoaufixGmgXIoK3mAlHqCOYDagOsFmDzKtUsoHZKwhsH1PAJTgtghtMibwwtAABTRlYpeZIF2wAAAABJRU5ErkJggg==" alt=""> 使う（ポーション・武器・味方）</h2>
+          <button id="use-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC" alt=""> 閉じる</button>
         </div>
         <div id="use-modal-list" class="deck-grid"></div>
       </div>
@@ -983,18 +1036,18 @@
       <div class="panel-card" style="max-width:480px;">
         <div class="panel-header">
           <h2>🛠️ 開発コンソール</h2>
-          <button id="dev-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <button id="dev-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC" alt=""> 閉じる</button>
         </div>
         <div id="dev-stats-box" style="font-family:monospace; font-size:11px; background:#0b0f19; border:1px solid #334155; border-radius:8px; padding:8px 10px; margin-bottom:10px; color:#93c5fd; line-height:1.5;"></div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-          <button type="button" class="small-btn" id="dev-heal-btn">💚 HP/MP全快</button>
-          <button type="button" class="small-btn" id="dev-gold-btn">💰 +100G</button>
+          <button type="button" class="small-btn" id="dev-heal-btn"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABI0lEQVR4nO1VMQ6CUAwtBE7hAVgZSMSEyY3FgZlLMHkGJy7h7MDi5kQiJgysHsBTOOhU0t/fwicOxsSXEGgpr68P/gfg1+HRIE52L7we+sazy6chPe/zorZOF5PiAQCwOWyN+4HUHeOpKWg9kuZxCefhaDfAYlTf1ilkVTfmsREXQdVK5MYE3BqMs6oz8tyCPC6N+Lq/GPH4DjhRVnVGjqvn5FQ9tdanCSTE89A3Hi3mlkjkHOME/IVS3yX1rgh4AtVT0rCI4Hm6jzWaeu6/2CAsIlEJz2u2cCeshUaVUiTrFQDon6MGo4HL9qCRS/ZYDRDaFBqQXBJoNVi6yU2Riw0QLlPMkQOw7ZpC2nf628MSMDexkx3amnCxc5Hfn/6Q/vgO3nkvmwgAO6+3AAAAAElFTkSuQmCC" alt=""> HP/MP全快</button>
+          <button type="button" class="small-btn" id="dev-gold-btn"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAxElEQVR4nGNgGAUEACM+SQMTv//EGHLhzCac5uCUgBk+J4Ufr+Epcz7itQSrILrhxrbcWA0/e/grQUswBHAZ/vWdHIo6bqFHRFmCwkE2HNnVuAwnxidM6D5ANvzrOzkUw7mFHmEYjuxLbPGFYQG6S2EGYjOYGIDXAmSLyAVYLYCFKTUAUT4YtQArICUe8KnFsACWWYix5OzhryhqkPVitQCWA4mxBF2cqKICBogtSQkZzsCAIw6w+YQcwxkY6FDhjAKCAAB3rHA40h5B8wAAAABJRU5ErkJggg==" alt=""> +100G</button>
           <button type="button" class="small-btn" id="dev-lv-btn">⬆️ Lv+1</button>
           <button type="button" class="small-btn" id="dev-noatk-btn" style="background:#334155;">🕊️ 敵: 攻撃する</button>
-          <button type="button" class="small-btn" id="dev-bestiary-btn" style="background:#7c3aed;">📖 魔物図鑑</button>
+          <button type="button" class="small-btn" id="dev-bestiary-btn" style="background:#7c3aed;"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAyUlEQVR4nO2VIRKDMBBFfzo9Ay6yvqJ3wMXlHMxwEGY4By4ud0DgkbhcolXLJJsF0spOnmLYz/+J4C9QuUCViJ4v86bnZXbZN2dzJYkkrA6YtmY34fp4HoclAVYHdL0RA8bBAUBiYnUAALTtI9F6v2LaGiyzU/ezU8d0vcE4uN1UMpa4lQZQCBmXmH8d8As1oAbUAECsCuodDu8p79dMw//w7AZH5nwmmUvvsxvwyo2hoqO2vNIBB/vgbKnwvXCko3nRRis9xH/yAdUqV1Wern/IAAAAAElFTkSuQmCC" alt=""> 魔物図鑑</button>
           <button type="button" class="small-btn sell-btn" id="dev-clear-log-btn">🧹 ログ消去</button>
         </div>
-        <div style="font-size:11px; color:#94a3b8; font-weight:700; margin-bottom:4px;">🃏 任意のカード取得</div>
+        <div style="font-size:11px; color:#94a3b8; font-weight:700; margin-bottom:4px;"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA2UlEQVR4nGNgGOqAkVQNBiZ+/2HsC2c2EdTPQqqhDAwMDKlNpQyz67qJchBWC9ANhBmKTR0hXzAiKyZkIDrA5wuYxSg+wGZoPO9hnIbE91tgFbcpPAFnMxFwJMUAxQez67pxBs3Evk0EDcsv8sMQg/uAmCRHDiA7iKpaDMizgNj0TSxAsYDYYIK5nhhf0DwVkWwBuqsJ+QKrBfjioa3mAl4+QQuonVzJigOYqwm5Hq8FhJIrMYbjtICawYTTIFjxfQRHiYkP2BSegDsSZxBRyxcEq0zksn1QAgDltEoC66fOPwAAAABJRU5ErkJggg==" alt=""> 任意のカード取得</div>
         <div id="dev-card-picker" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;"></div>
         <div id="dev-log-box" style="font-family:monospace; font-size:11px; background:#090b12; border:1px solid #334155; border-radius:8px; padding:8px; height:150px; overflow-y:auto; color:#cbd5e1; white-space:pre-wrap;"></div>
       </div>
@@ -1004,8 +1057,8 @@
     <div id="bestiary-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:500px;">
         <div class="panel-header">
-          <h2>📖 魔物図鑑（ベース・色乗算確認）</h2>
-          <button id="bestiary-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAyUlEQVR4nO2VIRKDMBBFfzo9Ay6yvqJ3wMXlHMxwEGY4By4ud0DgkbhcolXLJJsF0spOnmLYz/+J4C9QuUCViJ4v86bnZXbZN2dzJYkkrA6YtmY34fp4HoclAVYHdL0RA8bBAUBiYnUAALTtI9F6v2LaGiyzU/ezU8d0vcE4uN1UMpa4lQZQCBmXmH8d8As1oAbUAECsCuodDu8p79dMw//w7AZH5nwmmUvvsxvwyo2hoqO2vNIBB/vgbKnwvXCko3nRRis9xH/yAdUqV1Wern/IAAAAAElFTkSuQmCC" alt=""> 魔物図鑑（ベース・色乗算確認）</h2>
+          <button id="bestiary-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC" alt=""> 閉じる</button>
         </div>
         <div id="bestiary-tabs" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
         <div id="bestiary-detail" style="background:#0f1420; border:1px solid #334155; border-radius:10px; padding:12px;"></div>
@@ -1016,18 +1069,18 @@
     <div id="town-overlay" class="overlay-modal">
       <div class="panel-card">
         <div class="panel-header">
-          <h2>🏠 冒険者の町</h2>
+          <h2><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA10lEQVR4nGNgGOqAkRhFBiZ+/3HJXTizCa8ZBC2AGR4q+wpDbvVjMYKW4LUA3fBkdim43Nyfz4iyhIkcw5H5MHlcwYjVAkKG47KEKAuINRzdEmS9yAAl3JANJ2QwOpj78xnW+ID7gBLDGRggPsEWH4zYDIelEHIBsk/gPoDZTqnhyGYxMDAwsKDbysDAwHCk34JkQ20KT2AVZ2FgQI0UfMUCMpjYt4khv8gPRQxbZmNBF8BnIDkAZ04mB2DzPdUswBVvVPXBqAVkAYx0S2w+wAUIVaFDDwAAwGxe2DEMEegAAAAASUVORK5CYII=" alt=""> 冒険者の町</h2>
           <span id="town-gold" style="color:#fcd34d; font-weight:800; font-size:14px;">G: 0</span>
         </div>
         <div id="town-death-notice" style="display:none; background:rgba(127,29,29,0.55); border:1px solid #ef4444; color:#fecaca; border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:12px; font-weight:700;">
-          💀 ダンジョンで力尽きたため、デッキのカードと装備を全て失いました。
+          <img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA8klEQVR4nO2VvQ3CMBCFH4g+GzADBVKUNgMwRcIGER1FuogNgqdgAFoUiYIZsgETQHWR7zjHxkkHr7pI1vfO9xMDf3m0mAu02e5eFD/ul4G7mgsKAGVd4Xw8sTPRBgQv62r03HJOuMw+ysCXuV3/rw1CyxJl4INr5Qk2CIXL8gQZTIEDyqLJ2Z4CZwY22BQJCvMMgrtEpmzRTJGwuFvvg+BZk7Pv2+E6xKwHlDUp7dtJcGZAVxozseFZk3/AJQtQ/kVlXaET4LRvmbELLLMHxBTJRkvJ22mSE6WOFxnZJgQfG0lN6qLJfsTCAc+L5nqlfktvngx98zVMrqMAAAAASUVORK5CYII=" alt=""> ダンジョンで力尽きたため、デッキのカードと装備を全て失いました。
         </div>
         <p style="margin:0 0 10px; font-size:12px; color:#9ca3af;">
           ダンジョンの外の町です（HP・青い炎全快 / 召喚した味方は帰還します）。
         </p>
         <div class="town-section">
           <h3>
-            <span>💎 所持品の売却（宝石カード）</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABCklEQVR4nGNgGAUDDRhxSRiY+P0n1bALZzZhmIfVApjhTTvnoYi7s7xG4e/8Iwpn17knYbWEiVzD0QFMPbrP4RYYmPj9x2U4LoBuaWpTKYYljPhcTYzrkYOJgYGB4fHJ6wyz67oZGBggwQX3ATmGY5OXNdeE+4SBgYGBBcaoc09CkYC70FwTq8GPT15H4r1BkYP5gIEBGgewmEeWIBcgBw/cAnyWoLqUOICcVJlwSZADsIUARj7AppAYX6AHDU4LiIkPdAtxGY7VAmItwaWHKAuwWYIrmAg5AqcF2CzBZTi+xIHXAnTNyL4gxnCiLEA3EJflFANYaTt12+H/yCUvIUCSC5ANparrKQEAoa2TpMDswIoAAAAASUVORK5CYII=" alt=""> 所持品の売却（宝石カード）</span>
             <button id="sell-all-btn" class="small-btn sell-btn" type="button">すべて売却</button>
           </h3>
           <div id="town-sell-list"></div>
@@ -1044,53 +1097,53 @@
           </div>
         </div>
         <div class="town-section">
-          <h3>✨ 魔法カード購入（デッキへ追加・詠唱2秒）</h3>
+          <h3><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA10lEQVR4nGNgGAUEACOMYWDi959ahl44swluLguyxA4VFC4DT7YJCv/L1DNY5ZDFPe78QdHDRIlLcQHk0MBpAbrr8QFkteihwIRuIy6AHAzEAJiZcB+g20wJQDYLaxCREjz49BiY+P2nSSQzMCB8wQizCSYRKvsKrmj1YzGiDcSlj4WBAZExsEU2cqbBBfDpo1kQwQA8unElVUqLEJS0OSeFn4GBgR/OdyfJKIS+1XM+wtk0D6KhbwFKHKTM+YiSnskHiHwA9wEx6Z0cQN8gYmAgrXgYFAAAlgU83Cp4M0UAAAAASUVORK5CYII=" alt=""> 魔法カード購入（デッキへ追加・詠唱2秒）</h3>
           <div class="shop-row">
             <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABQ0lEQVR4nO2TMUvDUBSFv1ilzhmEQnFydwnYPyAEks29IEE6+HtEQnHJ3i2F/gQLAXEXAsXJIXNEwnNo0jbJS94zGXTwLIH7bs4599z34C/DsWzhWLZo6znqQx56mbKvk4AueSc4li3E47UQL7fKeKBHRLr4kcAumsm4VOskUL0hMvLASpWmWicIvUzpsJcAQDgfaYvI3sWxzo/hfATP7+XixQ3mbEE4A/duTxp6GS62WEYrA8BochJYKeblSSnzghiAt8X2eyDsPg0oiJUT1MgL4irynsSPgUHtuLaDwr3UdUMt8WOm0WnNvVRg514TiR+z3gwbz6UCyetXuVDkrapJUNvBMloZU2wRkGKSL3Ay1iasovEdrDfD/STVK5qjiOfhw5DmDw3XFLbLvj8TXJ1/NhoAWslbBQ6FVD1tAv/4fXwDL4iEMVBfoJ4AAAAASUVORK5CYII=" alt="" aria-hidden="true"> ファイア（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">1・地点周辺を燃やす）<strong id="shop-fire-owned" style="color:#fb923c;">所持: 0</strong></span>
             <button id="buy-fire-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>⚡ サンダー（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">2・地点へ電撃）<strong id="shop-thunder-owned" style="color:#facc15;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABC0lEQVR4nL2UIQ4CMRBFP4RgEOsJVyAhAcsV8Ph6PDdA4mu4Ah61ioQNHIILINZgQJCWaTNtp9tAVbPTvP/3z7TAj1cv5/BssXpJzt0uR8sd5MLPp53zfXjf231Tt1D64dT7UgEA0KrKgosFjPvpesvWm7q1exqPWACIuwfAuhcJGPfz5YiF02h89yIBwHWfA08KUPfPycap0dzNWW6Mk2Macs/VuT4EL5pxcz2MUx6iUUUj8icnFw4EIqJZ0qzpJEngQOQPUu4lcCDQA24aaC+k8KCAL6ZVZePJgQPCi0bhZkngSQGu2aE3p5MA8Mneh0vdRwWM+xJ4VAD4jmpXeFKgFA4I3qIS+F/WG0nwpqR+SXa5AAAAAElFTkSuQmCC" alt=""> サンダー（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">2・地点へ電撃）<strong id="shop-thunder-owned" style="color:#facc15;">所持: 0</strong></span>
             <button id="buy-thunder-btn" class="small-btn" type="button">55 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>❄️ ブリザード（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">2・扇状氷攻撃）<strong id="shop-blizzard-owned" style="color:#38bdf8;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABK0lEQVR4nN1VOw6CQBB9fg5h4x0ouIMdFYmFHYmXoLCw8BImdBQmVnbewcI70HgJgoUZfDvsgK42+hISMjvz3uxj2AV+HaPQwihOGnm/Xk4mz/gT8nm2G8wNEhDy42ryfQG25hUE7UB3z6JRnDTy9AroRE3EYpzPMVNAJ+pi6T4t647Y9lygKvI2Nu0jXy9n2OMhwkXWLtbLGfaHG4Dn6Drzq8kFUgTA8Z53IPmbReYItBZZ5FKsY3qdG+Efz/kGPnKGb+4532ejI1AVuWMHQ8fTsvbaqI+NVoAXLBEm17CGoDOmVqK2h323uu8ISIK2it/Tsm6b2CwyVEXeO8LeYzaKk0bP9nE1cch1U28LAN3jWMiHSBneo8JHEEJuCmjSUHJg4Mp89Vr8b9wBh0ev1G44SosAAAAASUVORK5CYII=" alt=""> ブリザード（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">2・扇状氷攻撃）<strong id="shop-blizzard-owned" style="color:#38bdf8;">所持: 0</strong></span>
             <button id="buy-blizzard-btn" class="small-btn" type="button">55 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>💚 ヒール（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">1・単体回復）<strong id="shop-heal-owned" style="color:#4ade80;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABI0lEQVR4nO1VMQ6CUAwtBE7hAVgZSMSEyY3FgZlLMHkGJy7h7MDi5kQiJgysHsBTOOhU0t/fwicOxsSXEGgpr68P/gfg1+HRIE52L7we+sazy6chPe/zorZOF5PiAQCwOWyN+4HUHeOpKWg9kuZxCefhaDfAYlTf1ilkVTfmsREXQdVK5MYE3BqMs6oz8tyCPC6N+Lq/GPH4DjhRVnVGjqvn5FQ9tdanCSTE89A3Hi3mlkjkHOME/IVS3yX1rgh4AtVT0rCI4Hm6jzWaeu6/2CAsIlEJz2u2cCeshUaVUiTrFQDon6MGo4HL9qCRS/ZYDRDaFBqQXBJoNVi6yU2Riw0QLlPMkQOw7ZpC2nf628MSMDexkx3amnCxc5Hfn/6Q/vgO3nkvmwgAO6+3AAAAAElFTkSuQmCC" alt=""> ヒール（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">1・単体回復）<strong id="shop-heal-owned" style="color:#4ade80;">所持: 0</strong></span>
             <button id="buy-heal-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>💨 クイック（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">1・攻撃速度-0.2秒）<strong id="shop-quick-owned" style="color:#22d3ee;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABFklEQVR4nN2VMQ6CQBBFH4Yj2HoAOwsTCksLO0+hRzB2FrQeQeMh7DyABYmFHQegxDtooaPL7K6gbKO/IsC+/+eHCfDrikIDB8PpVa7Pp30Uh4YCzNMFm9UagK8MNFCgAL2kT5Hlz/sfGwh8ni7oJf3KsyLLKbL8mR6gExJu6nzaR/DBBD64Bms1mkDg6WFnwWejbuVds55GBibclMC3x4t1RuqBmop88ElcwgOuE2u9XbTBcHrVnU/iEsBKvlmtK8lrJ5D0AhewD+7T24pkeXxwE+xK7zUw09fBfWCR9yuS9G3g4JjAlT4ZL62DTeBOA7in1/CmQK1KRZJetrMt3DKAV/ch4E6D2agbDA5qk/Xvri38P3QD43WP4p836T4AAAAASUVORK5CYII=" alt=""> クイック（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">1・攻撃速度-0.2秒）<strong id="shop-quick-owned" style="color:#22d3ee;">所持: 0</strong></span>
             <button id="buy-quick-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>⏳ スロウ（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">1・敵攻撃速度+0.2秒）<strong id="shop-slow-owned" style="color:#c084fc;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA+UlEQVR4nGNgGOqAEV3AwMTvPyUGXjizCcVMFmyK5qTwk2V4ypyPGGJMxCokF2BYgO5FSgHWIGJggPgitamUKENm13WTZsGFM5sYYZEdz3sYr+ELP9vC9WCTxxoHyC6DGYDLcHyux2sBsosWfrbFsAiZjy/e8PqAgQE1fGGGwmhCrmdgwJLR0AEsLtAjHGY4oVRH0AcwA5BdS6zhRFmAzQcwNjHFCl4LsBmeJb+UJEsI+gCb4aRYgtMCZE1Z8kvhhqJbRii34/VBalMphsHYLMEHMIoKdO9OexhN0BBkfaTVB49mEWW4OVQ90fUBNQHNLcAaRNSs0WgOAGj+bZDmAktgAAAAAElFTkSuQmCC" alt=""> スロウ（<img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=" alt="" aria-hidden="true">1・敵攻撃速度+0.2秒）<strong id="shop-slow-owned" style="color:#c084fc;">所持: 0</strong></span>
             <button id="buy-slow-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
         </div>
         <div class="town-section">
-          <h3>⚔️ 武器屋（カードとして取得・現在: <span id="town-cur-weapon" style="color:#fde047;">🗡️ 短剣</span>）</h3>
+          <h3><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA10lEQVR4nGNgGAUEACOMYWDi959ahl44swluLguyxA4VFC4DT7YJCv/L1DNY5ZDFPe78QdHDRIlLcQHk0MBpAbrr8QFkteihwIRuIy6AHAzEAJiZcB+g20wJQDYLaxCREjz49BiY+P2nSSQzMCB8wQizCSYRKvsKrmj1YzGiDcSlj4WBAZExsEU2cqbBBfDpo1kQwQA8unElVUqLEJS0OSeFn4GBgR/OdyfJKIS+1XM+wtk0D6KhbwFKHKTM+YiSnskHiHwA9wEx6Z0cQN8gYmAgrXgYFAAAlgU83Cp4M0UAAAAASUVORK5CYII=" alt=""> 武器屋（カードとして取得・現在: <span id="town-cur-weapon" style="color:#fde047;"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABK0lEQVR4nO2VrU4DQRSFvyUgcaSOVyAVTWjCovCbINAY0M02ITgErkH0AahBI0jqUbTJklQ0vAKO1CERRd1lZvbOD1DREI7Znf357jl3ZjLwrz+vbJWwdqdYyv18Ns4ANlcJBTi/vuD26qYe/6iABgU4O9hh/+jS+vbbBQT+/DhovBtNF8BXe5IKuG5DcLM1oo0U+GTY9cJH00XtHGz3kJBA4JNhl6294wZcpLmHSAKAvKwAgnCR6z5aQH7Iy4qPl4ca6sJ97iGy0WQOTnbfAOj1C+7eD1Ww5t6boN0pli5cdLr9ZF1DcDWBDyzq9QtrnJdVsICVIAa/f23Vky7wmBotCsE1cMi9WsAEuc/ms3FmrqwUqXNgpjDhSURH6ioS6G/h4NkH2sGxtvoETMuIJ7+FUV8AAAAASUVORK5CYII=" alt=""> 短剣</span>）</h3>
           <div class="shop-row">
-            <span>⚔️ 剣（75px・90°範囲・1.0秒）</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABRUlEQVR4nL2UMUvDQBiGn4jOLtKtuyKIg2DB/AbBof8g/QEZujp0E4fumn/QQejWwa1ChA5FCAm42a24ODvo9B1f4128pNF3yeVyPM939yWBP07QNvD07PJLxsvFNNhpEyzwwWho5nfbAMt4MBoSXRyQPL23IxD48+ONmdNwgMZHVAW/v77dTuBT+XIxDRoJfOA6tQQ+cH08UNHk8vtsg5cjcDkesHxoGjwf9wjj1Dwrw3X1NrhTMB/3NubCOG0EB0cPwjilyHJzXxb6wq07kF0AJNE+AIfHRwDsnVzVgjt3IJnNXgEospwiy/l8eeD87c4bXinod9cbEhEBRuKTHwL9Fkm0RCLHZ1vvFMhiqV4nSj6cEi9BFXyy6lglNqlT4IJLpJkClWutJk9WHVOtnnNJfoNDxa+i310buA/IW6Al28L/Jd9+BbtTUbRh4AAAAABJRU5ErkJggg==" alt=""> 剣（75px・90°範囲・1.0秒）</span>
             <button id="buy-sword-btn" class="small-btn" type="button">60 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>🪓 斧（65px・単体高威力・1.5秒）</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABJklEQVR4nO1VqxHCUBDcMHgQGVwkHsEMIgXE4ejgpQQsAksHkA5wuBSAQ+Bx4DIYKgDDPS6X90swCFa9ybvs7u1dJsAfHkSuy8l0/qTz+XSIbHccsq7nc5Cvlw1COi+SylkXJCBfJoJCDZBlYyySCvl6CZXGuq6VwG610SJEUKgBAKAsL7ValcaNLpwzoGKTMwkiL453bep8OkRBEbWBjCpIgBx1gVdArp0PPCIA6PteoIHNrlsAn8EOc3dXZMzZAV9JTr6/jWp1fMAS3oiInCDJdd2bXM7LGpH8IvnO8y1RadzInc/NKBAaDTnney/vGw8kOQnYojG55jB2IMl9JC7UhmzL3ec+WACwb00X90YBcv1tNFaB/W0EVTz0+VsYnbl+lT+HF9mklq6uPg3yAAAAAElFTkSuQmCC" alt=""> 斧（65px・単体高威力・1.5秒）</span>
             <button id="buy-axe-btn" class="small-btn" type="button">85 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>🏹 弓（240px・遠距離矢・1.2秒）</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABEklEQVR4nNXVIQ7CMBQG4H9cYA4HjgSCQSAQ+DkcNxhYAsnsxCwJBL3dADc3j4AEgUficJwA1Gvari1vDYZftenrvrVbN+DfEzQpHo1nb2rfriVrriiSJ7ty2k8wXZ9F/xukAEUcoj8ccBwAYEEKsMgS5OlWDBZxqBQTftiVWG1mLKi2RTpiw6rqLtpR1AMAxMXLDtiQ27UMTM9n3nkq/SjqIS5etVXU9s2GmGpkxLaKlg7QYJ5uscgS5YJ6jRx5y+TUAC4CAMdHW9w9rUCvNQIchMYJoegvgxVwIQRxTrMTMCGuLfMCdARAI4QFuJCfAVyEDpsXwEWcB80HuXSX1lovoAniDZgQUxr9Mm3hfKv+Nx9ugK527OoFgwAAAABJRU5ErkJggg==" alt=""> 弓（240px・遠距離矢・1.2秒）</span>
             <button id="buy-bow-btn" class="small-btn" type="button">85 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>🪄 杖（75px・魔法威力+40%・1.0秒）</span>
+            <span><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABKElEQVR4nL2UIQsCQRCFn2K32eyKCAaDwW6z+QfELhoNCjaLYlauithsh9VgMFhEwXhF/BMajlnm9m733L3Tl3Zh+N7Mm2WBHyuTFFCrt990vpz3IV42DfjUdUJmJKsJOIjgADBudcWZpjEyUIEBYLV9irPnjISJcUTHRUMACcrhvAaw3AEHyPBNdR+4Wy95kp19VWdtUKqU0Tj0APiZe85IdN8cnESd8ZJ5PCo1Byfxir6egF7Q/Xoz6Qk5E/i6lwcALOd+FP1hO1DHoyHFRiTDXfcBANh5BQD+i+Jg+bvQGsTBuaL+IUATkQwnEVwFlKVdModT9yZwpYH8K+qiMTaIy92k+5BBWrkrDWS4be5aA4ImyZ0r0BVfbqf4ShRNpEGUURL4X/QB4RGTDzep440AAAAASUVORK5CYII=" alt=""> 杖（75px・魔法威力+40%・1.0秒）</span>
             <button id="buy-staff-btn" class="small-btn" type="button">90 G で購入</button>
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button id="depart-btn" class="primary-btn" type="button">⚔️ ダンジョンへ出発</button>
+          <button id="depart-btn" class="primary-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABRUlEQVR4nL2UMUvDQBiGn4jOLtKtuyKIg2DB/AbBof8g/QEZujp0E4fumn/QQejWwa1ChA5FCAm42a24ODvo9B1f4128pNF3yeVyPM939yWBP07QNvD07PJLxsvFNNhpEyzwwWho5nfbAMt4MBoSXRyQPL23IxD48+ONmdNwgMZHVAW/v77dTuBT+XIxDRoJfOA6tQQ+cH08UNHk8vtsg5cjcDkesHxoGjwf9wjj1Dwrw3X1NrhTMB/3NubCOG0EB0cPwjilyHJzXxb6wq07kF0AJNE+AIfHRwDsnVzVgjt3IJnNXgEospwiy/l8eeD87c4bXinod9cbEhEBRuKTHwL9Fkm0RCLHZ1vvFMhiqV4nSj6cEi9BFXyy6lglNqlT4IJLpJkClWutJk9WHVOtnnNJfoNDxa+i310buA/IW6Al28L/Jd9+BbtTUbRh4AAAAABJRU5ErkJggg==" alt=""> ダンジョンへ出発</button>
         </div>
       </div>
     </div>
@@ -1099,8 +1152,8 @@
     <div id="deck-overlay" class="overlay-modal">
       <div class="panel-card">
         <div class="panel-header">
-          <h2>🃏 デッキ一覧（最大30枚）</h2>
-          <button id="deck-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA2UlEQVR4nGNgGOqAkVQNBiZ+/2HsC2c2EdTPQqqhDAwMDKlNpQyz67qJchBWC9ANhBmKTR0hXzAiKyZkIDrA5wuYxSg+wGZoPO9hnIbE91tgFbcpPAFnMxFwJMUAxQez67pxBs3Evk0EDcsv8sMQg/uAmCRHDiA7iKpaDMizgNj0TSxAsYDYYIK5nhhf0DwVkWwBuqsJ+QKrBfjioa3mAl4+QQuonVzJigOYqwm5Hq8FhJIrMYbjtICawYTTIFjxfQRHiYkP2BSegDsSZxBRyxcEq0zksn1QAgDltEoC66fOPwAAAABJRU5ErkJggg==" alt=""> デッキ一覧（最大30枚）</h2>
+          <button id="deck-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC" alt=""> 閉じる</button>
         </div>
         <p style="margin:0 0 10px; font-size:12px; color:#9ca3af;">
           手札は最大3枚まで自動補充されます（宝石・ポーション類は手札には来ません。ポーションはここから使用できます）。
@@ -1113,7 +1166,7 @@
       <div class="modal-card">
         <h2>力尽きてしまった…</h2>
         <p id="death-summary">討伐数: 0 / Lv.1</p>
-        <button id="respawn-btn" class="primary-btn" type="button">🏠 ダンジョンの外（町）へ</button>
+        <button id="respawn-btn" class="primary-btn" type="button"><img class="pixel-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA10lEQVR4nGNgGOqAkRhFBiZ+/3HJXTizCa8ZBC2AGR4q+wpDbvVjMYKW4LUA3fBkdim43Nyfz4iyhIkcw5H5MHlcwYjVAkKG47KEKAuINRzdEmS9yAAl3JANJ2QwOpj78xnW+ID7gBLDGRggPsEWH4zYDIelEHIBsk/gPoDZTqnhyGYxMDAwsKDbysDAwHCk34JkQ20KT2AVZ2FgQI0UfMUCMpjYt4khv8gPRQxbZmNBF8BnIDkAZ04mB2DzPdUswBVvVPXBqAVkAYx0S2w+wAUIVaFDDwAAwGxe2DEMEegAAAAASUVORK5CYII=" alt=""> ダンジョンの外（町）へ</button>
       </div>
     </div>
   </div>
@@ -1277,7 +1330,7 @@
       muteBtn.addEventListener('click', () => {
         ensureAudio();
         isMuted = !isMuted;
-        muteBtn.firstElementChild.textContent = isMuted ? '🔇 サウンド' : '🔊 サウンド';
+        muteBtn.firstElementChild.innerHTML = uiIcon(isMuted ? 'mute' : 'sound') + ' サウンド';
         muteStateLabel.textContent = isMuted ? 'OFF' : 'ON';
         muteStateLabel.style.color = isMuted ? '#f87171' : '#4ade80';
       });
@@ -2142,7 +2195,7 @@
           player.hand.splice(idx, 1, swappedCard);
           selectedHandUid = swappedCard.uid;
           sfxPickup();
-          addPopup(player.x, player.y - 28, `${nextWp.icon} ${nextWp.name}に持ち替え！`, '#fde047', 14);
+          addPopup(player.x, player.y - 28, `${nextWp.name}に持ち替え！`, '#fde047', 14);
           addParticles(player.x, player.y, '#fde047', 12);
           renderDeckUI();
           updateHud();
@@ -2158,7 +2211,7 @@
           }
           pointerHold.active = false;
           magicTargeting = { card, previewX: player.x, previewY: player.y };
-          magicTargetText.textContent = `🎯 【${card.name}】発動地点をタップ（時間停止中）`;
+          magicTargetText.innerHTML = `${uiIcon('target')} 【${card.name}】発動地点をタップ（時間停止中）`;
           magicTargetBanner.classList.add('active');
           renderDeckUI();
           return;
@@ -2194,14 +2247,50 @@
         hp_pot: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABp0lEQVR4nNVVPUvDUBQ9VX9Bpi4FpywtJJaAopA2cbJIZkc3QXBQ6q/QquDUwcnZpRU3ayzSQYM00CJkKrhUhP6DEIf40rQv74OCg2dJ8t6759z77keAP0ZO5pBuONH8Wt9rSdmuyJC/XG4AAN66r+h5Y2waeRzDiWRElmS8IOQEPW8sayYvsCi4IeqGEzXaTWr94WmAwPXx+d4V5kKYA1sJ0ZksJ8QAELi+yCwB94r6Xiu3tnUIWwmpPRnvhQJpLOK9UCArB2pVAwAUymZmf8wjMwfEsNFuwlZC1O8+ULNKM2cC10ehbAJABLAbjxIgXsfEA8AqUeTpSFLIbLzMCEjlnCsjwB8Bz8PpZqUIW4lf65NVqFWNm5cZgemdh7D9+3gxRf41/AaGbvJ9+vs829tnRkEleaYk58kZWL+6Ye5RAqSp0uCRi0AJkHqXRXdMNyFToO+1co8X13EU1g5QKQq9N/N0xEwBAhJFR9vlGgPiCDKbQzecaPvkCABQs0ooHtS55Le6wZxNzGGlG05UKJtQq1rSaOn8kNoXDT3hNOTNG9n/8v/GD+XqtKtnoPZgAAAAAElFTkSuQmCC',
         mp_pot: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABbklEQVR4nNWVv0tCURTHP6/XEI0SEYFrQwSpOASBlLnY4NrQfxC0RHtbWz+gqT+gscWglrKQbNCHvqQIWiOUBpdW5TXI9V18+O5Rcei7vcu553Pu+d5zH0xYljQwlsx5+rfr5EV7p6XJn8/WAKgUy7w4TSDnSSBTEoBSpVgeJnx4wCgyHjGWzHknN5eB9fOjK76qRaMXIg/SkQ6Fls3t4xsAn0+vkm2AoEWuk7fi63ukIx22N1d665LqRQBd6gTDaOImGwG6yapFSxurRBOpwPCNBICuyYfXHz2I7oVJobfIr77TW9N9iCZSAKETbbym6orGsxkagBefA2Anm6F2d6/CBkIGAvTqGzMLAFSbbQBK9R9KdcBeZp7wmQj1IB3xW6MnV2qX30OTGwGFlm1MMBagf7D06scGuE7eeji9oNCy2Z39DiSXtCcUoKROcZzyQ1Xyxd+6ESB6rrcO9oHukPW/qKZHb+R/Msj/y/9bfw9flL9m/+TRAAAAAElFTkSuQmCC',
         blue_flame: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA70lEQVR4nGNgGAXUBgaW4f8NLMP/E6ueiVTDldImk+QgFlIMd524mIGBgYHhHgkWkOQDGKjdtoKB2GAiygLkoLFQZSXJMUT7QFlbgCSDibaAEtcTZQEDA3bXixlFExUPRAcROa4naAG2dG8p8JWBgYGBIb3FlyhfEPSBsrYA3PUww0kBOC1Adz2y4aT4gqyMRgog2oLjH7ixsgkBnGXRheMrGRkYGP4zpE1mYGCAxAO6wTNrNjO8OrcUphYrIOiDL2dOMDAwMDCcuP0bhSbGcLw+gPnCgIHh/0WYQLwH3HBiAV7bkQG2lELI9aOAKAAA2HhT+XtXcykAAAAASUVORK5CYII=',
-        fire: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABQ0lEQVR4nO2TMUvDUBSFv1ilzhmEQnFydwnYPyAEks29IEE6+HtEQnHJ3i2F/gQLAXEXAsXJIXNEwnNo0jbJS94zGXTwLIH7bs4599z34C/DsWzhWLZo6znqQx56mbKvk4AueSc4li3E47UQL7fKeKBHRLr4kcAumsm4VOskUL0hMvLASpWmWicIvUzpsJcAQDgfaYvI3sWxzo/hfATP7+XixQ3mbEE4A/duTxp6GS62WEYrA8BochJYKeblSSnzghiAt8X2eyDsPg0oiJUT1MgL4irynsSPgUHtuLaDwr3UdUMt8WOm0WnNvVRg514TiR+z3gwbz6UCyetXuVDkrapJUNvBMloZU2wRkGKSL3Ay1iasovEdrDfD/STVK5qjiOfhw5DmDw3XFLbLvj8TXJ1/NhoAWslbBQ6FVD1tAv/4fXwDL4iEMVBfoJ4AAAAASUVORK5CYII='
+        fire: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABQ0lEQVR4nO2TMUvDUBSFv1ilzhmEQnFydwnYPyAEks29IEE6+HtEQnHJ3i2F/gQLAXEXAsXJIXNEwnNo0jbJS94zGXTwLIH7bs4599z34C/DsWzhWLZo6znqQx56mbKvk4AueSc4li3E47UQL7fKeKBHRLr4kcAumsm4VOskUL0hMvLASpWmWicIvUzpsJcAQDgfaYvI3sWxzo/hfATP7+XixQ3mbEE4A/duTxp6GS62WEYrA8BochJYKeblSSnzghiAt8X2eyDsPg0oiJUT1MgL4irynsSPgUHtuLaDwr3UdUMt8WOm0WnNvVRg514TiR+z3gwbz6UCyetXuVDkrapJUNvBMloZU2wRkGKSL3Ay1iasovEdrDfD/STVK5qjiOfhw5DmDw3XFLbLvj8TXJ1/NhoAWslbBQ6FVD1tAv/4fXwDL4iEMVBfoJ4AAAAASUVORK5CYII=',
+        sword: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABRUlEQVR4nL2UMUvDQBiGn4jOLtKtuyKIg2DB/AbBof8g/QEZujp0E4fumn/QQejWwa1ChA5FCAm42a24ODvo9B1f4128pNF3yeVyPM939yWBP07QNvD07PJLxsvFNNhpEyzwwWho5nfbAMt4MBoSXRyQPL23IxD48+ONmdNwgMZHVAW/v77dTuBT+XIxDRoJfOA6tQQ+cH08UNHk8vtsg5cjcDkesHxoGjwf9wjj1Dwrw3X1NrhTMB/3NubCOG0EB0cPwjilyHJzXxb6wq07kF0AJNE+AIfHRwDsnVzVgjt3IJnNXgEospwiy/l8eeD87c4bXinod9cbEhEBRuKTHwL9Fkm0RCLHZ1vvFMhiqV4nSj6cEi9BFXyy6lglNqlT4IJLpJkClWutJk9WHVOtnnNJfoNDxa+i310buA/IW6Al28L/Jd9+BbtTUbRh4AAAAABJRU5ErkJggg==',
+        dagger: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABK0lEQVR4nO2VrU4DQRSFvyUgcaSOVyAVTWjCovCbINAY0M02ITgErkH0AahBI0jqUbTJklQ0vAKO1CERRd1lZvbOD1DREI7Znf357jl3ZjLwrz+vbJWwdqdYyv18Ns4ANlcJBTi/vuD26qYe/6iABgU4O9hh/+jS+vbbBQT+/DhovBtNF8BXe5IKuG5DcLM1oo0U+GTY9cJH00XtHGz3kJBA4JNhl6294wZcpLmHSAKAvKwAgnCR6z5aQH7Iy4qPl4ca6sJ97iGy0WQOTnbfAOj1C+7eD1Ww5t6boN0pli5cdLr9ZF1DcDWBDyzq9QtrnJdVsICVIAa/f23Vky7wmBotCsE1cMi9WsAEuc/ms3FmrqwUqXNgpjDhSURH6ioS6G/h4NkH2sGxtvoETMuIJ7+FUV8AAAAASUVORK5CYII=',
+        axe: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABJklEQVR4nO1VqxHCUBDcMHgQGVwkHsEMIgXE4ejgpQQsAksHkA5wuBSAQ+Bx4DIYKgDDPS6X90swCFa9ybvs7u1dJsAfHkSuy8l0/qTz+XSIbHccsq7nc5Cvlw1COi+SylkXJCBfJoJCDZBlYyySCvl6CZXGuq6VwG610SJEUKgBAKAsL7ValcaNLpwzoGKTMwkiL453bep8OkRBEbWBjCpIgBx1gVdArp0PPCIA6PteoIHNrlsAn8EOc3dXZMzZAV9JTr6/jWp1fMAS3oiInCDJdd2bXM7LGpH8IvnO8y1RadzInc/NKBAaDTnney/vGw8kOQnYojG55jB2IMl9JC7UhmzL3ec+WACwb00X90YBcv1tNFaB/W0EVTz0+VsYnbl+lT+HF9mklq6uPg3yAAAAAElFTkSuQmCC',
+        bow: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABEklEQVR4nNXVIQ7CMBQG4H9cYA4HjgSCQSAQ+DkcNxhYAsnsxCwJBL3dADc3j4AEgUficJwA1Gvari1vDYZftenrvrVbN+DfEzQpHo1nb2rfriVrriiSJ7ty2k8wXZ9F/xukAEUcoj8ccBwAYEEKsMgS5OlWDBZxqBQTftiVWG1mLKi2RTpiw6rqLtpR1AMAxMXLDtiQ27UMTM9n3nkq/SjqIS5etVXU9s2GmGpkxLaKlg7QYJ5uscgS5YJ6jRx5y+TUAC4CAMdHW9w9rUCvNQIchMYJoegvgxVwIQRxTrMTMCGuLfMCdARAI4QFuJCfAVyEDpsXwEWcB80HuXSX1lovoAniDZgQUxr9Mm3hfKv+Nx9ugK527OoFgwAAAABJRU5ErkJggg==',
+        staff: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABKElEQVR4nL2UIQsCQRCFn2K32eyKCAaDwW6z+QfELhoNCjaLYlauithsh9VgMFhEwXhF/BMajlnm9m733L3Tl3Zh+N7Mm2WBHyuTFFCrt990vpz3IV42DfjUdUJmJKsJOIjgADBudcWZpjEyUIEBYLV9irPnjISJcUTHRUMACcrhvAaw3AEHyPBNdR+4Wy95kp19VWdtUKqU0Tj0APiZe85IdN8cnESd8ZJ5PCo1Byfxir6egF7Q/Xoz6Qk5E/i6lwcALOd+FP1hO1DHoyHFRiTDXfcBANh5BQD+i+Jg+bvQGsTBuaL+IUATkQwnEVwFlKVdModT9yZwpYH8K+qiMTaIy92k+5BBWrkrDWS4be5aA4ImyZ0r0BVfbqf4ShRNpEGUURL4X/QB4RGTDzep440AAAAASUVORK5CYII=',
+        ruby: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA8klEQVR4nO2UsQ3CMBBFP5GVIsoQLqgRReagyACUaTIKNQ1DpKBiiBSMkCEQRYREKkvns325KEhIiN/5HL93spUD/vl2NqmNfXV4LwHd+2uUFS06eGMKFfzyeiYlQYHDj6edt/849966G3JR4i0ovLYjyrYS4RpJthYOALUd4c5SlicAgNvWROGacImLoYtuyFHb0eu2bCuxe3culYwX+McSvBvy4Hv3DlGB25Q6SoFp6CMbWqSPMyfRJriiNeHX83EBEP5ogSDWhSapc8lRAehmEQWrZhEXSRJpyM0KqISL5rpWC7ioMYWq68UCKlkC/41MzA1/vSDkoV4AAAAASUVORK5CYII=',
+        sapphire: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA7ElEQVR4nNWVsRHCMAxFPxzskNoDcBSag4ImLU0a9mAKJqChYI4UHANQswMFVOKELdnScRT5VS6J//uyfBYwdc0iP69p8+Ln63hxrXUD2DwR4T6On/ct0DxqvjvskYiQiL6+WarS5WI2Zx1PDyxv52Y1JkCmBlCYSzFIAyxa5s/VFkPfWTmaMntgmWvp82AuAIBQct7KXOoWsWTaoe+K9B65jmkO+wtAk9x/Vt6HKkAzqEnrw08VeFRtsqVIZSFAy1heGyGAJzGb59eFCeAFyWmsmQOB2xQoT4mV2g2wYHLotAZOaGTmIO/YnLbeuhRpZPJ8yvgAAAAASUVORK5CYII=',
+        emerald: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA00lEQVR4nGNgGAUEACM+SQMTv/+kGHbhzCYM83BaADO8aec8ggY3z+xk+L3uJlZLMCxAdjWxhsMANktQLIAZzhqkzlCbXg4X335hCV5Lzpx8itMSJnTFpBqOTT8ywLCAHMNNzKVxymFYgBym1AAYFsAAqUFD0ALk1ENNX6D4ADmCkFMGIYAtFWG1gFoAOR/QxAJkQHMLWJA5v9fdxMgopMQFNgD3ASzckCOJVMPRI5iBAU9hh+4TYg0mWJoiW0IIsAap4yym8VpADEB2BC7DRwFRAADFlGBe//i0dQAAAABJRU5ErkJggg==',
+        diamond: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABCklEQVR4nGNgGAUDDRhxSRiY+P0n1bALZzZhmIfVApjhTTvnoYi7s7xG4e/8Iwpn17knYbWEiVzD0QFMPbrP4RYYmPj9x2U4LoBuaWpTKYYljPhcTYzrkYOJgYGB4fHJ6wyz67oZGBggwQX3ATmGY5OXNdeE+4SBgYGBBcaoc09CkYC70FwTq8GPT15H4r1BkYP5gIEBGgewmEeWIBcgBw/cAnyWoLqUOICcVJlwSZADsIUARj7AppAYX6AHDU4LiIkPdAtxGY7VAmItwaWHKAuwWYIrmAg5AqcF2CzBZTi+xIHXAnTNyL4gxnCiLEA3EJflFANYaTt12+H/yCUvIUCSC5ANparrKQEAoa2TpMDswIoAAAAASUVORK5CYII=',
+        thunder: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABC0lEQVR4nL2UIQ4CMRBFP4RgEOsJVyAhAcsV8Ph6PDdA4mu4Ah61ioQNHIILINZgQJCWaTNtp9tAVbPTvP/3z7TAj1cv5/BssXpJzt0uR8sd5MLPp53zfXjf231Tt1D64dT7UgEA0KrKgosFjPvpesvWm7q1exqPWACIuwfAuhcJGPfz5YiF02h89yIBwHWfA08KUPfPycap0dzNWW6Mk2Macs/VuT4EL5pxcz2MUx6iUUUj8icnFw4EIqJZ0qzpJEngQOQPUu4lcCDQA24aaC+k8KCAL6ZVZePJgQPCi0bhZkngSQGu2aE3p5MA8Mneh0vdRwWM+xJ4VAD4jmpXeFKgFA4I3qIS+F/WG0nwpqR+SXa5AAAAAElFTkSuQmCC',
+        blizzard: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABK0lEQVR4nN1VOw6CQBB9fg5h4x0ouIMdFYmFHYmXoLCw8BImdBQmVnbewcI70HgJgoUZfDvsgK42+hISMjvz3uxj2AV+HaPQwihOGnm/Xk4mz/gT8nm2G8wNEhDy42ryfQG25hUE7UB3z6JRnDTy9AroRE3EYpzPMVNAJ+pi6T4t647Y9lygKvI2Nu0jXy9n2OMhwkXWLtbLGfaHG4Dn6Drzq8kFUgTA8Z53IPmbReYItBZZ5FKsY3qdG+Efz/kGPnKGb+4532ejI1AVuWMHQ8fTsvbaqI+NVoAXLBEm17CGoDOmVqK2h323uu8ISIK2it/Tsm6b2CwyVEXeO8LeYzaKk0bP9nE1cch1U28LAN3jWMiHSBneo8JHEEJuCmjSUHJg4Mp89Vr8b9wBh0ev1G44SosAAAAASUVORK5CYII=',
+        heal: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABI0lEQVR4nO1VMQ6CUAwtBE7hAVgZSMSEyY3FgZlLMHkGJy7h7MDi5kQiJgysHsBTOOhU0t/fwicOxsSXEGgpr68P/gfg1+HRIE52L7we+sazy6chPe/zorZOF5PiAQCwOWyN+4HUHeOpKWg9kuZxCefhaDfAYlTf1ilkVTfmsREXQdVK5MYE3BqMs6oz8tyCPC6N+Lq/GPH4DjhRVnVGjqvn5FQ9tdanCSTE89A3Hi3mlkjkHOME/IVS3yX1rgh4AtVT0rCI4Hm6jzWaeu6/2CAsIlEJz2u2cCeshUaVUiTrFQDon6MGo4HL9qCRS/ZYDRDaFBqQXBJoNVi6yU2Riw0QLlPMkQOw7ZpC2nf628MSMDexkx3amnCxc5Hfn/6Q/vgO3nkvmwgAO6+3AAAAAElFTkSuQmCC',
+        quick: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABFklEQVR4nN2VMQ6CQBBFH4Yj2HoAOwsTCksLO0+hRzB2FrQeQeMh7DyABYmFHQegxDtooaPL7K6gbKO/IsC+/+eHCfDrikIDB8PpVa7Pp30Uh4YCzNMFm9UagK8MNFCgAL2kT5Hlz/sfGwh8ni7oJf3KsyLLKbL8mR6gExJu6nzaR/DBBD64Bms1mkDg6WFnwWejbuVds55GBibclMC3x4t1RuqBmop88ElcwgOuE2u9XbTBcHrVnU/iEsBKvlmtK8lrJ5D0AhewD+7T24pkeXxwE+xK7zUw09fBfWCR9yuS9G3g4JjAlT4ZL62DTeBOA7in1/CmQK1KRZJetrMt3DKAV/ch4E6D2agbDA5qk/Xvri38P3QD43WP4p836T4AAAAASUVORK5CYII=',
+        slow: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA+UlEQVR4nGNgGOqAEV3AwMTvPyUGXjizCcVMFmyK5qTwk2V4ypyPGGJMxCokF2BYgO5FSgHWIGJggPgitamUKENm13WTZsGFM5sYYZEdz3sYr+ELP9vC9WCTxxoHyC6DGYDLcHyux2sBsosWfrbFsAiZjy/e8PqAgQE1fGGGwmhCrmdgwJLR0AEsLtAjHGY4oVRH0AcwA5BdS6zhRFmAzQcwNjHFCl4LsBmeJb+UJEsI+gCb4aRYgtMCZE1Z8kvhhqJbRii34/VBalMphsHYLMEHMIoKdO9OexhN0BBkfaTVB49mEWW4OVQ90fUBNQHNLcAaRNSs0WgOAGj+bZDmAktgAAAAAElFTkSuQmCC',
+        poison: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAx0lEQVR4nGNgGOqAkViFBiZ+/2HsC2c2Ea2PiRTXZAaVkaKceAuQXY+NT7EFDAwI15PqC5KCCBkQ6wuyLID5ghhLCFqAbEhCtjDJlhDlg8ygMhTD0S0h2wJiwxmfOoI+wOV6ZHl8luC0AJuGBVPf4rWEaAtghiNrxGU4IYDTBzDD8QUPLocRZQEyIMb1uIIJpwXT13URbTg+gNUCUopjdAcRZQG5AJvD8FowfV0XTpehq8MFCAYFcsrIDCrDaRiuYKV5lTn0AQB3gUyYipqxlgAAAABJRU5ErkJggg==',
+        reload: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABB0lEQVR4nO2UsQ2DQAxFTZSeDVIH0VAwB1Mc2YCWgpYRuCnYIhIFTZSswQSkMjI++3BSRvkVguO9f2cBwD8HSWIPi7JaLZB5GlWO+gDh3qVRuPPLTkJLzdOYiAIKv+aZCn89njsJxrsUnF9gnsbkbIUjTAru0vkl2PFOIMFjYE2kCjQ4P4IY8FBwzbNdaz5ETFFWq3QkPCf6Am0dg3+9AzosjAS3fh+BgMMlGAot7QPB/XKDutMXD22vFjEJYqFwaeB4XXcNDG2/rTEJEB6bR901QRGzAFtpw0U4hhYxHxGHSOHtAch3wBdKiy3hxxgIKNgqiRXabPw/zu/x4Fy05oHgk0hlfjdvT3WXPWHlMBsAAAAASUVORK5CYII=',
+        use: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA90lEQVR4nGNgGAUEACMhBQYmfv/xyV84swmvGSzEuOJIvwVWcZvCEwT1MuGTJOR6YtTg9B5MI8z1E/s2ocjnF/kxMDAgfIErqDCCCNlFobKv4OLu7qpYHTInhZ8hZc5HBgMTv//YLEERgBkeKvsKp4G4QMqcjwwMDJg+wYiDOSn8JBsO04fsSJwW7Nx5m2TD0S3BawElAJvjMCJ59WMxBoadtzGCydiWG4V/9vBXgoYzMKD5gFCuJAfgDCJS4gKfWrxFBbJGY1sDgoaufixGmgXIoK3mAlHqCOYDagOsFmDzKtUsoHZKwhsH1PAJTgtghtMibwwtAABTRlYpeZIF2wAAAABJRU5ErkJggg==',
+        menu: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAkElEQVR4nGNgGAUEACMyx8DE7z81DL1wZhPcXBZ0yTkp/Awa2ppkGXzj6nWGlDkfUcSYyDKJBDD0LcCIA2QwsW8TUYbkF/nhlBtYH+BzGbGA/j5ImfOR4Ug/hE1MHBDyJYoPkHMgtcDQj4OhbwHOOLhx9TpVLMDqA2oZzsCAxwfo5Tq5ACPdI9dqtMgXQw8AACHhIx1jnz/0AAAAAElFTkSuQmCC',
+        town: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA10lEQVR4nGNgGOqAkRhFBiZ+/3HJXTizCa8ZBC2AGR4q+wpDbvVjMYKW4LUA3fBkdim43Nyfz4iyhIkcw5H5MHlcwYjVAkKG47KEKAuINRzdEmS9yAAl3JANJ2QwOpj78xnW+ID7gBLDGRggPsEWH4zYDIelEHIBsk/gPoDZTqnhyGYxMDAwsKDbysDAwHCk34JkQ20KT2AVZ2FgQI0UfMUCMpjYt4khv8gPRQxbZmNBF8BnIDkAZ04mB2DzPdUswBVvVPXBqAVkAYx0S2w+wAUIVaFDDwAAwGxe2DEMEegAAAAASUVORK5CYII=',
+        deck: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA2UlEQVR4nGNgGOqAkVQNBiZ+/2HsC2c2EdTPQqqhDAwMDKlNpQyz67qJchBWC9ANhBmKTR0hXzAiKyZkIDrA5wuYxSg+wGZoPO9hnIbE91tgFbcpPAFnMxFwJMUAxQez67pxBs3Evk0EDcsv8sMQg/uAmCRHDiA7iKpaDMizgNj0TSxAsYDYYIK5nhhf0DwVkWwBuqsJ+QKrBfjioa3mAl4+QQuonVzJigOYqwm5Hq8FhJIrMYbjtICawYTTIFjxfQRHiYkP2BSegDsSZxBRyxcEq0zksn1QAgDltEoC66fOPwAAAABJRU5ErkJggg==',
+        status: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAg0lEQVR4nGNgGAUEACMyx8DE7z81DL1wZhPcXBZ0yTkp/BQZnjLnIwofwwIY0NDWJMngG1evYxVnIskUMsDQtwBnHMDAxL5NeOXzi/zwyg+8Dwi5kBAYeB/gigNifTbwPhj0cTBwQYSr8CIVUNUH6EU1VS2AGY5c2TAwULlGQzd8eAAARhIfRne1z+AAAAAASUVORK5CYII=',
+        shop: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA10lEQVR4nGNgGAUEACOMYWDi959ahl44swluLguyxA4VFC4DT7YJCv/L1DNY5ZDFPe78QdHDRIlLcQHk0MBpAbrr8QFkteihwIRuIy6AHAzEAJiZcB+g20wJQDYLaxCREjz49BiY+P2nSSQzMCB8wQizCSYRKvsKrmj1YzGiDcSlj4WBAZExsEU2cqbBBfDpo1kQwQA8unElVUqLEJS0OSeFn4GBgR/OdyfJKIS+1XM+wtk0D6KhbwFKHKTM+YiSnskHiHwA9wEx6Z0cQN8gYmAgrXgYFAAAlgU83Cp4M0UAAAAASUVORK5CYII=',
+        sound: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA7klEQVR4nO2ULQ6DMBiG3y3zczjkEggGgdgNcDhu0PvsAr1B3Rx+cmJm2ZJJHI4TgOrW0v8ys2SvglKeJ9/3NQX+cWSzFlBWzcSfb9ezwtt+A07J/v0uCoHICkQIh/MQOkqV7GLhHJwVOZ73h3F/kECEZ0Xu9Y/3DGLggEcFYr8vp6P0zdYaRbCcvpgYsCIA5MHpEgLWCnQg1ylxxTnkNXAvAQB03StaILWI0FG7qU1VSV0fwgS6i8p2snzjbFGbDsoa6xNjtcECWwgdnaLgy471CYBPS8uqmWwS63W9nEGbDmB9op1XlMAkCxH8fmacp1w+BSFhpAAAAABJRU5ErkJggg==',
+        mute: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABAklEQVR4nNWUIRKDQAxFPx2O0gMgOAQKU1/HASqwFdiKHqCuvgbVQyA4AEdhhhqyE0J2yU4R7Tcwy+z72Z+wwL8r2QuU5eVE733XOu4uBgR/H1MUw+jW+65N0j3ABOdPMjp8C6+a2kFJ/BTREfGqq6bG6XlX4dSHqIh41SHxJpsj0uC+6rk2DbK8nCzw1/kCYFk9wCLi2UrJSHxwTYsebGUbCwcixzQWHmUg4VaZDDS4pXpA9OBxvekG4k+1whcGcrz4BcZVDCMwF2IZCvVPDsLnYrK8nPiJfWaru8gC9+3RvqsnkHDf5q11wDNF8k7R7hirVgZUDUFD0Vjk3RTK9af0AbFqgiio/nzaAAAAAElFTkSuQmCC',
+        target: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABGUlEQVR4nGNgGAUEACOxCg1M/P7D2BfObMLQh0ueoAXIGuek8DOkzPmIU+3JvZ0M5s7lKJZgtQDZUJjBuADMwpN7O+Fi5s7luC2AGY7LUA1tTYYbV6+jiOlGVqEYjuwDFmyGwAzX0NYkaAk+wzEsQA8afEBDW5OBVS8Qr+EMDAwMTMS6flHpJRQ+suGXl7fhDFK4D/C5HmY4jE7eWY9iOD6A4gNsrkd3ObLhvy+tx2s4hgXYQFy3HlGG48ofTNgUoSdDGJjr3ohCowNsOZwJnyQMwHwR163H8PvSejgfl0OwWoAO0DUjBxW6PL7iA8MCZMW4XIjNcFwhQHJRgc0x+IIXwwcwxfi8TazhDAx4imtiig1Cho+CwQEAv7eOmTfhuAcAAAAASUVORK5CYII=',
+        close: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAt0lEQVR4nO1VsRGEMAzjWYBVvmAOpmAspmCOL34VJoDKdzlFsp1wdKiCsyw5NjHD8CLARwW+83La8/+3d/NGL2lbp0qklVcZYJJKzvLoCYys3lt41GDdDipo1amWsTw6PDw+E1AxHDQ9gZGwIux3JC4NFJmJR3xpgNX1xl0D1SoU9y6ia6CGbYguomsQiWdNUquiBGvXrVXBxFtMUquiFPUG370qUFyZMNPKAJPVp5jlPf7DeRHiAmsIl7X15P6cAAAAAElFTkSuQmCC',
+        bestiary: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAyUlEQVR4nO2VIRKDMBBFfzo9Ay6yvqJ3wMXlHMxwEGY4By4ud0DgkbhcolXLJJsF0spOnmLYz/+J4C9QuUCViJ4v86bnZXbZN2dzJYkkrA6YtmY34fp4HoclAVYHdL0RA8bBAUBiYnUAALTtI9F6v2LaGiyzU/ezU8d0vcE4uN1UMpa4lQZQCBmXmH8d8As1oAbUAECsCuodDu8p79dMw//w7AZH5nwmmUvvsxvwyo2hoqO2vNIBB/vgbKnwvXCko3nRRis9xH/yAdUqV1Wern/IAAAAAElFTkSuQmCC',
+        fallen: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA8klEQVR4nO2VvQ3CMBCFH4g+GzADBVKUNgMwRcIGER1FuogNgqdgAFoUiYIZsgETQHWR7zjHxkkHr7pI1vfO9xMDf3m0mAu02e5eFD/ul4G7mgsKAGVd4Xw8sTPRBgQv62r03HJOuMw+ysCXuV3/rw1CyxJl4INr5Qk2CIXL8gQZTIEDyqLJ2Z4CZwY22BQJCvMMgrtEpmzRTJGwuFvvg+BZk7Pv2+E6xKwHlDUp7dtJcGZAVxozseFZk3/AJQtQ/kVlXaET4LRvmbELLLMHxBTJRkvJ22mSE6WOFxnZJgQfG0lN6qLJfsTCAc+L5nqlfktvngx98zVMrqMAAAAASUVORK5CYII=',
+        coin: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAxElEQVR4nGNgGAUEACM+SQMTv//EGHLhzCac5uCUgBk+J4Ufr+Epcz7itQSrILrhxrbcWA0/e/grQUswBHAZ/vWdHIo6bqFHRFmCwkE2HNnVuAwnxidM6D5ANvzrOzkUw7mFHmEYjuxLbPGFYQG6S2EGYjOYGIDXAmSLyAVYLYCFKTUAUT4YtQArICUe8KnFsACWWYix5OzhryhqkPVitQCWA4mxBF2cqKICBogtSQkZzsCAIw6w+YQcwxkY6FDhjAKCAAB3rHA40h5B8wAAAABJRU5ErkJggg=='
       };
       function uiIcon(kind, fallback = '') {
         const url = UI_ICON_URLS[kind];
         return url ? `<img class="pixel-icon" src="${url}" alt="" aria-hidden="true">` : fallback;
       }
       function cardIcon(card) {
-        return uiIcon(card.kind === 'magic' ? card.spellKey : card.kind, card.icon || '🃏');
+        if (card.kind === 'gem') return uiIcon(GEM_TYPES.find(gem => gem.name === card.name)?.id || 'diamond');
+        return uiIcon(card.weaponKey || card.spellKey || card.kind, uiIcon('deck'));
+      }
+      const enemyStatusImages = {};
+      for (const key of ['slow', 'blizzard']) {
+        const image = new Image();
+        image.src = UI_ICON_URLS[key];
+        enemyStatusImages[key] = image;
       }
       const blueFlameIcon = uiIcon('blue_flame');
 
@@ -2324,7 +2413,7 @@
       }
 
       function renderTownUI() {
-        townGold.textContent = `G: ${player.gold}`;
+        townGold.innerHTML = `${uiIcon('coin')} G: ${player.gold}`;
         const allCards = [...player.hand, ...player.deck];
         const hpCount = allCards.filter(c => c.kind === 'hp_pot').length;
         const mpCount = allCards.filter(c => c.kind === 'mp_pot').length;
@@ -2351,7 +2440,7 @@
         buyQuickBtn.disabled = player.gold < 45 || totalCardCount() >= MAX_DECK;
         buySlowBtn.disabled = player.gold < 45 || totalCardCount() >= MAX_DECK;
         const curWp = WEAPONS[player.weaponType] || WEAPONS.dagger;
-        townCurWeapon.textContent = `${curWp.icon} ${curWp.name}`;
+        townCurWeapon.innerHTML = `${uiIcon(curWp.id)} ${curWp.name}`;
         buySwordBtn.disabled = player.gold < 60 || totalCardCount() >= MAX_DECK;
         buyAxeBtn.disabled = player.gold < 85 || totalCardCount() >= MAX_DECK;
         buyBowBtn.disabled = player.gold < 85 || totalCardCount() >= MAX_DECK;
@@ -2366,7 +2455,7 @@
           gems.forEach(gem => {
             const row = document.createElement('div');
             row.className = 'shop-row';
-            row.innerHTML = `<span>${gem.icon} ${gem.name}（${gem.value} G）</span><button type="button" class="small-btn sell-btn">売却</button>`;
+            row.innerHTML = `<span>${cardIcon(gem)} ${gem.name}（${gem.value} G）</span><button type="button" class="small-btn sell-btn">売却</button>`;
             row.querySelector('button').addEventListener('click', () => {
               const i = player.deck.findIndex(c => c.uid === gem.uid);
               if (i !== -1) {
@@ -2743,7 +2832,7 @@
                 addParticles(bestUnit.x, bestUnit.y, '#4ade80', 14);
                 if (player.potionCd > 0) {
                   bestUnit.potionPoisonTimer = 20.0;
-                  addPopup(bestUnit.x, bestUnit.y - 46, '🤢 ポーション中毒！', '#c084fc', 14);
+                  addPopup(bestUnit.x, bestUnit.y - 46, 'ポーション中毒！', '#c084fc', 14);
                   addParticles(bestUnit.x, bestUnit.y, '#a855f7', 14);
                 }
                 player.potionCd = 5.0;
@@ -2761,7 +2850,7 @@
                 addParticles(player.x, player.y, '#38bdf8', 14);
                 if (player.potionCd > 0) {
                   player.potionPoisonTimer = 60.0;
-                  addPopup(player.x, player.y - 46, '🤢 ポーション中毒！', '#c084fc', 14);
+                  addPopup(player.x, player.y - 46, 'ポーション中毒！', '#c084fc', 14);
                   addParticles(player.x, player.y, '#a855f7', 14);
                 }
                 player.potionCd = 5.0;
@@ -2807,7 +2896,7 @@
             for (const b of lockedRoom.barriers) {
               addParticles((b.c + 0.5) * TILE, (b.r + 0.5) * TILE, '#38bdf8', 8);
             }
-            addPopup(player.x, player.y - 36, '🔓 バリア解除！', '#38bdf8', 15);
+            addPopup(player.x, player.y - 36, 'バリア解除！', '#38bdf8', 15);
             sfxPickup();
             lockedRoom = null;
           }
@@ -2909,7 +2998,7 @@
           useOverlay.classList.remove('active');
           pointerHold.active = false;
           potionTargeting = { card, previewX: player.x, previewY: player.y };
-          magicTargetText.textContent = `🎯 【${card.name}】対象をタップ（時間停止中）`;
+          magicTargetText.innerHTML = `${uiIcon('target')} 【${card.name}】対象をタップ（時間停止中）`;
           magicTargetBanner.classList.add('active');
           return;
         } else if (card.kind === 'weapon') {
@@ -2932,7 +3021,7 @@
             mpCost: 0
           });
           sfxPickup();
-          addPopup(player.x, player.y - 28, `${nextWp.icon} ${nextWp.name}に持ち替え！`, '#fde047', 14);
+          addPopup(player.x, player.y - 28, `${nextWp.name}に持ち替え！`, '#fde047', 14);
           addParticles(player.x, player.y, '#fde047', 12);
         } else if (card.kind === 'enemy_card') {
           if (allies.length >= MAX_ALLIES) {
@@ -2973,7 +3062,7 @@
             el.style.cursor = 'pointer';
             const sub = card.kind === 'weapon'
               ? (player.weaponType === card.weaponKey ? '装備中' : '装備入替')
-              : (card.kind === 'enemy_card' ? `召喚 ${blueFlameIcon}${card.mpCost}` : ((card.kind === 'hp_pot' || card.kind === 'mp_pot') && player.potionCd > 0 ? `⚠️CD中(${player.potionCd.toFixed(1)}s)` : 'タップで使用'));
+              : (card.kind === 'enemy_card' ? `召喚 ${blueFlameIcon}${card.mpCost}` : ((card.kind === 'hp_pot' || card.kind === 'mp_pot') && player.potionCd > 0 ? `${uiIcon('slow')}CD中(${player.potionCd.toFixed(1)}s)` : 'タップで使用'));
             el.innerHTML = `
               <div style="font-size:18px;">${cardIcon(card)}</div>
               <div style="font-weight:700; color:#e0f2fe; margin:2px 0;">${card.name}</div>
@@ -3231,7 +3320,7 @@
         const items = [
           { label: '名前', val: player.name },
           { label: 'レベル', val: `Lv.${player.lv}` },
-          { label: '装備武器', val: `${wp.icon} ${wp.name}` },
+          { label: '装備武器', val: `${uiIcon(wp.id)} ${wp.name}` },
           { label: '攻撃力', val: `${player.atk}` },
           { label: 'HP', val: `${Math.ceil(player.hp)} / ${player.maxHp}` },
           { label: '青い炎 (MP)', val: `${player.mp} / ${player.maxMp}` },
@@ -3251,7 +3340,7 @@
           const wObj = WEAPONS[b.key];
           const owned = player.ownedWeapons[b.key];
           const active = player.weaponType === b.key;
-          return `<button type="button" class="small-btn dev-wp-switch" data-wkey="${b.key}" ${owned ? '' : 'disabled'} style="background:${active ? '#2563eb' : '#1e293b'}; border:1px solid #475569; padding:5px 8px;">${wObj.icon} ${wObj.name} ${owned ? `(${b.sub})` : '(未所持)'}</button>`;
+          return `<button type="button" class="small-btn dev-wp-switch" data-wkey="${b.key}" ${owned ? '' : 'disabled'} style="background:${active ? '#2563eb' : '#1e293b'}; border:1px solid #475569; padding:5px 8px;">${uiIcon(b.key)} ${wObj.name} ${owned ? `(${b.sub})` : '(未所持)'}</button>`;
         }).join('');
         htmlStr += `<div style="grid-column:1/-1; margin-top:4px; border-top:1px solid #334155; padding-top:8px;">
           <div class="status-stat-label" style="margin-bottom:6px;">武器切り替え（${wp.magicBoost ? '魔法威力 +40% 発動中' : 'マップ・カードで入手'}）</div>
@@ -3453,13 +3542,13 @@
 
         const effects = [];
         if (player.quickTimer > 0) {
-          effects.push({ icon: '💨', cls: 'buff', color: '#22d3ee', rem: player.quickTimer, max: 60.0 });
+          effects.push({ icon: uiIcon('quick'), cls: 'buff', color: '#22d3ee', rem: player.quickTimer, max: 60.0 });
         }
         if (player.potionCd > 0) {
           effects.push({ icon: uiIcon('hp_pot'), cls: 'debuff', color: '#f59e0b', rem: player.potionCd, max: 5.0 });
         }
         if (player.potionPoisonTimer > 0) {
-          effects.push({ icon: '🤢', cls: 'debuff', color: '#a855f7', rem: player.potionPoisonTimer, max: 20.0 });
+          effects.push({ icon: uiIcon('poison'), cls: 'debuff', color: '#a855f7', rem: player.potionPoisonTimer, max: 20.0 });
         }
 
         statusEffectsBar.innerHTML = effects.map(ef => {
@@ -4558,8 +4647,8 @@
         ctx.fillRect(bx, by, Math.max(0, Math.round(bw * (en.hp / en.maxHp))), bh);
 
         const enStatuses = [];
-        if (en.slowAtkTimer > 0) enStatuses.push({ icon: '⏳', color: '#a855f7', rem: en.slowAtkTimer });
-        if (en.slowTimer > 0) enStatuses.push({ icon: '❄️', color: '#38bdf8', rem: en.slowTimer });
+        if (en.slowAtkTimer > 0) enStatuses.push({ icon: 'slow', color: '#a855f7', rem: en.slowAtkTimer });
+        if (en.slowTimer > 0) enStatuses.push({ icon: 'blizzard', color: '#38bdf8', rem: en.slowTimer });
         if (enStatuses.length > 0) {
           const sq = 13;
           const gap = 3;
@@ -4578,7 +4667,8 @@
               ctx.strokeStyle = st.color;
               ctx.lineWidth = 1.5;
               ctx.strokeRect(sx + 0.5, sy + 0.5, sq - 1, sq - 1);
-              ctx.fillText(st.icon, sx + sq / 2, sy + sq / 2 + 0.5);
+              const image = enemyStatusImages[st.icon];
+              if (image.naturalWidth) ctx.drawImage(image, sx + 1, sy + 1, sq - 2, sq - 2);
             }
             sx += sq + gap;
           }

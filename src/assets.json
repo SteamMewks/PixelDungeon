@@ -23,5 +23,185 @@
     "path": "assets/pixel-art/png/spell-fire-24.png",
     "width": 24,
     "height": 24
+  },
+  "weapon-sword-24": {
+    "path": "assets/pixel-art/png/weapon-sword-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "weapon-dagger-24": {
+    "path": "assets/pixel-art/png/weapon-dagger-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "weapon-axe-24": {
+    "path": "assets/pixel-art/png/weapon-axe-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "weapon-bow-24": {
+    "path": "assets/pixel-art/png/weapon-bow-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "weapon-staff-24": {
+    "path": "assets/pixel-art/png/weapon-staff-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "gem-ruby-24": {
+    "path": "assets/pixel-art/png/gem-ruby-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "gem-sapphire-24": {
+    "path": "assets/pixel-art/png/gem-sapphire-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "gem-emerald-24": {
+    "path": "assets/pixel-art/png/gem-emerald-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "gem-diamond-24": {
+    "path": "assets/pixel-art/png/gem-diamond-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "spell-thunder-24": {
+    "path": "assets/pixel-art/png/spell-thunder-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "spell-blizzard-24": {
+    "path": "assets/pixel-art/png/spell-blizzard-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "spell-heal-24": {
+    "path": "assets/pixel-art/png/spell-heal-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "spell-quick-24": {
+    "path": "assets/pixel-art/png/spell-quick-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "spell-slow-24": {
+    "path": "assets/pixel-art/png/spell-slow-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "status-poison-24": {
+    "path": "assets/pixel-art/png/status-poison-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-reload-24": {
+    "path": "assets/pixel-art/png/action-reload-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-use-24": {
+    "path": "assets/pixel-art/png/action-use-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-menu-24": {
+    "path": "assets/pixel-art/png/action-menu-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-town-24": {
+    "path": "assets/pixel-art/png/action-town-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-deck-24": {
+    "path": "assets/pixel-art/png/action-deck-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-status-24": {
+    "path": "assets/pixel-art/png/action-status-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-shop-24": {
+    "path": "assets/pixel-art/png/action-shop-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-sound-24": {
+    "path": "assets/pixel-art/png/action-sound-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-mute-24": {
+    "path": "assets/pixel-art/png/action-mute-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-target-24": {
+    "path": "assets/pixel-art/png/action-target-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-close-24": {
+    "path": "assets/pixel-art/png/action-close-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-bestiary-24": {
+    "path": "assets/pixel-art/png/action-bestiary-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-fallen-24": {
+    "path": "assets/pixel-art/png/action-fallen-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "action-coin-24": {
+    "path": "assets/pixel-art/png/action-coin-24.png",
+    "width": 24,
+    "height": 24
+  },
+  "frame-oak": {
+    "path": "assets/pixel-art/png/frame-oak.png",
+    "width": 24,
+    "height": 24
+  },
+  "frame-leather": {
+    "path": "assets/pixel-art/png/frame-leather.png",
+    "width": 24,
+    "height": 24
+  },
+  "frame-steel": {
+    "path": "assets/pixel-art/png/frame-steel.png",
+    "width": 24,
+    "height": 24
+  },
+  "frame-gold": {
+    "path": "assets/pixel-art/png/frame-gold.png",
+    "width": 24,
+    "height": 24
+  },
+  "surface-wood": {
+    "path": "assets/pixel-art/png/surface-wood.png",
+    "width": 24,
+    "height": 24
+  },
+  "surface-hide": {
+    "path": "assets/pixel-art/png/surface-hide.png",
+    "width": 24,
+    "height": 24
+  },
+  "surface-vellum": {
+    "path": "assets/pixel-art/png/surface-vellum.png",
+    "width": 24,
+    "height": 24
   }
 }
