@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "stone-floor",
+  "canvas": [16, 16],
+  "palette": {
+    "j": "#202737",
+    "d": "#293243",
+    "b": "#303a4d",
+    "l": "#394459",
+    "h": "#414e63"
+  },
+  "frames": [
+    {
+      "name": "stone-floor",
+      "duration_ms": 100,
+      "rows": [
+        "jhhllldjjhlllldj",
+        "lbbbbbddlhbbbbdj",
+        "lbbblbbjlbbbbbdj",
+        "lbbllbdjlbbddbdj",
+        "lbbbbbdjlbbbbbdj",
+        "dbbbbddjdbbbbdjj",
+        "jddddddjjdddddjj",
+        "jjjjjjjjjjjjjjjj",
+        "jhllllljjhhllldj",
+        "lbbbbbddlhbbbbdj",
+        "lbbdbbdjlbbbbbdj",
+        "lbbjdbdjlblbbbdj",
+        "lbbbdbdjlbllbbdj",
+        "dbbbbbdjdbbbbdjj",
+        "jddddddjjdddddjj",
+        "jjjjjjjjjjjjjjjj"
+      ]
+    }
+  ]
+}
