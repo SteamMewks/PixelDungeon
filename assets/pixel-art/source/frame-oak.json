@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "frame-oak",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "t": "#f4c386",
+    "a": "#cc985d",
+    "b": "#855138",
+    "l": "#644c4b"
+  },
+  "frames": [
+    {
+      "name": "frame-oak",
+      "rows": [
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kbbbbbbbbbbbbbbbbbbbbbbk",
+        "kbttaaabbbbbbaaaaaaaaabk",
+        "kbttaaabbbbbaaaaaaaaaabk",
+        "kbaallllllllllllllllllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaalkkkkkkkkkkkkkkkllbk",
+        "kbaallllllllllllllllllbk",
+        "kbaallllllllllllllllllbk",
+        "kbbbbbbbbbbbbbbbbbbbbbbk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

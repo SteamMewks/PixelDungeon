@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "gem-sapphire-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "s": "#526882",
+    "B": "#4d96d4",
+    "c": "#b2edec"
+  },
+  "frames": [
+    {
+      "name": "gem-sapphire-24",
+      "rows": [
+        "........................",
+        "........................",
+        "...........kkk..........",
+        "..........kkskkk........",
+        ".........kkscsskk.......",
+        ".......kkkscccBskkk.....",
+        "......kksscccBBBBsk.....",
+        ".....kksBccccBBBBsk.....",
+        ".....ksBccccBBBBsskk....",
+        ".....kscccccBBBBsssk....",
+        ".....ksBBBcBBBBBsssk....",
+        ".....ksBBBBBBBBBsssk....",
+        ".....ksBBBBBBBBsssskk...",
+        ".....kssBBBBBBBsssssk...",
+        ".....kssBBBBBBBsssssk...",
+        ".....kssBBBBBsssssssk...",
+        ".....kssBBBsssssssskk...",
+        ".....kssBssssssssskk....",
+        ".....kkksssssssskkk.....",
+        ".......kkkksssskk.......",
+        "..........kkkskk........",
+        "............kkk.........",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

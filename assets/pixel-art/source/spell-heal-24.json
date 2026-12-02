@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "spell-heal-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "t": "#f4c386",
+    "c": "#b2edec",
+    "G": "#69bd90",
+    "d": "#358675"
+  },
+  "frames": [
+    {
+      "name": "spell-heal-24",
+      "rows": [
+        "........................",
+        "........................",
+        "...kkk.............kkk..",
+        "...ktk..........kkkkGk..",
+        "..kktkk.......kkkGGcGk..",
+        ".kktttkkk..kkkkGGGcGGk..",
+        ".kttttttk..kGGGGcccGkk..",
+        ".kktttkkk.kkGGGcccGGk...",
+        "..kktkk...kGGGcccGGGk...",
+        "...ktk..kkkGGGcccGGGk...",
+        "...kkkkkkdkGGcccGGGkk...",
+        "...kdddddddGGcGGGGGk....",
+        "...kkdddddGGcGGGGGGk....",
+        "....kdddddGGGGGGGGkk....",
+        "....kkddddGGGGGGGkk.....",
+        ".....kddddGGGGGGkk......",
+        ".....kkdddGGGGGkk.......",
+        "......kkkkGdddkk........",
+        ".........kkkdkk.........",
+        "...........kkk..........",
+        "........................",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "action-deck-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "g": "#95b6c3",
+    "t": "#f4c386",
+    "b": "#855138",
+    "Y": "#ffd568"
+  },
+  "frames": [
+    {
+      "name": "action-deck-24",
+      "rows": [
+        "........................",
+        "........................",
+        "............kkk.........",
+        ".........kkkkgk.........",
+        ".....kkkkkggggkk........",
+        "..kkkkgggggggggkkkkkkk..",
+        "..kgggggtttttttttttttk..",
+        "..kgggggtttttttttttttk..",
+        "..kkggggttbbbbbbbbbttk..",
+        "...kggggttbbbbbbbbbttk..",
+        "...kggggttbbbbYbbbbttk..",
+        "...kkgggttbbbbYbbbbttk..",
+        "....kgggttbbbYYYbbbttk..",
+        "....kgggttbbbYYYbbbttk..",
+        "....kgggttbbYYYYYbbttk..",
+        "....kkggttbbbYYYbbbttk..",
+        ".....kggttbbbYYYbbbttk..",
+        ".....kggttbbbbYbbbbttk..",
+        ".....kkgttbbbbbbbbbttk..",
+        "......kgttbbbbbbbbbttk..",
+        "......kktttttttttttttk..",
+        ".......ktttttttttttttk..",
+        ".......kkkkkkkkkkkkkkk..",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "surface-wood",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "a": "#382e32",
+    "b": "#3c3134",
+    "c": "#342b30",
+    "d": "#46383a"
+  },
+  "frames": [
+    {
+      "name": "surface-wood",
+      "duration_ms": 100,
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aabbbbbbbbaabbbbbbbaaaaa",
+        "aaaadddaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaabbbbbaaaaaa",
+        "accccccccccaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaabbbbbbbbbbbbaaaaaa",
+        "aaaaaaaaaaaaaaabbbaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "cccccccccccccccccccccccc"
+      ]
+    }
+  ]
+}

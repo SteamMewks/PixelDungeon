@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "action-target-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "w": "#f9f1d7",
+    "t": "#f4c386",
+    "a": "#cc985d",
+    "r": "#963858"
+  },
+  "frames": [
+    {
+      "name": "action-target-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        "..........kkk.....kkk...",
+        "........kkkakkkkkkkwkk..",
+        ".....kkkkaaaaaaakkwwwk..",
+        "....kkaaaaaataaaawwwkk..",
+        "....kaatttttttaawwwkk...",
+        "...kkaattttttttwwwkk....",
+        "...kaattttrtttwwwaak....",
+        "..kkaatttrrrrwwwaaak....",
+        "..kaatttrrrrwwwtaaak....",
+        "..kaattttrrwwwttaakk....",
+        "..kkaatttrrrwrttaak.....",
+        "...kaattttrttttaaak.....",
+        "...kaaatttttttaaakk.....",
+        "...kkaaatttttaaakk......",
+        "....kkaaaaaaaaakk.......",
+        ".....kkaaaaaaakk........",
+        "......kkkkkkkkk.........",
+        "........................",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

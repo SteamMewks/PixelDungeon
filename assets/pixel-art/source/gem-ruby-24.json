@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "gem-ruby-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "t": "#f4c386",
+    "R": "#e85852",
+    "r": "#963858"
+  },
+  "frames": [
+    {
+      "name": "gem-ruby-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "......kkkkkkkkkkkk......",
+        ".....kkrrrrrrrrrrkk.....",
+        "....kkrrttttRRRRrrkk....",
+        "...kkrRttttRRRRRRrrkk...",
+        "..kkrRttttRRRRRRRRrrkk..",
+        "..kRRtttttRRRRRRRRRrrk..",
+        "..krRRRRtRRRRRRRRrrrrk..",
+        "..krrRRRRRRRRRRrrrrrkk..",
+        "..kkrrRRRRRRRrrrrrrrk...",
+        "...krrrrrrrrrrrrrrrrk...",
+        "...krrrrrrrrrrrrrrrkk...",
+        "...krrrrrrrrrrrrrrrk....",
+        "...kkrrrrrrrrrrrrrkk....",
+        "....kkkrrrrrrrrrkkk.....",
+        "......kkrrrrrrrkk.......",
+        ".......kkkrrrkkk........",
+        ".........kkrkk..........",
+        "..........kkk...........",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

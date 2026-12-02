@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "spell-slow-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "g": "#95b6c3",
+    "t": "#f4c386",
+    "a": "#cc985d",
+    "Y": "#ffd568"
+  },
+  "frames": [
+    {
+      "name": "spell-slow-24",
+      "rows": [
+        "........................",
+        "........................",
+        "....kkkkkkkkkkkkkkkk....",
+        "....kaaaaaaaaaaaaaak....",
+        "....kkaaaaaaaaaaaaak....",
+        ".....kaaaaaaaaaaaaak....",
+        ".....kkggggggggggkkk....",
+        "......kgttttttttgk......",
+        "......kkgttttttgkk......",
+        ".......kgggtttggk.......",
+        ".......kkgggtggkk.......",
+        "........kkggggkk........",
+        ".........kkggkk.........",
+        "........kkggggkk........",
+        ".......kkgggYggkk.......",
+        ".......kgggYYYggkk......",
+        "......kkgYYYYYYggk......",
+        "......kgYYYYYYYYgk......",
+        "....kkkggggggggggkkk....",
+        "....kaaaaaaaaaaaaaak....",
+        "....kaaaaaaaaaaaaaak....",
+        "....kaaaaaaaaaaaaaak....",
+        "....kkkkkkkkkkkkkkkk....",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

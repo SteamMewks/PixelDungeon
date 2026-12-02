@@ -16,14 +16,14 @@
       <canvas id="game-canvas"></canvas>
 
       <div id="magic-target-banner">
-        <span id="magic-target-text">🎯 発動地点をタップ</span>
-        <button id="magic-cancel-btn" type="button">✕ キャンセル</button>
+        <span id="magic-target-text"><img class="pixel-icon" src="{{PNG:action-target-24}}" alt=""> 発動地点をタップ</span>
+        <button id="magic-cancel-btn" type="button"><img class="pixel-icon" src="{{PNG:action-close-24}}" alt=""> キャンセル</button>
       </div>
 
       <div id="top-right-controls">
         <div class="btn-row">
           <button id="dev-open-btn" class="icon-btn" type="button">🛠️ 開発</button>
-          <button id="menu-open-btn" class="icon-btn" type="button">☰ メニュー</button>
+          <button id="menu-open-btn" class="icon-btn" type="button"><img class="pixel-icon" src="{{PNG:action-menu-24}}" alt=""> メニュー</button>
         </div>
         <div id="minimap-box">
           <canvas id="minimap-canvas" width="124" height="92"></canvas>
@@ -56,11 +56,11 @@
       <div id="quick-deck-bar" aria-label="手札3枚"></div>
       <div id="side-actions">
         <button id="reload-btn" class="hud-action-btn" type="button">
-          <span style="font-size:13px;">🔄 リロード</span>
+          <span style="font-size:13px;"><img class="pixel-icon" src="{{PNG:action-reload-24}}" alt=""> リロード</span>
           <span class="potion-count"><img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true"> 1</span>
         </button>
         <button id="use-card-btn" class="hud-action-btn use-btn" type="button">
-          <span style="font-size:13px;">✨ 使う</span>
+          <span style="font-size:13px;"><img class="pixel-icon" src="{{PNG:action-use-24}}" alt=""> 使う</span>
           <span id="use-card-sub" style="font-size:9px; color:#fde047;">アイテム等</span>
         </button>
       </div>
@@ -70,24 +70,24 @@
     <div id="menu-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:340px;">
         <div class="panel-header">
-          <h2>☰ メニュー</h2>
-          <button id="menu-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="{{PNG:action-menu-24}}" alt=""> メニュー</h2>
+          <button id="menu-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="{{PNG:action-close-24}}" alt=""> 閉じる</button>
         </div>
         <div class="menu-grid">
           <button id="town-btn" class="menu-item-btn" type="button">
-            <span>🏠 町へ帰還</span>
+            <span><img class="pixel-icon" src="{{PNG:action-town-24}}" alt=""> 町へ帰還</span>
             <span style="font-size:11px; color:#94a3b8;">売却・購入</span>
           </button>
           <button id="mute-btn" class="menu-item-btn" type="button">
-            <span>🔊 サウンド</span>
+            <span><img class="pixel-icon" src="{{PNG:action-sound-24}}" alt=""> サウンド</span>
             <span id="mute-state-label" style="font-size:12px; color:#4ade80;">ON</span>
           </button>
           <button id="deck-open-btn" class="menu-item-btn" type="button">
-            <span>🃏 デッキ</span>
+            <span><img class="pixel-icon" src="{{PNG:action-deck-24}}" alt=""> デッキ</span>
             <span id="deck-count" style="font-size:12px; color:#fcd34d;">0/30</span>
           </button>
           <button id="status-open-btn" class="menu-item-btn" type="button">
-            <span>📋 ステータス</span>
+            <span><img class="pixel-icon" src="{{PNG:action-status-24}}" alt=""> ステータス</span>
             <span style="font-size:11px; color:#94a3b8;">能力・所持金</span>
           </button>
         </div>
@@ -98,8 +98,8 @@
     <div id="status-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:360px;">
         <div class="panel-header">
-          <h2>📋 ステータス</h2>
-          <button id="status-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="{{PNG:action-status-24}}" alt=""> ステータス</h2>
+          <button id="status-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="{{PNG:action-close-24}}" alt=""> 閉じる</button>
         </div>
         <div id="status-modal-grid" class="status-grid"></div>
       </div>
@@ -109,8 +109,8 @@
     <div id="use-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:440px;">
         <div class="panel-header">
-          <h2>✨ 使う（ポーション・武器・味方）</h2>
-          <button id="use-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="{{PNG:action-use-24}}" alt=""> 使う（ポーション・武器・味方）</h2>
+          <button id="use-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="{{PNG:action-close-24}}" alt=""> 閉じる</button>
         </div>
         <div id="use-modal-list" class="deck-grid"></div>
       </div>
@@ -121,18 +121,18 @@
       <div class="panel-card" style="max-width:480px;">
         <div class="panel-header">
           <h2>🛠️ 開発コンソール</h2>
-          <button id="dev-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <button id="dev-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="{{PNG:action-close-24}}" alt=""> 閉じる</button>
         </div>
         <div id="dev-stats-box" style="font-family:monospace; font-size:11px; background:#0b0f19; border:1px solid #334155; border-radius:8px; padding:8px 10px; margin-bottom:10px; color:#93c5fd; line-height:1.5;"></div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-          <button type="button" class="small-btn" id="dev-heal-btn">💚 HP/MP全快</button>
-          <button type="button" class="small-btn" id="dev-gold-btn">💰 +100G</button>
+          <button type="button" class="small-btn" id="dev-heal-btn"><img class="pixel-icon" src="{{PNG:spell-heal-24}}" alt=""> HP/MP全快</button>
+          <button type="button" class="small-btn" id="dev-gold-btn"><img class="pixel-icon" src="{{PNG:action-coin-24}}" alt=""> +100G</button>
           <button type="button" class="small-btn" id="dev-lv-btn">⬆️ Lv+1</button>
           <button type="button" class="small-btn" id="dev-noatk-btn" style="background:#334155;">🕊️ 敵: 攻撃する</button>
-          <button type="button" class="small-btn" id="dev-bestiary-btn" style="background:#7c3aed;">📖 魔物図鑑</button>
+          <button type="button" class="small-btn" id="dev-bestiary-btn" style="background:#7c3aed;"><img class="pixel-icon" src="{{PNG:action-bestiary-24}}" alt=""> 魔物図鑑</button>
           <button type="button" class="small-btn sell-btn" id="dev-clear-log-btn">🧹 ログ消去</button>
         </div>
-        <div style="font-size:11px; color:#94a3b8; font-weight:700; margin-bottom:4px;">🃏 任意のカード取得</div>
+        <div style="font-size:11px; color:#94a3b8; font-weight:700; margin-bottom:4px;"><img class="pixel-icon" src="{{PNG:action-deck-24}}" alt=""> 任意のカード取得</div>
         <div id="dev-card-picker" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;"></div>
         <div id="dev-log-box" style="font-family:monospace; font-size:11px; background:#090b12; border:1px solid #334155; border-radius:8px; padding:8px; height:150px; overflow-y:auto; color:#cbd5e1; white-space:pre-wrap;"></div>
       </div>
@@ -142,8 +142,8 @@
     <div id="bestiary-overlay" class="overlay-modal">
       <div class="panel-card" style="max-width:500px;">
         <div class="panel-header">
-          <h2>📖 魔物図鑑（ベース・色乗算確認）</h2>
-          <button id="bestiary-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="{{PNG:action-bestiary-24}}" alt=""> 魔物図鑑（ベース・色乗算確認）</h2>
+          <button id="bestiary-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="{{PNG:action-close-24}}" alt=""> 閉じる</button>
         </div>
         <div id="bestiary-tabs" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
         <div id="bestiary-detail" style="background:#0f1420; border:1px solid #334155; border-radius:10px; padding:12px;"></div>
@@ -154,18 +154,18 @@
     <div id="town-overlay" class="overlay-modal">
       <div class="panel-card">
         <div class="panel-header">
-          <h2>🏠 冒険者の町</h2>
+          <h2><img class="pixel-icon" src="{{PNG:action-town-24}}" alt=""> 冒険者の町</h2>
           <span id="town-gold" style="color:#fcd34d; font-weight:800; font-size:14px;">G: 0</span>
         </div>
         <div id="town-death-notice" style="display:none; background:rgba(127,29,29,0.55); border:1px solid #ef4444; color:#fecaca; border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:12px; font-weight:700;">
-          💀 ダンジョンで力尽きたため、デッキのカードと装備を全て失いました。
+          <img class="pixel-icon" src="{{PNG:action-fallen-24}}" alt=""> ダンジョンで力尽きたため、デッキのカードと装備を全て失いました。
         </div>
         <p style="margin:0 0 10px; font-size:12px; color:#9ca3af;">
           ダンジョンの外の町です（HP・青い炎全快 / 召喚した味方は帰還します）。
         </p>
         <div class="town-section">
           <h3>
-            <span>💎 所持品の売却（宝石カード）</span>
+            <span><img class="pixel-icon" src="{{PNG:gem-diamond-24}}" alt=""> 所持品の売却（宝石カード）</span>
             <button id="sell-all-btn" class="small-btn sell-btn" type="button">すべて売却</button>
           </h3>
           <div id="town-sell-list"></div>
@@ -182,53 +182,53 @@
           </div>
         </div>
         <div class="town-section">
-          <h3>✨ 魔法カード購入（デッキへ追加・詠唱2秒）</h3>
+          <h3><img class="pixel-icon" src="{{PNG:action-shop-24}}" alt=""> 魔法カード購入（デッキへ追加・詠唱2秒）</h3>
           <div class="shop-row">
             <span><img class="pixel-icon" src="{{PNG:spell-fire-24}}" alt="" aria-hidden="true"> ファイア（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">1・地点周辺を燃やす）<strong id="shop-fire-owned" style="color:#fb923c;">所持: 0</strong></span>
             <button id="buy-fire-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>⚡ サンダー（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">2・地点へ電撃）<strong id="shop-thunder-owned" style="color:#facc15;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="{{PNG:spell-thunder-24}}" alt=""> サンダー（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">2・地点へ電撃）<strong id="shop-thunder-owned" style="color:#facc15;">所持: 0</strong></span>
             <button id="buy-thunder-btn" class="small-btn" type="button">55 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>❄️ ブリザード（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">2・扇状氷攻撃）<strong id="shop-blizzard-owned" style="color:#38bdf8;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="{{PNG:spell-blizzard-24}}" alt=""> ブリザード（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">2・扇状氷攻撃）<strong id="shop-blizzard-owned" style="color:#38bdf8;">所持: 0</strong></span>
             <button id="buy-blizzard-btn" class="small-btn" type="button">55 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>💚 ヒール（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">1・単体回復）<strong id="shop-heal-owned" style="color:#4ade80;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="{{PNG:spell-heal-24}}" alt=""> ヒール（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">1・単体回復）<strong id="shop-heal-owned" style="color:#4ade80;">所持: 0</strong></span>
             <button id="buy-heal-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>💨 クイック（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">1・攻撃速度-0.2秒）<strong id="shop-quick-owned" style="color:#22d3ee;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="{{PNG:spell-quick-24}}" alt=""> クイック（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">1・攻撃速度-0.2秒）<strong id="shop-quick-owned" style="color:#22d3ee;">所持: 0</strong></span>
             <button id="buy-quick-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>⏳ スロウ（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">1・敵攻撃速度+0.2秒）<strong id="shop-slow-owned" style="color:#c084fc;">所持: 0</strong></span>
+            <span><img class="pixel-icon" src="{{PNG:spell-slow-24}}" alt=""> スロウ（<img class="pixel-icon" src="{{PNG:resource-blue-flame-24}}" alt="" aria-hidden="true">1・敵攻撃速度+0.2秒）<strong id="shop-slow-owned" style="color:#c084fc;">所持: 0</strong></span>
             <button id="buy-slow-btn" class="small-btn" type="button">45 G で購入</button>
           </div>
         </div>
         <div class="town-section">
-          <h3>⚔️ 武器屋（カードとして取得・現在: <span id="town-cur-weapon" style="color:#fde047;">🗡️ 短剣</span>）</h3>
+          <h3><img class="pixel-icon" src="{{PNG:action-shop-24}}" alt=""> 武器屋（カードとして取得・現在: <span id="town-cur-weapon" style="color:#fde047;"><img class="pixel-icon" src="{{PNG:weapon-dagger-24}}" alt=""> 短剣</span>）</h3>
           <div class="shop-row">
-            <span>⚔️ 剣（75px・90°範囲・1.0秒）</span>
+            <span><img class="pixel-icon" src="{{PNG:weapon-sword-24}}" alt=""> 剣（75px・90°範囲・1.0秒）</span>
             <button id="buy-sword-btn" class="small-btn" type="button">60 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>🪓 斧（65px・単体高威力・1.5秒）</span>
+            <span><img class="pixel-icon" src="{{PNG:weapon-axe-24}}" alt=""> 斧（65px・単体高威力・1.5秒）</span>
             <button id="buy-axe-btn" class="small-btn" type="button">85 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>🏹 弓（240px・遠距離矢・1.2秒）</span>
+            <span><img class="pixel-icon" src="{{PNG:weapon-bow-24}}" alt=""> 弓（240px・遠距離矢・1.2秒）</span>
             <button id="buy-bow-btn" class="small-btn" type="button">85 G で購入</button>
           </div>
           <div class="shop-row">
-            <span>🪄 杖（75px・魔法威力+40%・1.0秒）</span>
+            <span><img class="pixel-icon" src="{{PNG:weapon-staff-24}}" alt=""> 杖（75px・魔法威力+40%・1.0秒）</span>
             <button id="buy-staff-btn" class="small-btn" type="button">90 G で購入</button>
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button id="depart-btn" class="primary-btn" type="button">⚔️ ダンジョンへ出発</button>
+          <button id="depart-btn" class="primary-btn" type="button"><img class="pixel-icon" src="{{PNG:weapon-sword-24}}" alt=""> ダンジョンへ出発</button>
         </div>
       </div>
     </div>
@@ -237,8 +237,8 @@
     <div id="deck-overlay" class="overlay-modal">
       <div class="panel-card">
         <div class="panel-header">
-          <h2>🃏 デッキ一覧（最大30枚）</h2>
-          <button id="deck-close-btn" class="icon-btn" type="button">✕ 閉じる</button>
+          <h2><img class="pixel-icon" src="{{PNG:action-deck-24}}" alt=""> デッキ一覧（最大30枚）</h2>
+          <button id="deck-close-btn" class="icon-btn" type="button"><img class="pixel-icon" src="{{PNG:action-close-24}}" alt=""> 閉じる</button>
         </div>
         <p style="margin:0 0 10px; font-size:12px; color:#9ca3af;">
           手札は最大3枚まで自動補充されます（宝石・ポーション類は手札には来ません。ポーションはここから使用できます）。
@@ -251,7 +251,7 @@
       <div class="modal-card">
         <h2>力尽きてしまった…</h2>
         <p id="death-summary">討伐数: 0 / Lv.1</p>
-        <button id="respawn-btn" class="primary-btn" type="button">🏠 ダンジョンの外（町）へ</button>
+        <button id="respawn-btn" class="primary-btn" type="button"><img class="pixel-icon" src="{{PNG:action-town-24}}" alt=""> ダンジョンの外（町）へ</button>
       </div>
     </div>
   </div>

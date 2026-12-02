@@ -156,7 +156,7 @@
       muteBtn.addEventListener('click', () => {
         ensureAudio();
         isMuted = !isMuted;
-        muteBtn.firstElementChild.textContent = isMuted ? '🔇 サウンド' : '🔊 サウンド';
+        muteBtn.firstElementChild.innerHTML = uiIcon(isMuted ? 'mute' : 'sound') + ' サウンド';
         muteStateLabel.textContent = isMuted ? 'OFF' : 'ON';
         muteStateLabel.style.color = isMuted ? '#f87171' : '#4ade80';
       });
@@ -1021,7 +1021,7 @@
           player.hand.splice(idx, 1, swappedCard);
           selectedHandUid = swappedCard.uid;
           sfxPickup();
-          addPopup(player.x, player.y - 28, `${nextWp.icon} ${nextWp.name}に持ち替え！`, '#fde047', 14);
+          addPopup(player.x, player.y - 28, `${nextWp.name}に持ち替え！`, '#fde047', 14);
           addParticles(player.x, player.y, '#fde047', 12);
           renderDeckUI();
           updateHud();
@@ -1037,7 +1037,7 @@
           }
           pointerHold.active = false;
           magicTargeting = { card, previewX: player.x, previewY: player.y };
-          magicTargetText.textContent = `🎯 【${card.name}】発動地点をタップ（時間停止中）`;
+          magicTargetText.innerHTML = `${uiIcon('target')} 【${card.name}】発動地点をタップ（時間停止中）`;
           magicTargetBanner.classList.add('active');
           renderDeckUI();
           return;
@@ -1073,14 +1073,50 @@
         hp_pot: '{{PNG:item-hp-potion-24}}',
         mp_pot: '{{PNG:item-mp-potion-24}}',
         blue_flame: '{{PNG:resource-blue-flame-24}}',
-        fire: '{{PNG:spell-fire-24}}'
+        fire: '{{PNG:spell-fire-24}}',
+        sword: '{{PNG:weapon-sword-24}}',
+        dagger: '{{PNG:weapon-dagger-24}}',
+        axe: '{{PNG:weapon-axe-24}}',
+        bow: '{{PNG:weapon-bow-24}}',
+        staff: '{{PNG:weapon-staff-24}}',
+        ruby: '{{PNG:gem-ruby-24}}',
+        sapphire: '{{PNG:gem-sapphire-24}}',
+        emerald: '{{PNG:gem-emerald-24}}',
+        diamond: '{{PNG:gem-diamond-24}}',
+        thunder: '{{PNG:spell-thunder-24}}',
+        blizzard: '{{PNG:spell-blizzard-24}}',
+        heal: '{{PNG:spell-heal-24}}',
+        quick: '{{PNG:spell-quick-24}}',
+        slow: '{{PNG:spell-slow-24}}',
+        poison: '{{PNG:status-poison-24}}',
+        reload: '{{PNG:action-reload-24}}',
+        use: '{{PNG:action-use-24}}',
+        menu: '{{PNG:action-menu-24}}',
+        town: '{{PNG:action-town-24}}',
+        deck: '{{PNG:action-deck-24}}',
+        status: '{{PNG:action-status-24}}',
+        shop: '{{PNG:action-shop-24}}',
+        sound: '{{PNG:action-sound-24}}',
+        mute: '{{PNG:action-mute-24}}',
+        target: '{{PNG:action-target-24}}',
+        close: '{{PNG:action-close-24}}',
+        bestiary: '{{PNG:action-bestiary-24}}',
+        fallen: '{{PNG:action-fallen-24}}',
+        coin: '{{PNG:action-coin-24}}'
       };
       function uiIcon(kind, fallback = '') {
         const url = UI_ICON_URLS[kind];
         return url ? `<img class="pixel-icon" src="${url}" alt="" aria-hidden="true">` : fallback;
       }
       function cardIcon(card) {
-        return uiIcon(card.kind === 'magic' ? card.spellKey : card.kind, card.icon || '🃏');
+        if (card.kind === 'gem') return uiIcon(GEM_TYPES.find(gem => gem.name === card.name)?.id || 'diamond');
+        return uiIcon(card.weaponKey || card.spellKey || card.kind, uiIcon('deck'));
+      }
+      const enemyStatusImages = {};
+      for (const key of ['slow', 'blizzard']) {
+        const image = new Image();
+        image.src = UI_ICON_URLS[key];
+        enemyStatusImages[key] = image;
       }
       const blueFlameIcon = uiIcon('blue_flame');
 
@@ -1203,7 +1239,7 @@
       }
 
       function renderTownUI() {
-        townGold.textContent = `G: ${player.gold}`;
+        townGold.innerHTML = `${uiIcon('coin')} G: ${player.gold}`;
         const allCards = [...player.hand, ...player.deck];
         const hpCount = allCards.filter(c => c.kind === 'hp_pot').length;
         const mpCount = allCards.filter(c => c.kind === 'mp_pot').length;
@@ -1230,7 +1266,7 @@
         buyQuickBtn.disabled = player.gold < 45 || totalCardCount() >= MAX_DECK;
         buySlowBtn.disabled = player.gold < 45 || totalCardCount() >= MAX_DECK;
         const curWp = WEAPONS[player.weaponType] || WEAPONS.dagger;
-        townCurWeapon.textContent = `${curWp.icon} ${curWp.name}`;
+        townCurWeapon.innerHTML = `${uiIcon(curWp.id)} ${curWp.name}`;
         buySwordBtn.disabled = player.gold < 60 || totalCardCount() >= MAX_DECK;
         buyAxeBtn.disabled = player.gold < 85 || totalCardCount() >= MAX_DECK;
         buyBowBtn.disabled = player.gold < 85 || totalCardCount() >= MAX_DECK;
@@ -1245,7 +1281,7 @@
           gems.forEach(gem => {
             const row = document.createElement('div');
             row.className = 'shop-row';
-            row.innerHTML = `<span>${gem.icon} ${gem.name}（${gem.value} G）</span><button type="button" class="small-btn sell-btn">売却</button>`;
+            row.innerHTML = `<span>${cardIcon(gem)} ${gem.name}（${gem.value} G）</span><button type="button" class="small-btn sell-btn">売却</button>`;
             row.querySelector('button').addEventListener('click', () => {
               const i = player.deck.findIndex(c => c.uid === gem.uid);
               if (i !== -1) {
@@ -1622,7 +1658,7 @@
                 addParticles(bestUnit.x, bestUnit.y, '#4ade80', 14);
                 if (player.potionCd > 0) {
                   bestUnit.potionPoisonTimer = 20.0;
-                  addPopup(bestUnit.x, bestUnit.y - 46, '🤢 ポーション中毒！', '#c084fc', 14);
+                  addPopup(bestUnit.x, bestUnit.y - 46, 'ポーション中毒！', '#c084fc', 14);
                   addParticles(bestUnit.x, bestUnit.y, '#a855f7', 14);
                 }
                 player.potionCd = 5.0;
@@ -1640,7 +1676,7 @@
                 addParticles(player.x, player.y, '#38bdf8', 14);
                 if (player.potionCd > 0) {
                   player.potionPoisonTimer = 60.0;
-                  addPopup(player.x, player.y - 46, '🤢 ポーション中毒！', '#c084fc', 14);
+                  addPopup(player.x, player.y - 46, 'ポーション中毒！', '#c084fc', 14);
                   addParticles(player.x, player.y, '#a855f7', 14);
                 }
                 player.potionCd = 5.0;
@@ -1686,7 +1722,7 @@
             for (const b of lockedRoom.barriers) {
               addParticles((b.c + 0.5) * TILE, (b.r + 0.5) * TILE, '#38bdf8', 8);
             }
-            addPopup(player.x, player.y - 36, '🔓 バリア解除！', '#38bdf8', 15);
+            addPopup(player.x, player.y - 36, 'バリア解除！', '#38bdf8', 15);
             sfxPickup();
             lockedRoom = null;
           }
@@ -1788,7 +1824,7 @@
           useOverlay.classList.remove('active');
           pointerHold.active = false;
           potionTargeting = { card, previewX: player.x, previewY: player.y };
-          magicTargetText.textContent = `🎯 【${card.name}】対象をタップ（時間停止中）`;
+          magicTargetText.innerHTML = `${uiIcon('target')} 【${card.name}】対象をタップ（時間停止中）`;
           magicTargetBanner.classList.add('active');
           return;
         } else if (card.kind === 'weapon') {
@@ -1811,7 +1847,7 @@
             mpCost: 0
           });
           sfxPickup();
-          addPopup(player.x, player.y - 28, `${nextWp.icon} ${nextWp.name}に持ち替え！`, '#fde047', 14);
+          addPopup(player.x, player.y - 28, `${nextWp.name}に持ち替え！`, '#fde047', 14);
           addParticles(player.x, player.y, '#fde047', 12);
         } else if (card.kind === 'enemy_card') {
           if (allies.length >= MAX_ALLIES) {
@@ -1852,7 +1888,7 @@
             el.style.cursor = 'pointer';
             const sub = card.kind === 'weapon'
               ? (player.weaponType === card.weaponKey ? '装備中' : '装備入替')
-              : (card.kind === 'enemy_card' ? `召喚 ${blueFlameIcon}${card.mpCost}` : ((card.kind === 'hp_pot' || card.kind === 'mp_pot') && player.potionCd > 0 ? `⚠️CD中(${player.potionCd.toFixed(1)}s)` : 'タップで使用'));
+              : (card.kind === 'enemy_card' ? `召喚 ${blueFlameIcon}${card.mpCost}` : ((card.kind === 'hp_pot' || card.kind === 'mp_pot') && player.potionCd > 0 ? `${uiIcon('slow')}CD中(${player.potionCd.toFixed(1)}s)` : 'タップで使用'));
             el.innerHTML = `
               <div style="font-size:18px;">${cardIcon(card)}</div>
               <div style="font-weight:700; color:#e0f2fe; margin:2px 0;">${card.name}</div>
@@ -2110,7 +2146,7 @@
         const items = [
           { label: '名前', val: player.name },
           { label: 'レベル', val: `Lv.${player.lv}` },
-          { label: '装備武器', val: `${wp.icon} ${wp.name}` },
+          { label: '装備武器', val: `${uiIcon(wp.id)} ${wp.name}` },
           { label: '攻撃力', val: `${player.atk}` },
           { label: 'HP', val: `${Math.ceil(player.hp)} / ${player.maxHp}` },
           { label: '青い炎 (MP)', val: `${player.mp} / ${player.maxMp}` },
@@ -2130,7 +2166,7 @@
           const wObj = WEAPONS[b.key];
           const owned = player.ownedWeapons[b.key];
           const active = player.weaponType === b.key;
-          return `<button type="button" class="small-btn dev-wp-switch" data-wkey="${b.key}" ${owned ? '' : 'disabled'} style="background:${active ? '#2563eb' : '#1e293b'}; border:1px solid #475569; padding:5px 8px;">${wObj.icon} ${wObj.name} ${owned ? `(${b.sub})` : '(未所持)'}</button>`;
+          return `<button type="button" class="small-btn dev-wp-switch" data-wkey="${b.key}" ${owned ? '' : 'disabled'} style="background:${active ? '#2563eb' : '#1e293b'}; border:1px solid #475569; padding:5px 8px;">${uiIcon(b.key)} ${wObj.name} ${owned ? `(${b.sub})` : '(未所持)'}</button>`;
         }).join('');
         htmlStr += `<div style="grid-column:1/-1; margin-top:4px; border-top:1px solid #334155; padding-top:8px;">
           <div class="status-stat-label" style="margin-bottom:6px;">武器切り替え（${wp.magicBoost ? '魔法威力 +40% 発動中' : 'マップ・カードで入手'}）</div>
@@ -2332,13 +2368,13 @@
 
         const effects = [];
         if (player.quickTimer > 0) {
-          effects.push({ icon: '💨', cls: 'buff', color: '#22d3ee', rem: player.quickTimer, max: 60.0 });
+          effects.push({ icon: uiIcon('quick'), cls: 'buff', color: '#22d3ee', rem: player.quickTimer, max: 60.0 });
         }
         if (player.potionCd > 0) {
           effects.push({ icon: uiIcon('hp_pot'), cls: 'debuff', color: '#f59e0b', rem: player.potionCd, max: 5.0 });
         }
         if (player.potionPoisonTimer > 0) {
-          effects.push({ icon: '🤢', cls: 'debuff', color: '#a855f7', rem: player.potionPoisonTimer, max: 20.0 });
+          effects.push({ icon: uiIcon('poison'), cls: 'debuff', color: '#a855f7', rem: player.potionPoisonTimer, max: 20.0 });
         }
 
         statusEffectsBar.innerHTML = effects.map(ef => {
@@ -3437,8 +3473,8 @@
         ctx.fillRect(bx, by, Math.max(0, Math.round(bw * (en.hp / en.maxHp))), bh);
 
         const enStatuses = [];
-        if (en.slowAtkTimer > 0) enStatuses.push({ icon: '⏳', color: '#a855f7', rem: en.slowAtkTimer });
-        if (en.slowTimer > 0) enStatuses.push({ icon: '❄️', color: '#38bdf8', rem: en.slowTimer });
+        if (en.slowAtkTimer > 0) enStatuses.push({ icon: 'slow', color: '#a855f7', rem: en.slowAtkTimer });
+        if (en.slowTimer > 0) enStatuses.push({ icon: 'blizzard', color: '#38bdf8', rem: en.slowTimer });
         if (enStatuses.length > 0) {
           const sq = 13;
           const gap = 3;
@@ -3457,7 +3493,8 @@
               ctx.strokeStyle = st.color;
               ctx.lineWidth = 1.5;
               ctx.strokeRect(sx + 0.5, sy + 0.5, sq - 1, sq - 1);
-              ctx.fillText(st.icon, sx + sq / 2, sy + sq / 2 + 0.5);
+              const image = enemyStatusImages[st.icon];
+              if (image.naturalWidth) ctx.drawImage(image, sx + 1, sy + 1, sq - 2, sq - 2);
             }
             sx += sq + gap;
           }

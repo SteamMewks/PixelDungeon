@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "gem-diamond-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "g": "#95b6c3",
+    "w": "#f9f1d7",
+    "c": "#b2edec"
+  },
+  "frames": [
+    {
+      "name": "gem-diamond-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "......kkkkkkkkkkkkk.....",
+        ".....kkccccwwwwccckk....",
+        "....kkccccwwwwwcccckk...",
+        "..kkkcccccwwwwwwcccgkk..",
+        ".kkccccccwwwwwwwccccgkk.",
+        ".kccccccwwwwwwwwwccccgk.",
+        ".kkgggggccccccgggggggkk.",
+        "..kkggggccccccggggggkk..",
+        "...kkggggcccccggggggk...",
+        "....kggggcccccgggggkk...",
+        "....kkggggccccggggkk....",
+        ".....kkgggcccggggkk.....",
+        "......kkggcccggggk......",
+        ".......kkggccgggkk......",
+        "........kkgccggkk.......",
+        ".........kggcgkk........",
+        ".........kkgcgk.........",
+        "..........kkgkk.........",
+        "...........kkk..........",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

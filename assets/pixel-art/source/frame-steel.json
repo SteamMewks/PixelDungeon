@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "frame-steel",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "s": "#526882",
+    "g": "#95b6c3",
+    "t": "#f4c386"
+  },
+  "frames": [
+    {
+      "name": "frame-steel",
+      "rows": [
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kssssssssssssssssssssssk",
+        "ksttgggssssssgggggggggsk",
+        "ksttgggsssssggggggggggsk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "ksggkkkkkkkkkkkkkkkkkksk",
+        "kssssssssssssssssssssssk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}

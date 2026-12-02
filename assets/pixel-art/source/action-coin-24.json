@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "action-coin-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "k": "#30344e",
+    "t": "#f4c386",
+    "a": "#cc985d",
+    "Y": "#ffd568"
+  },
+  "frames": [
+    {
+      "name": "action-coin-24",
+      "rows": [
+        "........................",
+        "........................",
+        "........................",
+        ".......kkkkkkkkkk.......",
+        "......kkaaaaaaaakk......",
+        ".....kkaaYYYYYYaakk.....",
+        "....kkaaYYttttYYaakk....",
+        "...kkaYYYttttYYYYaakk...",
+        "...kaYYttttYYYYYYYaak...",
+        "...kaYYYYtYYYYYYYYaak...",
+        "...kaYYYYYYYYYYYYYaak...",
+        "...kaaYYYYYYYYYYYYaak...",
+        "...kaaYYYYYYYYYYYYaak...",
+        "...kaaYYYYYYYYYYYYaak...",
+        "...kaaYYYYYYYYYYYYaak...",
+        "...kaaaYYYYYYYYYYaaak...",
+        "...kkaaaYYYYYYYaaaakk...",
+        "....kkaaaYYYYYaaaakk....",
+        ".....kkaaaaaaaaaakk.....",
+        "......kkaaaaaaaakk......",
+        ".......kkkkkkkkkk.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "duration_ms": 100
+    }
+  ]
+}
