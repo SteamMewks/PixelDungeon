@@ -857,3 +857,6 @@
       .quick-card { font-size: 10px; padding: 4px; }
       .hud-action-btn { min-width: 58px; padding: 4px 6px; font-size: 10px; }
     }
+
+    .pixel-icon { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; vertical-align: middle; flex: none; }
+    .mp-flame img { width: 18px; height: 18px; }

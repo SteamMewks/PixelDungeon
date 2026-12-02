@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "spell-fire-24",
+  "canvas": [
+    24,
+    24
+  ],
+  "palette": {
+    "f": "#f47532",
+    "o": "#151827",
+    "F": "#ffb347",
+    "y": "#ffd66a"
+  },
+  "frames": [
+    {
+      "name": "spell-fire-24",
+      "duration_ms": 100,
+      "rows": [
+        "........................",
+        "...........oo...........",
+        "..........offo..........",
+        ".........ofFFo..........",
+        "........ofFyFo..........",
+        "........ofFyFo..........",
+        ".......ofFFyFo..........",
+        ".......oFFyyFo..oo......",
+        "......oFFyyyFo.ofFo.....",
+        "......oFyFyyFoofFFo.....",
+        ".....oFFyFyyFFFyFo......",
+        ".....oFFyyyyyFFyFo......",
+        ".....oFyyyyyyyFyFo......",
+        "....oFFyyyyyyyyFFo......",
+        "....oFFyyyyyyyyyFo......",
+        "....oFFyyyyyyyyyFo......",
+        "....oFFyyyyyyyyyFo......",
+        ".....oFFyyyyyyyFo.......",
+        ".....oFFyyyyyyyFo.......",
+        "......oFFyyyyyFo........",
+        ".......oFFyyyFo.........",
+        "........oFFFFFo.........",
+        ".........ooooo..........",
+        "........................"
+      ]
+    }
+  ]
+}
