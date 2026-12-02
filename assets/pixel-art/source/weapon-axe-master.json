@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "weapon-axe-master",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "o": "#30344e",
+    "g": "#f2c17b",
+    "b": "#805743",
+    "l": "#b67d51",
+    "s": "#64738a",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-axe-master",
+      "duration_ms": 100,
+      "rows": [
+        "................................",
+        "................................",
+        ".........................ooo....",
+        ".........................oaoo...",
+        "............ooo....ooo..oowao...",
+        "............oaoo..oobooooawwoo..",
+        "............oaaoooolbbbooawwaoo.",
+        "...........ooaaaoolglbooaawwwao.",
+        "...........oaaaaaggggboaaswwwao.",
+        "...........oaaasaagggggasswwwao.",
+        "...........oaaaassagggassswwwao.",
+        "...........ooooaaasgggsssswwwao.",
+        ".............oollaasgssssawwaao.",
+        "............oolllboaasssawwaaoo.",
+        "............olllbooooasawwwaoo..",
+        "...........oollbbo.ooaaawwaao...",
+        "..........oolllboo.oaaawaaaoo...",
+        ".........oolllboo.ooaawaaooo....",
+        ".........olllbbo..oaaaaaoo......",
+        "........oolllboo..oaaaooo.......",
+        ".......oolllboo...ooooo.........",
+        ".......olllbbo..................",
+        "......oollbboo..................",
+        ".....oolllboo...................",
+        "...ooolllboo....................",
+        "...oglllbbo.....................",
+        "...oggglboo.....................",
+        "...ollgggo......................",
+        "...obbbgoo......................",
+        "...oooboo.......................",
+        ".....ooo........................",
+        "................................"
+      ]
+    }
+  ]
+}

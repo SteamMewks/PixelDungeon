@@ -8,11 +8,11 @@
 | ポーション売場・カード | 既存PNG | `item-mp-potion-24` | 承認済み・共用 |
 | MP・コスト | 既存PNG | `resource-blue-flame-24` | 承認済み・共用 |
 | 魔法売場・手札・効果表示 | 既存PNG | `spell-fire-24` | 承認済み・共用 |
-| 武器屋・手札・装備欄 | ⚔ | `weapon-sword-24` | 新規・組込済み |
-| 武器屋・手札・装備欄 | 🗡 | `weapon-dagger-24` | 新規・組込済み |
-| 武器屋・手札・装備欄 | 🪓 | `weapon-axe-24` | 新規・組込済み |
-| 武器屋・手札・装備欄 | 🏹 | `weapon-bow-24` | 新規・組込済み |
-| 武器屋・手札・装備欄 | 🪄 | `weapon-staff-24` | 新規・組込済み |
+| 武器屋・手札・装備欄 | ⚔ | `weapon-sword-master` | 新規・組込済み |
+| 武器屋・手札・装備欄 | 🗡 | `weapon-dagger-master` | 新規・組込済み |
+| 武器屋・手札・装備欄 | 🪓 | `weapon-axe-master` | 新規・組込済み |
+| 武器屋・手札・装備欄 | 🏹 | `weapon-bow-master` | 新規・組込済み |
+| 武器屋・手札・装備欄 | 🪄 | `weapon-staff-master` | 新規・組込済み |
 | 売却・デッキ | ♦ | `gem-ruby-24` | 新規・組込済み |
 | 売却・デッキ | 🔷 | `gem-sapphire-24` | 新規・組込済み |
 | 売却・デッキ | ❇ | `gem-emerald-24` | 新規・組込済み |
@@ -60,3 +60,5 @@
 - [デッキ](ui-art/deck.png)
 - [町とショップ](ui-art/town.png)
 - [魔物図鑑](ui-art/bestiary.png)
+
+武器は32×32マスターを共用します。旧24×24武器を含む上記一覧画像はUI移行時の記録です。現行武器は [武器素材仕様](weapon-asset-spec.md) を参照してください。

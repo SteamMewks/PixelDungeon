@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "name": "weapon-sword-master",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "o": "#30344e",
+    "g": "#f2c17b",
+    "m": "#bd9359",
+    "b": "#805743",
+    "l": "#b67d51",
+    "s": "#64738a",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-sword-master",
+      "duration_ms": 100,
+      "rows": [
+        "................................",
+        "............................ooo.",
+        "..........................oooao.",
+        "........................oooawao.",
+        "......................oooawwaoo.",
+        ".....................oowwwwaao..",
+        "....................oowwwwasao..",
+        "...................oowwwwassoo..",
+        "..................oowwwwassao...",
+        ".................oowwwwasssoo...",
+        "................oowwwwasssoo....",
+        "................owwwwasssoo.....",
+        "...............oowwwwsssoo......",
+        "..............oowwwwsssoo.......",
+        "......ooo....oowwwwsssoo........",
+        "......ogooo.oowwwwsssoo.........",
+        ".....oogggooowwwwsssoo..........",
+        ".....ogggggowwwwsssoo...........",
+        ".....oggmgggwwwsssoo............",
+        ".....ooogmgggwsssoo.............",
+        ".......oogmgggssoo..............",
+        ".......oobgmgggoo...............",
+        "......oollbgmmggoo..............",
+        ".....oollbbbgmmggooo............",
+        "....oollbbboogmmgggo............",
+        "...oolllbbooooggmgoo............",
+        ".ooomllbboo..oooogo.............",
+        ".ommmmbboo......ooo.............",
+        ".oommmmoo.......................",
+        "..oommoo........................",
+        "...oomo.........................",
+        "....ooo........................."
+      ]
+    }
+  ]
+}
