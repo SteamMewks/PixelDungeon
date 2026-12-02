@@ -181,8 +181,8 @@
   },
   "weapon-sword-master": {
     "path": "assets/pixel-art/png/weapon-sword-master.png",
-    "width": 32,
-    "height": 32
+    "width": 98,
+    "height": 23
   },
   "weapon-dagger-master": {
     "path": "assets/pixel-art/png/weapon-dagger-master.png",
@@ -203,5 +203,15 @@
     "path": "assets/pixel-art/png/weapon-staff-master.png",
     "width": 32,
     "height": 32
+  },
+  "weapon-longsword-master": {
+    "path": "assets/pixel-art/png/weapon-longsword-master.png",
+    "width": 130,
+    "height": 21
+  },
+  "weapon-shortsword-master": {
+    "path": "assets/pixel-art/png/weapon-shortsword-master.png",
+    "width": 63,
+    "height": 19
   }
 }
