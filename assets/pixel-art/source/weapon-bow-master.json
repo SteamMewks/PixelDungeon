@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "weapon-bow-master",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "o": "#30344e",
+    "g": "#f2c17b",
+    "b": "#805743",
+    "l": "#b67d51",
+    "a": "#a4bbc6",
+    "w": "#def1e9"
+  },
+  "frames": [
+    {
+      "name": "weapon-bow-master",
+      "duration_ms": 100,
+      "rows": [
+        "................................",
+        "................................",
+        "..oooooooooo....................",
+        "..olllllllloooo.................",
+        "..obbblllllllloooo..............",
+        "..oaobbblllllllllooo............",
+        "..ooaobbbbblllllgwgoo...........",
+        "...ooaoobbbbbblllwwgooo.........",
+        "....ooaoooobbbbblggwwloo........",
+        ".....ooaoooooobbbbggwglo........",
+        "......ooaoo..ooobbbggggoo.......",
+        ".......ooaoo...oobbgggggoo......",
+        "........ooaoo...ooobgggllo......",
+        ".........ooaoo....oobbglloo.....",
+        "..........ooaoo....oobblllo.....",
+        "...........ooaoo....obbbllo.....",
+        "............ooaooo..oobbbloo....",
+        ".............ooaaoo..obbbllo....",
+        "..............ooaaoo.oobbblo....",
+        "...............ooaaoo.obbbbo....",
+        "................ooaaooobbbbo....",
+        ".................ooaaoobbbboo...",
+        "..................ooaaoobbbbo...",
+        "...................ooaaobbbbo...",
+        "....................ooaabbbbo...",
+        ".....................ooaabbbo...",
+        "......................ooaabbo...",
+        ".......................ooaabo...",
+        "........................ooabo...",
+        ".........................oooo...",
+        "................................",
+        "................................"
+      ]
+    }
+  ]
+}

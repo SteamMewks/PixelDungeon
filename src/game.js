@@ -196,6 +196,8 @@
       const WEAPONS = {
         dagger: {
           id: 'dagger',
+          appearanceId: 'dagger',
+          element: 'neutral',
           name: '短剣',
           icon: '🗡️',
           range: 50,
@@ -209,6 +211,8 @@
         },
         sword: {
           id: 'sword',
+          appearanceId: 'sword',
+          element: 'neutral',
           name: '剣',
           icon: '⚔️',
           range: 75,
@@ -223,6 +227,8 @@
         },
         axe: {
           id: 'axe',
+          appearanceId: 'axe',
+          element: 'neutral',
           name: '斧',
           icon: '🪓',
           range: 65,
@@ -237,6 +243,8 @@
         },
         bow: {
           id: 'bow',
+          appearanceId: 'bow',
+          element: 'neutral',
           name: '弓',
           icon: '🏹',
           range: 240,
@@ -252,6 +260,8 @@
         },
         staff: {
           id: 'staff',
+          appearanceId: 'staff',
+          element: 'neutral',
           name: '杖',
           icon: '🪄',
           range: 75,
@@ -281,24 +291,6 @@
         recoverTime: 0.08,
         cooldownTime: 0.45
       };
-      const WEAPON_SWORD_GRID = [
-        '....kk....',
-        '...kwwk...',
-        '...kwsk...',
-        '...kwsk...',
-        '...kwsk...',
-        '...kwsk...',
-        '...kwsk...',
-        '...kwsk...',
-        '...kwsk...',
-        '...kwsk...',
-        '.kkggggkk.',
-        '..kkggkk..',
-        '...kbbk...',
-        '...kbbk...',
-        '...kggk...',
-        '...kkkk...'
-      ];
 
       const ENEMY_GRAY_PAL = { k: '#090d16', d: '#52525b', m: '#71717a', g: '#a1a1aa', l: '#d4d4d8', w: '#ffffff' };
 
@@ -386,7 +378,6 @@
 
       const SPRITES = {
         heroSheet: null,
-        sword: null,
         slime: makeSprite(SLIME_GRID, ENEMY_GRAY_PAL, 2.6),
         goblin: makeSprite(GOBLIN_GRID, ENEMY_GRAY_PAL, 2.6),
         skeleton: makeSprite(SKELETON_GRID, ENEMY_GRAY_PAL, 2.7),
@@ -428,54 +419,7 @@
         const img = new Image();
         img.src = HERO_SHEET_DATA_URI;
         SPRITES.heroSheet = img;
-        const wPal = {
-          k: '#1a1423',
-          w: '#f8fafc',
-          s: '#94a3b8',
-          g: '#f59e0b',
-          y: '#fde047',
-          b: '#78350f',
-          c: '#60a5fa'
-        };
-        SPRITES.sword = makeSprite(WEAPON_SWORD_GRID, wPal, 2.5);
-        SPRITES.axe = makeSprite([
-          '..kkkkkk..',
-          '.kwwwwsskk',
-          '.kwwwssskk',
-          '..kkssbkk.',
-          '....kbbk..',
-          '....kbbk..',
-          '....kbbk..',
-          '....kbbk..',
-          '....kbbk..',
-          '....kggk..',
-          '....kkkk..'
-        ], { k: '#0f172a', w: '#f8fafc', s: '#94a3b8', b: '#92400e', g: '#eab308' }, 2.5);
-        SPRITES.bow = makeSprite([
-          '...kkkk...',
-          '..kbbbsk..',
-          '.kbb..bsk.',
-          '.kb...bsk.',
-          'kb....bsk.',
-          'kb....bsk.',
-          '.kb...bsk.',
-          '.kbb..bsk.',
-          '..kbbbsk..',
-          '...kkkk...'
-        ], { k: '#0f172a', b: '#b45309', s: '#e2e8f0' }, 2.6);
-        SPRITES.staff = makeSprite([
-          '...kkkk...',
-          '..kcccck..',
-          '..kcwwck..',
-          '...kkkk...',
-          '....kbbk..',
-          '....kbbk..',
-          '....kbbk..',
-          '....kbbk..',
-          '....kbbk..',
-          '....kggk..',
-          '....kkkk..'
-        ], { k: '#0f172a', c: '#38bdf8', w: '#e0f2fe', b: '#78350f', g: '#facc15' }, 2.5);
+
       }
 
       // Procedural Dungeon Map (up to 16 rooms)
@@ -1069,16 +1013,64 @@
         updateHud();
       }
 
+      // Pivot is the hand contact point in master pixels. Angles align the art to the aim.
+      const WEAPON_ART = {
+        dagger: { src: '{{PNG:weapon-dagger-master}}', pivot: [8, 24], angle: Math.PI / 4, battleScale: 0.75, uiSize: 24 },
+        sword: { src: '{{PNG:weapon-sword-master}}', pivot: [6, 26], angle: Math.PI / 4, battleScale: 1.1, uiSize: 24 },
+        axe: { src: '{{PNG:weapon-axe-master}}', pivot: [7, 25], angle: Math.PI / 4, battleScale: 1, uiSize: 24 },
+        bow: { src: '{{PNG:weapon-bow-master}}', pivot: [19, 9], angle: Math.PI / 4, battleScale: 1, uiSize: 24 },
+        staff: { src: '{{PNG:weapon-staff-master}}', pivot: [5, 26], angle: Math.PI / 4, battleScale: 1, uiSize: 24 },
+      };
+
+      // Reserved cool ramp on blades, bowstring and staff crystal (shadow, body, highlight).
+      const ELEMENT_PALETTES = {
+        fire: { 0x64738a: [170, 58, 47], 0xa4bbc6: [246, 134, 59], 0xdef1e9: [255, 221, 133] }
+      };
+      const weaponImages = new Map();
+
+      function weaponImage(weapon) {
+        const art = WEAPON_ART[weapon.appearanceId];
+        const key = weapon.appearanceId + ':' + weapon.element;
+        if (weaponImages.has(key)) return weaponImages.get(key);
+        const image = new Image();
+        const entry = { image, url: art.src };
+        weaponImages.set(key, entry);
+        const palette = ELEMENT_PALETTES[weapon.element];
+        if (palette) {
+          image.onload = () => {
+            const surface = document.createElement('canvas');
+            surface.width = image.naturalWidth;
+            surface.height = image.naturalHeight;
+            const paint = surface.getContext('2d');
+            paint.drawImage(image, 0, 0);
+            const pixels = paint.getImageData(0, 0, surface.width, surface.height);
+            const bytes = pixels.data;
+            for (let i = 0; i < bytes.length; i += 4) {
+              const rgb = bytes[i] << 16 | bytes[i + 1] << 8 | bytes[i + 2];
+              if (bytes[i + 3] && palette[rgb]) bytes.set(palette[rgb], i);
+            }
+            paint.putImageData(pixels, 0, 0);
+            entry.image = surface;
+            entry.url = surface.toDataURL();
+            for (const icon of document.querySelectorAll('img[data-weapon-art]')) {
+              if (icon.dataset.weaponArt === key) icon.src = entry.url;
+            }
+          };
+        }
+        image.src = art.src;
+        return entry;
+      }
+
+      function weaponIcon(weapon) {
+        const size = WEAPON_ART[weapon.appearanceId].uiSize;
+        return `<img class="pixel-icon" data-weapon-art="${weapon.appearanceId}:${weapon.element}" src="${weaponImage(weapon).url}" style="width:${size}px;height:${size}px" alt="">`;
+      }
+
       const UI_ICON_URLS = {
         hp_pot: '{{PNG:item-hp-potion-24}}',
         mp_pot: '{{PNG:item-mp-potion-24}}',
         blue_flame: '{{PNG:resource-blue-flame-24}}',
         fire: '{{PNG:spell-fire-24}}',
-        sword: '{{PNG:weapon-sword-24}}',
-        dagger: '{{PNG:weapon-dagger-24}}',
-        axe: '{{PNG:weapon-axe-24}}',
-        bow: '{{PNG:weapon-bow-24}}',
-        staff: '{{PNG:weapon-staff-24}}',
         ruby: '{{PNG:gem-ruby-24}}',
         sapphire: '{{PNG:gem-sapphire-24}}',
         emerald: '{{PNG:gem-emerald-24}}',
@@ -1105,12 +1097,20 @@
         coin: '{{PNG:action-coin-24}}'
       };
       function uiIcon(kind, fallback = '') {
+        if (WEAPONS[kind]) return weaponIcon(WEAPONS[kind]);
         const url = UI_ICON_URLS[kind];
         return url ? `<img class="pixel-icon" src="${url}" alt="" aria-hidden="true">` : fallback;
       }
       function cardIcon(card) {
         if (card.kind === 'gem') return uiIcon(GEM_TYPES.find(gem => gem.name === card.name)?.id || 'diamond');
         return uiIcon(card.weaponKey || card.spellKey || card.kind, uiIcon('deck'));
+      }
+      Object.values(WEAPONS).forEach(weaponImage);
+      for (const slot of document.querySelectorAll('[data-weapon-icon]')) {
+        slot.outerHTML = weaponIcon(WEAPONS[slot.dataset.weaponIcon]);
+      }
+      for (const label of document.querySelectorAll('[data-weapon-range]')) {
+        label.textContent = WEAPONS[label.dataset.weaponRange].range;
       }
       const enemyStatusImages = {};
       for (const key of ['slow', 'blizzard']) {
@@ -2157,16 +2157,16 @@
           `<div class="status-stat-box"><span class="status-stat-label">${it.label}</span><span class="status-stat-val">${it.val}</span></div>`
         ).join('');
         const wpButtons = [
-          { key: 'dagger', sub: '50px/0.75s' },
-          { key: 'sword', sub: '75px・90°/1.0s' },
-          { key: 'axe', sub: '65px・単体/1.5s' },
-          { key: 'bow', sub: '240px・遠距離/1.2s' },
-          { key: 'staff', sub: '75px・魔法+40%/1.0s' }
+          { key: 'dagger', sub: '/0.75s' },
+          { key: 'sword', sub: '・90°/1.0s' },
+          { key: 'axe', sub: '・単体/1.5s' },
+          { key: 'bow', sub: '・遠距離/1.2s' },
+          { key: 'staff', sub: '・魔法+40%/1.0s' }
         ].map(b => {
           const wObj = WEAPONS[b.key];
           const owned = player.ownedWeapons[b.key];
           const active = player.weaponType === b.key;
-          return `<button type="button" class="small-btn dev-wp-switch" data-wkey="${b.key}" ${owned ? '' : 'disabled'} style="background:${active ? '#2563eb' : '#1e293b'}; border:1px solid #475569; padding:5px 8px;">${uiIcon(b.key)} ${wObj.name} ${owned ? `(${b.sub})` : '(未所持)'}</button>`;
+          return `<button type="button" class="small-btn dev-wp-switch" data-wkey="${b.key}" ${owned ? '' : 'disabled'} style="background:${active ? '#2563eb' : '#1e293b'}; border:1px solid #475569; padding:5px 8px;">${uiIcon(b.key)} ${wObj.name} ${owned ? `(${wObj.range}px${b.sub})` : '(未所持)'}</button>`;
         }).join('');
         htmlStr += `<div style="grid-column:1/-1; margin-top:4px; border-top:1px solid #334155; padding-top:8px;">
           <div class="status-stat-label" style="margin-bottom:6px;">武器切り替え（${wp.magicBoost ? '魔法威力 +40% 発動中' : 'マップ・カードで入手'}）</div>
@@ -3306,24 +3306,24 @@
 
         if (player.atkState === 'stance' || player.atkState === 'swing' || player.atkState === 'recover') {
           const wp = WEAPONS[player.weaponType] || WEAPONS.dagger;
-          const isSweeping = (wp.id === 'sword' || wp.id === 'staff' || wp.id === 'axe');
-          const halfArc = (wp.id === 'sword' || wp.id === 'staff') ? Math.PI / 4 : (wp.id === 'axe' ? Math.PI / 6 : 0.2);
+          const isSweeping = (wp.appearanceId === 'sword' || wp.appearanceId === 'staff' || wp.appearanceId === 'axe');
+          const halfArc = (wp.appearanceId === 'sword' || wp.appearanceId === 'staff') ? Math.PI / 4 : (wp.appearanceId === 'axe' ? Math.PI / 6 : 0.2);
           const leftAng = player.aimAngle - halfArc;
           const rightAng = player.aimAngle + halfArc;
           let swordAngle = player.aimAngle;
-          let reach = wp.id === 'sword' ? 24 : 16;
+          let reach = wp.appearanceId === 'sword' ? 24 : 16;
 
           if (player.atkState === 'stance') {
             const t = 1 - (player.atkTimer / player.stanceTime);
             swordAngle = isSweeping ? (player.aimAngle - halfArc * t) : player.aimAngle;
-            reach = wp.id === 'sword' ? 20 : (14 - 8 * t);
+            reach = wp.appearanceId === 'sword' ? 20 : (14 - 8 * t);
           } else if (player.atkState === 'swing') {
             const p = 1 - (player.atkTimer / player.swingTime);
             swordAngle = isSweeping ? (leftAng + (rightAng - leftAng) * p) : player.aimAngle;
-            reach = wp.id === 'sword' ? 32 : (14 + 28 * Math.sin(Math.min(1, p * 1.15) * Math.PI * 0.5));
+            reach = wp.appearanceId === 'sword' ? 32 : (14 + 28 * Math.sin(Math.min(1, p * 1.15) * Math.PI * 0.5));
 
             ctx.save();
-            if (wp.id === 'dagger') {
+            if (wp.appearanceId === 'dagger') {
               // Sharp dagger thrust / stab shockwave
               const ux = Math.cos(player.aimAngle);
               const uy = Math.sin(player.aimAngle);
@@ -3351,7 +3351,7 @@
             ctx.restore();
           } else if (player.atkState === 'recover') {
             swordAngle = isSweeping ? rightAng : player.aimAngle;
-            reach = wp.id === 'sword' ? 22 : 14;
+            reach = wp.appearanceId === 'sword' ? 22 : 14;
           }
 
           ctx.save();
@@ -3359,10 +3359,11 @@
             Math.round(player.x + Math.cos(swordAngle) * reach),
             Math.round(player.y + 6 + Math.sin(swordAngle) * reach)
           );
-          ctx.rotate(swordAngle + Math.PI / 2);
-          if (wp.id === 'dagger') ctx.scale(0.68, 0.68);
-          const wSpr = SPRITES[wp.id] || SPRITES.sword;
-          ctx.drawImage(wSpr, -wSpr.width / 2, -wSpr.height + 10);
+          const art = WEAPON_ART[wp.appearanceId];
+          ctx.rotate(swordAngle + art.angle);
+          ctx.scale(art.battleScale, art.battleScale);
+          const sprite = weaponImage(wp).image;
+          if (sprite.width) ctx.drawImage(sprite, -art.pivot[0], -art.pivot[1]);
           ctx.restore();
         }
       }

@@ -24,31 +24,6 @@
     "width": 24,
     "height": 24
   },
-  "weapon-sword-24": {
-    "path": "assets/pixel-art/png/weapon-sword-24.png",
-    "width": 24,
-    "height": 24
-  },
-  "weapon-dagger-24": {
-    "path": "assets/pixel-art/png/weapon-dagger-24.png",
-    "width": 24,
-    "height": 24
-  },
-  "weapon-axe-24": {
-    "path": "assets/pixel-art/png/weapon-axe-24.png",
-    "width": 24,
-    "height": 24
-  },
-  "weapon-bow-24": {
-    "path": "assets/pixel-art/png/weapon-bow-24.png",
-    "width": 24,
-    "height": 24
-  },
-  "weapon-staff-24": {
-    "path": "assets/pixel-art/png/weapon-staff-24.png",
-    "width": 24,
-    "height": 24
-  },
   "gem-ruby-24": {
     "path": "assets/pixel-art/png/gem-ruby-24.png",
     "width": 24,
@@ -203,5 +178,30 @@
     "path": "assets/pixel-art/png/surface-vellum.png",
     "width": 24,
     "height": 24
+  },
+  "weapon-sword-master": {
+    "path": "assets/pixel-art/png/weapon-sword-master.png",
+    "width": 32,
+    "height": 32
+  },
+  "weapon-dagger-master": {
+    "path": "assets/pixel-art/png/weapon-dagger-master.png",
+    "width": 32,
+    "height": 32
+  },
+  "weapon-axe-master": {
+    "path": "assets/pixel-art/png/weapon-axe-master.png",
+    "width": 32,
+    "height": 32
+  },
+  "weapon-bow-master": {
+    "path": "assets/pixel-art/png/weapon-bow-master.png",
+    "width": 32,
+    "height": 32
+  },
+  "weapon-staff-master": {
+    "path": "assets/pixel-art/png/weapon-staff-master.png",
+    "width": 32,
+    "height": 32
   }
 }
