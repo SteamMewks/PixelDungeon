@@ -1666,6 +1666,15 @@
           }));
         }
 
+        // Keep the generated floor until the replacement PNG loads at its native size.
+        const stoneFloor = new Image();
+        stoneFloor.onload = () => {
+          if (stoneFloor.naturalWidth === 16 && stoneFloor.naturalHeight === 16) {
+            MAP_CHIPS.roomFloors[0] = stoneFloor;
+          }
+        };
+        stoneFloor.src = './assets/pixel-art/png/stone-floor.png';
+
         // 2 Corridor Floor variations (16x16 darker rough flagstone)
         for (let v = 0; v < 2; v++) {
           MAP_CHIPS.corridorFloors.push(makeChip(16, 16, (c) => {
