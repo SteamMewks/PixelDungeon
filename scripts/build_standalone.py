@@ -134,6 +134,36 @@ class OfflineHTMLParser(HTMLParser):
                     raise ValueError(f"External JavaScript resource: {match[2]}")
 
 
+def weapon_grid(match):
+    name = match[1]
+    source = ROOT / "assets/pixel-art/source" / f"weapon-{name}-master.json"
+    data = json.loads(source.read_text(encoding="utf-8"))
+    width, height = data["canvas"]
+    rows = data["hitRows"]
+    visible = data["frames"][0]["rows"]
+    if len(rows) != height or any(len(row) != width for row in rows):
+        raise ValueError(f"{name}: invalid blade mask dimensions")
+    rects = []
+    previous = {}
+    for y, row in enumerate(rows):
+        if set(row) - {".", "#"} or any(cell == "#" and visible[y][x] == "." for x, cell in enumerate(row)):
+            raise ValueError(f"{name}: invalid blade mask pixels")
+        current = {}
+        for run in re.finditer(r"#+", row):
+            span = run.span()
+            rect = previous.get(span)
+            if rect is None:
+                rect = [span[0], y, span[1], y + 1]
+                rects.append(rect)
+            else:
+                rect[3] = y + 1
+            current[span] = rect
+        previous = current
+    if not rects:
+        raise ValueError(f"{name}: empty blade mask")
+    return json.dumps({"pivot": data["pivot"], "rects": rects}, separators=(",", ":"))
+
+
 def build():
     html = (ROOT / "src/index.html").read_text(encoding="utf-8")
     for marker, filename, tag in (
@@ -147,6 +177,7 @@ def build():
             raise ValueError(f"Unexpected closing </{tag}> in src/{filename}")
         html = html.replace(marker, contents, 1)
 
+    html = re.sub(r"\{\{BLADE:([a-z]+)\}\}", weapon_grid, html)
     html = embed_pngs(html)
     parser = OfflineHTMLParser()
     parser.feed(html)
